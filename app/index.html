@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="JournalOS — a private, AI-assisted journal. Write first; it remembers, organizes and reflects.">
 <meta name="theme-color" content="#FBF7EF">
-<meta name="app-build" content="2026-11-22.13">
+<meta name="app-build" content="2026-11-22.14">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -2548,26 +2548,47 @@ body.write-mode .main{padding-top:88px}
 /* top bar: a little inward from the screen edge, and the page title stays pinned once it scrolls away (every screen size) */
 @media (min-width:861px){.topbar{left:calc(var(--dock-collapsed) + 16px);right:26px}}
 @media (max-width:860px){.topbar{left:calc(12px + var(--safe-l));right:calc(12px + var(--safe-r))}}
-/* ===== Library new-entry box + page tools (title, view and filter icons live in the top bar once their bars scroll away) ===== */
+/* ===== Glass header, glass sidebar, sticky bars, Library box ===== */
+/* header: Apple-style frosted glass that gets a little denser once the page scrolls */
+.topbar::before,.topbar::after{content:'';position:absolute;z-index:-1;pointer-events:none;top:calc(-14px - var(--safe-t,env(safe-area-inset-top,0px)));left:calc(-1 * (var(--dock-collapsed) + 16px));right:-26px;bottom:-10px}
+.topbar::before{background:linear-gradient(180deg,var(--glass-bg-strong),var(--glass-bg));-webkit-backdrop-filter:blur(30px) saturate(1.9) brightness(1.05);backdrop-filter:blur(30px) saturate(1.9) brightness(1.05);border-bottom:1px solid var(--glass-border);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.12),0 12px 32px -20px rgba(0,0,0,.4);opacity:.7;transition:opacity .4s cubic-bezier(.22,1,.36,1)}
+.topbar::after{background:radial-gradient(120% 150% at 10% -45%,rgba(255,255,255,.6),transparent 55%),radial-gradient(90% 130% at 90% -60%,rgba(255,255,255,.3),transparent 60%);mix-blend-mode:soft-light}
+body.hdr-scrolled .topbar::before{opacity:1}
+:root[data-theme="dark"] .topbar::after{opacity:.35}
+@media (max-width:860px){.topbar::before,.topbar::after{left:calc(-12px - var(--safe-l,0px));right:calc(-12px - var(--safe-r,0px))}}
+/* sidebar: frosted glass in both states, liquid width / label / ripple animation */
+.sidebar{background:var(--glass-bg);-webkit-backdrop-filter:blur(26px) saturate(1.8);backdrop-filter:blur(26px) saturate(1.8);border-color:var(--glass-border);box-shadow:var(--shadow-float),inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.05);transition:width .62s cubic-bezier(.22,1.18,.36,1),padding .5s cubic-bezier(.22,1,.36,1),background-color .45s,box-shadow .5s,transform .6s cubic-bezier(.22,1,.36,1),opacity .4s}
+.sidebar.expanded{background:var(--glass-bg-strong);-webkit-backdrop-filter:blur(34px) saturate(1.9);backdrop-filter:blur(34px) saturate(1.9)}
+.sidebar>*{position:relative;z-index:1}
+.sidebar::before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 26% 16%,rgba(255,255,255,.6),transparent 62%);opacity:0;transform:scale(.5)}
+body.ui-ready .sidebar.expanded::before,body.ui-ready .sidebar.open::before{animation:sbWave .95s cubic-bezier(.2,.8,.2,1)}
+body.ui-ready .sidebar:not(.expanded):not(.open)::before{animation:sbWaveIn .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes sbWave{0%{opacity:0;transform:scale(.3)}35%{opacity:.85}100%{opacity:0;transform:scale(2.4)}}
+@keyframes sbWaveIn{0%{opacity:.7;transform:scale(2)}100%{opacity:0;transform:scale(.4)}}
+.sidebar .nav-item .lbl{transform:translateX(-8px);transition:opacity .35s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 22ms + .08s),max-width .55s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1) calc(var(--i,0) * 22ms + .08s)}
+.sidebar.expanded .nav-item .lbl,.sidebar.open .nav-item .lbl{transform:none}
+.sidebar:not(.expanded):not(.open) .nav-item .lbl{transition-delay:0s,0s,0s}
+.dock-toggle svg{transition:transform .6s cubic-bezier(.34,1.5,.5,1)}
+@media (max-width:860px){.sidebar{transform:translateX(-120%) scale(.94);transform-origin:left center;opacity:0}.sidebar.open{transform:none;opacity:1}}
+/* sticky bars: the first group of tab / filter bars on a page pins under the header */
+.pt-stack.sticky{position:sticky;top:calc(60px + var(--safe-t,0px));z-index:30;isolation:isolate;margin:0 -10px 12px;padding:8px 10px 2px;border-radius:0 0 22px 22px}
+.pt-stack.sticky::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--glass-bg);-webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+body.hdr-scrolled .pt-stack.sticky::before{opacity:1}
+@media (max-width:860px){.pt-stack.sticky{top:calc(58px + var(--safe-t,0px));margin:0 -6px 10px;padding:6px 6px 2px}
+  .pt-stack.sticky .lfb,.pt-stack.sticky .fb-in{flex-wrap:nowrap}.pt-stack.sticky .lf-search,.pt-stack.sticky .fb-search{flex:0 0 128px;min-width:0;max-width:128px}}
+/* Library: the list box stays put and its entries scroll inside it */
+.lib-card{position:sticky;top:calc(60px + var(--safe-t,0px) + var(--stack-h,0px) + 8px);min-height:260px;height:calc(100vh - 60px - var(--safe-t,0px) - var(--stack-h,0px) - 26px);height:calc(100dvh - 60px - var(--safe-t,0px) - var(--stack-h,0px) - 26px);overflow:hidden;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+.lib-card.stuck{overflow-y:auto}
+@media (max-width:860px){.lib-card{top:calc(58px + var(--safe-t,0px) + var(--stack-h,0px) + 8px);height:calc(100vh - 58px - var(--safe-t,0px) - var(--stack-h,0px) - 112px - var(--safe-b,0px));height:calc(100dvh - 58px - var(--safe-t,0px) - var(--stack-h,0px) - 112px - var(--safe-b,0px))}}
 .lib-new{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding:14px 16px;border:1.5px dashed color-mix(in srgb,var(--accent) 40%,var(--rule));border-radius:var(--radius);background:color-mix(in srgb,var(--accent) 5%,var(--paper-card));cursor:pointer;transition:border-color .15s,background-color .15s}
 .lib-new:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--paper-card))}
 .ln-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 .ln-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ln-txt b{font-family:var(--font-serif);font-size:17px;color:var(--ink)}.ln-txt span{font-size:13.5px;color:var(--ink-soft)}
 @media (max-width:860px){.lib-new{flex-wrap:wrap}.lib-new .btn{margin-left:auto}}
+/* page title that settles beside the back buttons */
 .topbar-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.tb-title{flex:0 1 auto;min-width:0;max-width:0;height:40px;padding:0;border:1px solid transparent;border-radius:99px;background:transparent;font-family:var(--font-serif);font-size:15.5px;font-weight:600;line-height:38px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateX(-12px);transition:max-width .3s cubic-bezier(.2,.9,.3,1),padding .3s,opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1);pointer-events:none}
-.tb-title.show{max-width:min(52vw,440px);padding:0 16px;opacity:1;transform:none;background:var(--glass-bg-strong);border-color:var(--glass-border);-webkit-backdrop-filter:blur(var(--glass-blur));backdrop-filter:blur(var(--glass-blur))}
-.tb-tools{display:flex;gap:8px;flex:none}
-.pt-btn{position:relative;animation:ptPop .24s cubic-bezier(.2,1.3,.4,1)}
-.pt-btn.on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink)}
-.pt-btn .fb-n{position:absolute;top:-5px;right:-5px}
-@keyframes ptPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.pt-slot.floating{min-height:var(--pth,0px)}
-.pt-slot.floating .pt-body{position:fixed;top:calc(64px + var(--safe-t,0px));right:26px;width:min(760px,calc(100vw - var(--dock-collapsed) - 52px));z-index:34;padding:10px;border-radius:18px;background:var(--paper-card);border:1px solid var(--rule);box-shadow:var(--shadow-float);animation:ptFade .16s ease-out}
-.pt-slot.floating .pt-body>*{margin-bottom:0!important}
-@keyframes ptFade{from{opacity:0}to{opacity:1}}
-@media (max-width:860px){.pt-slot.floating .pt-body{left:12px;right:12px;width:auto;top:calc(58px + var(--safe-t,0px))}}
-@media (prefers-reduced-motion:reduce){.pt-btn,.pt-slot.floating .pt-body{animation:none}}
+.tb-title{flex:0 1 auto;min-width:0;max-width:0;height:40px;padding:0;font-family:var(--font-serif);font-size:15.5px;font-weight:600;line-height:40px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transform:translateX(-12px);transition:max-width .3s cubic-bezier(.2,.9,.3,1),padding .3s,opacity .2s,transform .3s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.tb-title.show{max-width:min(52vw,440px);padding:0 6px;opacity:1;transform:none}
 /* ===== UX polish v1 (additive, token-based; see CHANGES.md) ===== */
 :is(a,button,input,select,textarea,summary,[tabindex],[role=button],.btn,.chip-btn,.nav-item):focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
 ::selection{background:var(--accent-soft);color:var(--ink)}
@@ -2612,7 +2633,7 @@ button,[role=button],.btn,.chip-btn,.nav-item{-webkit-tap-highlight-color:transp
   <button type="button" class="chip-btn" id="navBack" onclick="navBack()" aria-label="Go back" title="Back (Alt+←)" disabled hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg></button>
   <button type="button" class="chip-btn" id="navFwd" onclick="navFwd()" aria-label="Go forward" title="Forward (Alt+→)" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <div class="tb-title" id="tbTitle" aria-hidden="true"></div><div class="tb-tools" id="tbTools"></div>
+  <div class="tb-title" id="tbTitle" aria-hidden="true"></div>
   </div>
   <div class="topbar-actions">
   <div class="dock" id="topDock" role="toolbar" aria-label="Quick actions">
@@ -5839,79 +5860,44 @@ function navSync(){
   if(f) f.disabled = JNAV.i >= JNAV.stack.length - 1;
 }
 /* Mobile app bar: when the page title scrolls out of view it appears in the top bar and stays there. */
-/* ---------------- Page tools: tab bars and filter bars collapse into icons next to the title when they scroll away ---------------- */
-const PT = {open: null, h: {}, away: {}, obs: []};
-const PT_ICONS = {
-  view: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
-  period: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
-  filter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg>'
-};
-function ptFilterCount(){
-  const f = state.filters || {};
-  if(state.view === 'timeline') return countLibraryFilters(f) + (f.q ? 1 : 0);
-  if(state.view === 'calendar') return (f.mood ? 1 : 0) + (f.tag ? 1 : 0) + (f.book ? 1 : 0) + (f.favOnly ? 1 : 0) + (f.importantOnly ? 1 : 0) + (f.notesOnly ? 1 : 0) + (f.archived !== 'active' ? 1 : 0);
-  if(state.view === 'shelf') return (state.shelfQ ? 1 : 0) + ((state.shelfShow || 'all') !== 'all' ? 1 : 0);
-  if(state.view === 'search'){ const s = state.searchFilters; return s ? (s.dateRange !== 'any' ? 1 : 0) + s.moods.length + s.types.length + (s.favOnly ? 1 : 0) + (s.importantOnly ? 1 : 0) + (s.archived ? 1 : 0) : 0; }
-  if(state.view === 'life'){ const t = window.__lifeType, lf = t ? getLifeFilter(t) : null; return lf ? (lf.category ? 1 : 0) + (lf.status ? 1 : 0) + (lf.favOnly ? 1 : 0) + (lf.search ? 1 : 0) : 0; }
-  return 0;
-}
-function ptPaint(){
-  const host = document.getElementById('tbTools'); if(!host) return;
-  const slots = [...document.querySelectorAll('#main .pt-slot')];
-  host.innerHTML = slots.filter(s => PT.away[s.dataset.pt] || PT.open === s.dataset.pt).map(s => {
-    const id = s.dataset.pt, n = s.dataset.kind === 'filter' ? ptFilterCount() : 0;
-    return `<button type="button" class="chip-btn pt-btn${PT.open === id ? ' on' : ''}" aria-label="${escapeAttr(s.dataset.label)}" title="${escapeAttr(s.dataset.label)}" aria-expanded="${PT.open === id}" onclick="ptToggle('${id}')">${PT_ICONS[s.dataset.kind] || PT_ICONS.view}${n > 0 ? `<b class="fb-n">${n}</b>` : ''}</button>`;
-  }).join('');
-}
-function ptClose(){
-  PT.open = null;
-  document.querySelectorAll('#main .pt-slot.floating').forEach(s => s.classList.remove('floating'));
-  ptPaint();
-}
-function ptToggle(id){
-  const s = document.querySelector('#main .pt-slot[data-pt="' + id + '"]'); if(!s) return;
-  if(PT.open === id){ ptClose(); return; }
-  ptClose(); PT.h[id] = s.offsetHeight; s.style.setProperty('--pth', PT.h[id] + 'px');
-  PT.open = id; s.classList.add('floating'); ptPaint();
-}
-function ptSync(){
-  PT.obs.forEach(o => o.disconnect()); PT.obs = [];
-  const slots = [...document.querySelectorAll('#main .pt-slot')], ids = slots.map(s => s.dataset.pt);
-  Object.keys(PT.away).forEach(k => { if(!ids.includes(k)) delete PT.away[k]; });
-  if(PT.open && !ids.includes(PT.open)) PT.open = null;
-  if(!('IntersectionObserver' in window)){ ptPaint(); return; }
-  slots.forEach(s => {
-    const id = s.dataset.pt, o = new IntersectionObserver(([e]) => {
-      const away = !e.isIntersecting && e.boundingClientRect.bottom < 90;
-      if(!!PT.away[id] !== away) PT.away[id] = away;
-      if(!away && PT.open === id){ ptClose(); return; }
-      ptPaint();
-    }, {rootMargin: '-62px 0px 0px 0px'});
-    o.observe(s); PT.obs.push(o);
-  });
-  ptPaint();
-}
-/* wraps every tab bar / filter bar of the page in a slot, once per render (runs before paint) */
-function ptWrap(){
-  const main = document.getElementById('main'); if(!main) return;
-  const used = new Set([...main.querySelectorAll('.pt-slot')].map(s => s.dataset.pt));
-  const items = [...main.querySelectorAll('.lib-tabs, .fb-tabs, .lfw, .fb')].filter(el => !el.closest('.pt-slot'));
-  if(!items.length && !main.querySelector('.pt-slot')){ PT.open = null; ptPaint(); return; }
-  items.forEach(el => {
-    const tabs = el.matches('.lib-tabs, .fb-tabs'), base = tabs ? 'view' : 'filter'; let id = base;
-    for(let n = 2; used.has(id); n++) id = base + n; used.add(id);
-    const slot = document.createElement('div'), body = document.createElement('div');
-    slot.className = 'pt-slot'; slot.dataset.pt = id; slot.dataset.kind = tabs ? (id === 'view' ? 'view' : 'period') : 'filter';
-    slot.dataset.label = tabs ? (el.getAttribute('aria-label') || 'View') : 'Filters'; body.className = 'pt-body';
-    el.before(slot); slot.appendChild(body); body.appendChild(el);
-    if(PT.open === id){ slot.classList.add('floating'); slot.style.setProperty('--pth', (PT.h[id] || 0) + 'px'); }
-  });
-  ptSync();
-}
+/* ---------------- Sticky bars: tab bars and filter bars pin under the header; the Library list scrolls inside its own box ---------------- */
 function syncBottomNav(){ document.querySelectorAll('.bn-item[data-view="timeline"]').forEach(b => b.classList.toggle('active', ['timeline', 'calendar', 'shelf'].includes(state.view))); }
-(function(){ const m = document.getElementById('main'); if(m) new MutationObserver(ptWrap).observe(m, {childList: true}); })();
-document.addEventListener('click', e => { if(!PT.open || e.composedPath().some(n => n.classList && (n.classList.contains('pt-body') || n.classList.contains('pt-btn') || n.classList.contains('lf-pop') || n.classList.contains('uk-pop')))) return; ptClose(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && PT.open && !(window.UK && UK.cur && UK.cur()) && !state.libPop) ptClose(); });
+let SCROLL_RAF = 0, STICK_RO = null;
+function onScrollUi(){
+  if(SCROLL_RAF) return;
+  SCROLL_RAF = requestAnimationFrame(() => {
+    SCROLL_RAF = 0;
+    document.body.classList.toggle('hdr-scrolled', window.scrollY > 4);
+    const c = document.getElementById('libCard');
+    if(c){ const top = parseFloat(getComputedStyle(c).top) || 0; c.classList.toggle('stuck', c.getBoundingClientRect().top <= top + 1.5); }
+  });
+}
+function stickMeasure(){
+  const main = document.getElementById('main'); if(!main) return;
+  if(STICK_RO){ STICK_RO.disconnect(); STICK_RO = null; }
+  const st = main.querySelector('.pt-stack.sticky'), set = () => main.style.setProperty('--stack-h', (st ? st.offsetHeight : 0) + 'px');
+  set();
+  if(st && 'ResizeObserver' in window){ STICK_RO = new ResizeObserver(() => { set(); onScrollUi(); }); STICK_RO.observe(st); }
+  onScrollUi();
+}
+/* groups neighbouring tab / filter bars into one stack; the first stack of a page is the sticky one (runs before paint) */
+function stickWrap(){
+  const main = document.getElementById('main'); if(!main) return;
+  const SEL = '.lib-tabs, .fb-tabs, .lfw, .fb', isBar = n => !!(n && n.matches && n.matches(SEL));
+  let first;
+  while((first = [...main.querySelectorAll(SEL)].find(el => !el.closest('.pt-stack')))){
+    const stack = document.createElement('div'); stack.className = 'pt-stack'; first.before(stack);
+    for(let n = first; isBar(n); ){ const next = n.nextElementSibling; stack.appendChild(n); n = next; }
+  }
+  main.querySelectorAll('.pt-stack').forEach((s, i) => s.classList.toggle('sticky', i === 0));
+  stickMeasure();
+}
+window.addEventListener('scroll', onScrollUi, {passive: true}); window.addEventListener('resize', onScrollUi);
+(function(){
+  const m = document.getElementById('main'); if(m) new MutationObserver(stickWrap).observe(m, {childList: true});
+  const sb = document.getElementById('sidebar'); if(sb) sb.querySelectorAll('.nav-item').forEach((el, i) => el.style.setProperty('--i', i));
+  setTimeout(() => document.body.classList.add('ui-ready'), 700);
+})();
 let TITLE_OBS = null;
 function syncPageTitle(){
   const tb = document.getElementById('tbTitle'); if(!tb) return;
@@ -5944,7 +5930,7 @@ window.addEventListener('popstate', e => {
   navSync();
 });
 function go(view, param){
-  closeQuickAdd(); PT.open = null;
+  closeQuickAdd();
   // Module 09: leaving the write view mid-recording must not leave the
   // microphone stream open — stop (don't save, since we're navigating away
   // without an explicit Stop) whenever the destination isn't the editor.
@@ -6143,7 +6129,7 @@ function startQuickWrite(){
 /* ---------------- RENDER ROUTER ---------------- */
 let __lastView = null;
 function render(){ const main = document.getElementById('main'); if(state.view !== 'timeline') state.libPop = null;
-  document.body.dataset.view = state.view; requestAnimationFrame(() => { syncPageTitle(); navSync(); syncBottomNav(); });
+  document.body.dataset.view = state.view; requestAnimationFrame(() => { syncPageTitle(); navSync(); syncBottomNav(); onScrollUi(); });
   const views = {
     dashboard: renderDashboard, write: renderWrite, timeline: renderTimeline, calendar: renderCalendar, shelf: renderShelf,
     search: renderSearch, archive: renderArchive, insights: renderInsights, monthly: renderMonthly,
@@ -7563,7 +7549,7 @@ function libSortKey(){
   if(!k){ try{ k = localStorage.getItem(LIB_SORT_KEY); }catch(e){} }
   return LIB_SORTS.some(s=>s[0]===k) ? k : 'newest';
 }
-function libSort(v){ ptClose(); state.libSort = v; try{ localStorage.setItem(LIB_SORT_KEY, v); }catch(e){} state.libPop = null; state.libLimit = PAGE_SIZE; render(); }
+function libSort(v){ state.libSort = v; try{ localStorage.setItem(LIB_SORT_KEY, v); }catch(e){} state.libPop = null; state.libLimit = PAGE_SIZE; render(); }
 const libHay = new Map();
 function libHaystack(e){
   const c = libHay.get(e.id), v = e.updatedAt || e.createdAt || '';
@@ -7600,11 +7586,11 @@ function libSearchInput(el){
   }, 220);
 }
 function libClearSearch(){ state.filters.q = ''; state.libLimit = PAGE_SIZE; render(); const n = document.getElementById('libQ'); if(n) n.focus(); }
-function libReset(){ ptClose(); state.libPop = null; clearLibraryFilters(); }
+function libReset(){ state.libPop = null; clearLibraryFilters(); }
 function libFilter(field, val){ state.filters[field] = val; state.libLimit = PAGE_SIZE; render(); libPosPop(); }
-function libPickStatus(v){ ptClose(); state.libPop = null; libFilter('archived', v); }
-function libPick(field, val){ ptClose(); state.libPop = null; libFilter(field, val === state.filters[field] ? '' : val); }
-function libApplyDates(from, to){ ptClose(); state.libPop = null; state.filters.dateFrom = from; state.filters.dateTo = to; state.libLimit = PAGE_SIZE; render(); }
+function libPickStatus(v){ state.libPop = null; libFilter('archived', v); }
+function libPick(field, val){ state.libPop = null; libFilter(field, val === state.filters[field] ? '' : val); }
+function libApplyDates(from, to){ state.libPop = null; state.filters.dateFrom = from; state.filters.dateTo = to; state.libLimit = PAGE_SIZE; render(); }
 function libDatePreset(k){
   const t = new Date(), to = dateToISO(t), f = new Date(t);
   if(k === '7d') f.setDate(t.getDate()-6); else if(k === '30d') f.setDate(t.getDate()-29);
@@ -7725,8 +7711,7 @@ function renderTimeline(){
     <div class="page-head"><div><h1>Journal Library</h1></div></div>
   ${libTabs('timeline')}
   ${libToolbarHtml(f, list, allTags)}
-  <div class="card">
-  <div class="lib-new" role="button" tabindex="0" onclick="go('write')" onkeydown="if(event.key==='Enter')this.click()"><span class="ln-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 00-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg></span><div class="ln-txt"><b>Start a new entry</b><span>What is on your mind today? Write a few honest lines, a title is optional.</span></div><button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation();go('write')">New entry</button></div>
+  <div class="card lib-card" id="libCard"> <div class="lib-new" role="button" tabindex="0" onclick="go('write')" onkeydown="if(event.key==='Enter')this.click()"><span class="ln-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 00-3-3L5 17z"/><path d="M14.5 7.5l3 3"/></svg></span><div class="ln-txt"><b>Start a new entry</b><span>What is on your mind today? Write a few honest lines, a title is optional.</span></div><button type="button" class="btn btn-primary btn-sm" onclick="event.stopPropagation();go('write')">New entry</button></div>
   ${list.length ? renderLibraryGroups(list.slice(0, state.libLimit||PAGE_SIZE), !['newest','oldest'].includes(libSortKey()))
         + ui.loadMore(PAGE_SIZE, list.length - Math.min(list.length, state.libLimit||PAGE_SIZE), 'showMoreLibrary()')
       : (isLibraryFiltered(f)
@@ -12273,9 +12258,9 @@ document.addEventListener('keydown', e => {
     open(t, (d.titles && d.titles[k]) || k, body, 'fbp ' + ((d.cls && d.cls[k]) || ''), () => { FB.cur = null; });
     FB.cur = {id, k};
   };
-  FB.tgl = (id, k) => { close(); if(typeof ptClose === 'function') ptClose(); FB.defs[id].apply(k); };
-  FB.reset = id => { close(); if(typeof ptClose === 'function') ptClose(); FB.defs[id].reset(); };
-  FB.pick = btn => { const c = FB.cur; if(!c) return; const d = FB.defs[c.id], k = btn.dataset.k || c.k; if(!btn.dataset.keep){ close(); if(typeof ptClose === 'function') ptClose(); } d.apply(k, btn.dataset.v); };
+  FB.tgl = (id, k) => { close(); FB.defs[id].apply(k); };
+  FB.reset = id => { close(); FB.defs[id].reset(); };
+  FB.pick = btn => { const c = FB.cur; if(!c) return; const d = FB.defs[c.id], k = btn.dataset.k || c.k; if(!btn.dataset.keep){ close(); } d.apply(k, btn.dataset.v); };
   FB.rebind = id => {
     const was = FB.cur && FB.cur.id === id ? FB.cur.k : null;
     if(was && cur){ const t = document.querySelector('#' + id + ' .fb-pill[data-k="' + was + '"]'), b = pop.querySelector('.uk-body'); if(t && b){ cur.trig = t; t.setAttribute('aria-expanded', 'true'); b.innerHTML = FB.defs[id].pop(was); place(); } }
@@ -12298,7 +12283,7 @@ document.addEventListener('keydown', e => {
   FB.rcNav = n => { const d = new Date(rc.y, rc.m + n, 1); rc.y = d.getFullYear(); rc.m = d.getMonth(); rcPaint(); };
   FB.rcPick = iso => {
     if(!rc.from || rc.to){ rc.from = iso; rc.to = ''; rcPaint(); return; }
-    const a = iso < rc.from ? iso : rc.from, b = iso < rc.from ? rc.from : iso, c = FB.cur; close(); if(typeof ptClose === 'function') ptClose(); if(c && FB.defs[c.id].range) FB.defs[c.id].range(a, b);
+    const a = iso < rc.from ? iso : rc.from, b = iso < rc.from ? rc.from : iso, c = FB.cur; close(); if(c && FB.defs[c.id].range) FB.defs[c.id].range(a, b);
   };
   UK.scan = scan; UK.close = close; UK.open = open; UK.cur = () => cur;
   function start(){ scan(document.body); new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(scan))).observe(document.body, {childList: true, subtree: true}); }
