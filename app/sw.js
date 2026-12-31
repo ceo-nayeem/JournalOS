@@ -12,12 +12,15 @@
  * Firebase / Firestore / Auth / Storage / Gemini calls are NEVER cached
  * or intercepted — they always go straight to the network.
  */
-const VERSION = '1.8.7';
+const VERSION = '2.0.0';
 const SHELL_CACHE = 'journalos-shell-' + VERSION;
 const RUNTIME_CACHE = 'journalos-runtime-' + VERSION;
 const SCOPE = self.registration.scope;               // https://your-domain.com/app/
 const SHELL_KEY = SCOPE;                             // index.html is always stored under the scope URL
-const STATIC_FILES = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const STATIC_FILES = ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png',
+  // App code and styles. Bump the ?v= number here AND in index.html whenever one of these files changes.
+  'js/icons.js?v=2.0.0', 'js/library-data.js?v=2.0.0', 'js/library-ui.js?v=2.0.0', 'js/editor.js?v=2.0.0',
+  'css/design.css?v=2.0.0', 'css/library.css?v=2.0.0'];
 const CDN_PRECACHE = [
   'https://www.gstatic.com/firebasejs/12.19.0/firebase-app-compat.js',
   'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js',

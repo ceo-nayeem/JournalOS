@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="JournalOS — a private, AI-assisted journal. Write first; it remembers, organizes and reflects.">
 <meta name="theme-color" content="#FBF7EF">
-<meta name="app-build" content="2026-11-22.14">
+<meta name="app-build" content="2026-12-31.1">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
@@ -46,7 +46,7 @@ setTimeout(function(){if(window.__ready||document.getElementById('bootWatch'))re
 var d=document.createElement('div');d.id='bootWatch';d.setAttribute('role','alert');
 d.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(246,241,230,.96);font-family:system-ui,sans-serif;color:#1c2a2a';
 var errs=(window.__bootErr||[]).slice(0,4).map(function(m){return String(m).replace(/</g,'&lt;');}).join('<br>');
-d.innerHTML='<div style="max-width:420px;text-align:center"><div style="font-size:38px">\u23F3</div><h2 style="margin:8px 0">\u0985\u09CD\u09AF\u09BE\u09AA \u099A\u09BE\u09B2\u09C1 \u09B9\u09A4\u09C7 \u09AC\u09C7\u09B6\u09BF \u09B8\u09AE\u09DF \u09B2\u09BE\u0997\u099B\u09C7</h2><p style="color:#556;line-height:1.5">Host: <b>'+location.hostname+'</b></p>'+(errs?'<p style="font-family:monospace;font-size:12px;background:#0001;padding:8px;border-radius:8px;text-align:left;word-break:break-word">'+errs+'</p>':'')+'<p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button onclick="__fixApp()" style="padding:10px 16px;border:0;border-radius:10px;background:#0F6F6B;color:#fff;font-weight:600">Reset &amp; reload</button><button onclick="location.reload()" style="padding:10px 16px;border:1px solid #0F6F6B;border-radius:10px;background:#fff;color:#0F6F6B;font-weight:600">Reload</button></p></div>';
+d.innerHTML='<div style="max-width:420px;text-align:center"><div style="line-height:1"><svg width="38" height="38" class="ic-svg ic-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg></div><h2 style="margin:8px 0">\u0985\u09CD\u09AF\u09BE\u09AA \u099A\u09BE\u09B2\u09C1 \u09B9\u09A4\u09C7 \u09AC\u09C7\u09B6\u09BF \u09B8\u09AE\u09DF \u09B2\u09BE\u0997\u099B\u09C7</h2><p style="color:#556;line-height:1.5">Host: <b>'+location.hostname+'</b></p>'+(errs?'<p style="font-family:monospace;font-size:12px;background:#0001;padding:8px;border-radius:8px;text-align:left;word-break:break-word">'+errs+'</p>':'')+'<p style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button onclick="__fixApp()" style="padding:10px 16px;border:0;border-radius:10px;background:#0F6F6B;color:#fff;font-weight:600">Reset &amp; reload</button><button onclick="location.reload()" style="padding:10px 16px;border:1px solid #0F6F6B;border-radius:10px;background:#fff;color:#0F6F6B;font-weight:600">Reload</button></p></div>';
 (document.body||document.documentElement).appendChild(d);},9000);
 (function(){var r=document.documentElement;
 try{r.classList.add('booting');
@@ -57,6 +57,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();win
 })();
 </script>
 <title>JournalOS — Write First. Everything Else Second.</title>
+<script src="/app/js/icons.js?v=2.0.0"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Lora:wght@400;600&family=Playfair+Display:wght@400;700&family=Caveat:wght@400;600&family=Dancing+Script:wght@400;600&family=Pacifico&family=Space+Mono:wght@400;700&family=Hind+Siliguri:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&display=swap" rel="stylesheet">
@@ -2506,9 +2507,9 @@ body.focus-mode .save-dock{right:calc(20px + var(--safe-r,0px));}
 .sidebar.expanded .nav-foot .nav-streak,.sidebar.open .nav-foot .nav-streak{flex:1;min-width:0}
 .bn-fab svg{transition:transform .35s cubic-bezier(.2,1.2,.3,1)}.bn-fab.open svg{transform:rotate(45deg)}
 @media (max-width:860px){
-  body:not([data-view="dashboard"]):not([data-view="timeline"]):not([data-view="calendar"]):not([data-view="shelf"]):not([data-view="life"]) .bottom-nav{display:none}
-  body:not([data-view="dashboard"]):not([data-view="timeline"]):not([data-view="calendar"]):not([data-view="shelf"]):not([data-view="life"]) #main{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
-  body[data-view="timeline"] .topbar-actions,body[data-view="calendar"] .topbar-actions,body[data-view="shelf"] .topbar-actions,body[data-view="life"] .topbar-actions{display:none}
+  body:not([data-view="dashboard"]):not([data-view="timeline"]):not([data-view="calendar"]):not([data-view="shelf"]):not([data-view="subject"]):not([data-view="life"]) .bottom-nav{display:none}
+  body:not([data-view="dashboard"]):not([data-view="timeline"]):not([data-view="calendar"]):not([data-view="shelf"]):not([data-view="subject"]):not([data-view="life"]) #main{padding-bottom:calc(44px + env(safe-area-inset-bottom))}
+  body[data-view="timeline"] .topbar-actions,body[data-view="calendar"] .topbar-actions,body[data-view="shelf"] .topbar-actions,body[data-view="subject"] .topbar-actions,body[data-view="page"] .topbar-actions,body[data-view="life"] .topbar-actions{display:none}
           .qa-fan{display:block;position:fixed;left:0;right:0;bottom:calc(98px + env(safe-area-inset-bottom));height:0;z-index:46;pointer-events:none}
   .qa-catch{display:none;position:fixed;inset:0;z-index:-1;pointer-events:auto;background:transparent}
   .qa-fan.show .qa-catch{display:block}
@@ -2606,6 +2607,8 @@ button,[role=button],.btn,.chip-btn,.nav-item{-webkit-tap-highlight-color:transp
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+<link rel="stylesheet" href="/app/css/design.css?v=2.0.0">
+<link rel="stylesheet" href="/app/css/library.css?v=2.0.0">
 </head>
 <body>
 <a class="skip-link" href="#main" onclick="var m=document.getElementById('main');if(m){event.preventDefault();m.focus();}">Skip to content</a>
@@ -2621,7 +2624,7 @@ button,[role=button],.btn,.chip-btn,.nav-item{-webkit-tap-highlight-color:transp
     <div id="authForm"></div>
     <div id="authDiag" class="auth-diag" hidden></div>
     <div class="auth-install" data-pwa-install><button type="button" class="btn btn-ghost" onclick="PWA.install()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg> অ্যাপ ডাউনলোড করো</button><p class="auth-install-desc">এটি একটি Progressive Web App (PWA) — ব্রাউজার ছাড়াই ফোন বা কম্পিউটারে চলবে।</p></div>
-    <div class="auth-links"><a href="/">← হোম পেজ</a><a href="/#pricing">প্ল্যান ও প্রাইস</a></div>
+    <div class="auth-links"><a href="/"><svg class="ic-svg ic-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H4M10 6l-6 6 6 6"/></svg> হোম পেজ</a><a href="/#pricing">প্ল্যান ও প্রাইস</a></div>
     <div class="auth-version" id="authVersion"></div>
   </div>
 </div>
@@ -2719,10 +2722,10 @@ button,[role=button],.btn,.chip-btn,.nav-item{-webkit-tap-highlight-color:transp
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9c.14.36.5 1 .51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
     Customization &amp; Settings
   </button>
-  <button class="pm-item" onclick="closeProfileMenu();openCmdk()">⌘ Command palette <kbd>Ctrl K</kbd></button>
-  <div class="pm-theme-m" id="pmThemeM"><button class="pm-item" onclick="toggleThemeQuick()">🌓 Switch theme</button><div class="tp-swatches" id="tpSwatchesM"></div></div>
+  <button class="pm-item" onclick="closeProfileMenu();openCmdk()"><svg class="ic-svg ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.500-4.500"/></svg> Command palette <kbd>Ctrl K</kbd></button>
+  <div class="pm-theme-m" id="pmThemeM"><button class="pm-item" onclick="toggleThemeQuick()"><svg class="ic-svg ic-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 3v18"/></svg> Switch theme</button><div class="tp-swatches" id="tpSwatchesM"></div></div>
   <button class="pm-item pm-download" data-pwa-install id="pmDownload" onclick="closeProfileMenu();PWA.install()"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>Download the app</button>
-  <button class="pm-item" onclick="closeProfileMenu();PWA.check(true)">🔄 Check for updates <span class="pm-badge" id="pmUpdateBadge" hidden>New</span></button>
+  <button class="pm-item" onclick="closeProfileMenu();PWA.check(true)"><svg class="ic-svg ic-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 5v5h-5M4 19v-5h5M19 10a7.500 7.500 0 0 0-13-2.500M5 14a7.500 7.500 0 0 0 13 2.500"/></svg> Check for updates <span class="pm-badge" id="pmUpdateBadge" hidden>New</span></button>
   <div class="pm-sep"></div>
   <button class="pm-item" onclick="closeProfileMenu();logout()">
     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
@@ -2803,7 +2806,7 @@ button,[role=button],.btn,.chip-btn,.nav-item{-webkit-tap-highlight-color:transp
   <div class="nav-foot">
   <button class="chip-btn avatar-fallback" id="profileBtn" onclick="toggleProfileMenu()" aria-label="Account menu" aria-haspopup="true" aria-expanded="false">?</button>
   <button type="button" class="nav-item nav-streak" id="streakChip" onclick="go('dashboard')" aria-label="Day streak">
-  <span class="ic" data-n="0"><span aria-hidden="true">🔥</span></span><span class="lbl"><b id="streakNum">0</b> day streak</span><span class="tip">Day streak</span>
+  <span class="ic" data-n="0"><span aria-hidden="true"><svg class="ic-svg ic-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c1 3.500 6 6 6 11a6 6 0 0 1-12 0c0-2.200 1-3.800 2.500-5 0 2 1 3 2 3.200C10 9 10.500 6 12 3z"/></svg></span></span><span class="lbl"><b id="streakNum">0</b> day streak</span><span class="tip">Day streak</span>
   </button>
   </div>
   </aside>
@@ -2861,10 +2864,10 @@ button,[role=button],.btn,.chip-btn,.nav-item{-webkit-tap-highlight-color:transp
 
 <!-- ============ MODULE 09: image lightbox (full-screen preview + nav) ============ -->
 <div class="lightbox" id="lightbox" aria-label="Image preview" onclick="if(event.target===this) closeLightbox()">
-  <button class="lb-close" onclick="closeLightbox()" aria-label="Close preview">×</button>
-  <button class="lb-nav lb-prev" onclick="lightboxNav(-1)" aria-label="Previous image">‹</button>
+  <button class="lb-close" onclick="closeLightbox()" aria-label="Close preview"><svg class="ic-svg ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-nav lb-prev" onclick="lightboxNav(-1)" aria-label="Previous image"><svg class="ic-svg ic-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
   <img id="lightboxImg" src="" alt="Attached image">
-  <button class="lb-nav lb-next" onclick="lightboxNav(1)" aria-label="Next image">›</button>
+  <button class="lb-nav lb-next" onclick="lightboxNav(1)" aria-label="Next image"><svg class="ic-svg ic-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
   <div class="lb-cap" id="lightboxCap"></div>
 </div>
 
@@ -2956,6 +2959,10 @@ if(!window.__FB_FAILED__){
   googleProvider = new firebase.auth.GoogleAuthProvider();
 }
 </script>
+<!-- Library: data, screens and the page editor. They only define things at load time. -->
+<script src="/app/js/library-data.js?v=2.0.0"></script>
+<script src="/app/js/library-ui.js?v=2.0.0"></script>
+<script src="/app/js/editor.js?v=2.0.0"></script>
 
 <script>
 /* ================================================================
@@ -3015,7 +3022,7 @@ if(!window.__FB_FAILED__){
 // ---------- 0. Product configuration ----------
 const APP = Object.freeze({
   name: 'JournalOS',
-  version:'1.7.0',
+  version:'2.0.0',
   tagline: 'Write First. Everything Else Second.',
   promise: 'You write. JournalOS remembers, understands, organizes, and reflects.',
   schemaVersion: 1,      // stamped on newly written docs; lets future migrations find old ones
@@ -3169,6 +3176,7 @@ function toastError(err, base, retryFn){
 // toast('text')                          info
 // toast('text', {type:'success'|'error'|'info', action:{label, fn}, ttl})
 // Stacked (max 3), announced to screen readers, never blocks input.
+const TOAST_EDGE_ICONS = /^[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D]+\s*|\s*[\p{Extended_Pictographic}\u2600-\u27BF\uFE0F\u200D]+$/gu;
 function toast(msg, opts){
   opts = opts || {};
   const region = document.getElementById('toastRegion');
@@ -3181,10 +3189,12 @@ function toast(msg, opts){
   el.className = 'toast-item t-' + type;
   el.dataset.msg = msg;
   el.setAttribute('role', type === 'error' ? 'alert' : 'status');
-  const ic = document.createElement('span'); ic.className = 't-ic'; ic.setAttribute('aria-hidden','true');
-  ic.textContent = type === 'error' ? '!' : type === 'success' ? '✓' : 'i';
-  const tx = document.createElement('span'); tx.className = 't-msg'; tx.textContent = msg;
-  el.appendChild(ic); el.appendChild(tx);
+  const glyph = document.createElement('span'); glyph.className = 't-ic'; glyph.setAttribute('aria-hidden','true');
+  glyph.innerHTML = ic(String(msg).indexOf('🔔') === 0 ? 'bell' : type === 'error' ? 'warning' : type === 'success' ? 'check' : 'info');
+  // Icons are drawn as SVG, so decorative emoji at either end of the text are not shown.
+  // `dataset.msg` keeps the raw string (the notification centre matches on it).
+  const tx = document.createElement('span'); tx.className = 't-msg'; tx.textContent = String(msg).replace(TOAST_EDGE_ICONS, '');
+  el.appendChild(glyph); el.appendChild(tx);
   if(opts.action && opts.action.label){
     const b = document.createElement('button'); b.type = 'button'; b.textContent = opts.action.label;
     b.onclick = ()=>{ dismissToast(el); try{ opts.action.fn && opts.action.fn(); }catch(e){ reportError(e,'toast action'); } };
@@ -3212,7 +3222,8 @@ const Dialogs = (function(){
     confirmModal: ()=>closeConfirm(), typeConfirmModal: ()=>closeTypeConfirm(), lifeEditModal: ()=>closeLifeEdit(),
     dayEntriesModal: ()=>closeDayEntries(), moodSheet: ()=>closeMoodSheet(),
     lightbox: ()=>closeLightbox(), onboarding: ()=>finishOnboarding(false),
-    adminGateModal: ()=>closeAdminGate(), adminUserModal: ()=>closeAdminUser()
+    adminGateModal: ()=>closeAdminGate(), adminUserModal: ()=>closeAdminUser(),
+    bookModal: ()=>closeBookModal(), libModal: ()=>LibUI.closeModal()
   };
   const SEL = '.modal-backdrop,.sheet-backdrop,.lightbox';
   function focusables(root){
@@ -3314,15 +3325,17 @@ const ThemeSvc = {
 };
 
 // ---------- 7. UI primitives (shared markup — no per-page copies) ----------
+/* Icon for empty/error boxes: accepts an icon name, a legacy emoji or ready SVG markup. */
+function stateIcon(v){ const i = String(v || 'sparkle'); return i.charAt(0) === '<' ? i : icOrText(i, 'sparkle'); }
 const ui = {
   empty(o){
     const a = o.action ? `<button class="btn btn-primary" onclick="${o.action.onclick}">${escapeHtml(o.action.label)}</button>` : '';
-    return `<div class="state-box ${o.compact?'compact':''}"><div class="st-ic" aria-hidden="true">${o.icon || '✦'}</div>
+    return `<div class="state-box ${o.compact?'compact':''}"><div class="st-ic" aria-hidden="true">${stateIcon(o.icon)}</div>
       <h3>${escapeHtml(o.title)}</h3>${o.body ? `<p>${escapeHtml(o.body)}</p>` : ''}${a}</div>`;
   },
   error(o){
     const a = o.retry ? `<button class="btn" onclick="${o.retry}">Try again</button>` : '';
-    return `<div class="state-box is-error ${o.compact?'compact':''}" role="alert"><div class="st-ic" aria-hidden="true">⚠️</div>
+    return `<div class="state-box is-error ${o.compact?'compact':''}" role="alert"><div class="st-ic" aria-hidden="true">${ic('warning')}</div>
       <h3>${escapeHtml(o.title)}</h3>${o.body ? `<p>${escapeHtml(o.body)}</p>` : ''}${a}</div>`;
   },
   skeleton(){
@@ -3396,7 +3409,11 @@ let __renderQueued = false;
 function requestRender(){
   if(__renderQueued) return;
   __renderQueued = true;
-  requestAnimationFrame(()=>{ __renderQueued = false; render(); });
+  requestAnimationFrame(()=>{ __renderQueued = false; if(editorBusy()) return; render(); });
+}
+function editorBusy(){
+  const d = window.__draft, main = document.getElementById('main');
+  return state.view === 'write' && !!d && !d.id && !!main && main.contains(document.activeElement) && document.activeElement.matches('input,textarea,[contenteditable="true"]');
 }
 
 // ---------- Derived, memoized views of state.entries ----------
@@ -3422,7 +3439,7 @@ function entryById(id){ return derived().byId.get(id) || null; }
 function todayISO(){ return dateToISO(new Date()); }
 function showLoadFailure(){
   document.getElementById('auth').style.display = 'flex';
-  document.getElementById('authForm').innerHTML = `<div class="state-box is-error compact" role="alert"><div class="st-ic" aria-hidden="true">⚠️</div><h3>We couldn't start JournalOS</h3><p>${NET.online ? 'A required part of the app failed to load.' : "You're offline."} Check your connection and try again.</p><button class="btn btn-primary" onclick="location.reload()">Reload</button></div>`;
+  document.getElementById('authForm').innerHTML = `<div class="state-box is-error compact" role="alert"><div class="st-ic" aria-hidden="true">${typeof ic === 'function' ? ic('warning') : '!'}</div><h3>We couldn't start JournalOS</h3><p>${NET.online ? 'A required part of the app failed to load.' : "You're offline."} Check your connection and try again.</p><button class="btn btn-primary" onclick="location.reload()">Reload</button></div>`;
 }
 
 /* ================================================================
@@ -3680,6 +3697,7 @@ async function deleteCollectionChunked(colRef, size){
 function clearLocalDeviceData(){
   try{
     if(state.user){
+      LibData.clearAllDrafts();
       localStorage.removeItem(draftLSKey());
       localStorage.removeItem('journalos_lastNotif_' + state.user.uid);
     }
@@ -3693,7 +3711,8 @@ async function deleteAllUserData(){
     await StorageSvc.removeAll(state.user.uid);
   }
   // 2. Every per-user collection (incl. `meta`, which holds the synced draft)
-  const colNames = ['entries', 'books', ...LIFE_COLLECTIONS, 'searchIndex', 'analytics', 'media', 'meta'];
+  const colNames = ['entries', 'books', ...LIB_COLLECTIONS, ...LIFE_COLLECTIONS, 'moodLogs', 'searchIndex', 'analytics', 'media', 'meta'];
+  PageEditor.reset(); LibData.detach();
   for(const name of colNames) await deleteCollectionChunked(userDocRef().collection(name));
   // 3. The user document itself (settings, profile) and anything left on this device
   await userDocRef().delete();
@@ -3707,7 +3726,7 @@ async function deleteAllUserData(){
    ================================================================ */
 
 // ---------- data gating (loading / error states instead of false "empty" screens) ----------
-const VIEW_DATA = {dashboard:['entries'], timeline:['entries'], calendar:['entries'], shelf:['entries','books'], archive:['entries'], insights:['entries'],
+const VIEW_DATA = {dashboard:['entries'], timeline:['entries'], calendar:['entries'], shelf:['entries','books'], subject:['books'], page:['books'], archive:['entries'], insights:['entries'],
   monthly:['entries'], yearly:['entries'], search:['entries'], life:['life'], privacy:['entries'], mood:['entries']};
 function dataGate(view){
   let need = VIEW_DATA[view] || [];
@@ -3738,7 +3757,7 @@ function showMoreLife(type){ state.lifeLimit[type] = (state.lifeLimit[type] || P
 function showMoreSearch(){
   state.searchLimit += PAGE_SIZE;
   const area = document.getElementById('searchResultsArea');
-  if(area && state.lastHybrid) area.innerHTML = renderSearchResultsList(state.lastHybrid, state.searchQuery.trim(), state.searchMode);
+  if(area && state.lastHybrid){ area.innerHTML = renderSearchResultsList(state.lastHybrid, state.searchQuery.trim(), state.searchMode); LibUI.appendToSearch(area, state.searchQuery.trim()); }
   enhanceA11y(area);
 }
 
@@ -3754,7 +3773,6 @@ function toggleThemeQuick(){ setThemeMode(document.documentElement.getAttribute(
 function syncThemeChipIcon(){
   const el = document.getElementById('themeChip'); if(!el) return;
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  el.textContent = dark ? '☀️' : '🌙';
   el.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
 }
 function syncThemeControl(){
@@ -3790,9 +3808,9 @@ function renderOnboarding(){
     <h3 id="onbTitle">Welcome to JournalOS</h3>
     <p class="lead">Write your journal. JournalOS remembers, organizes, and reflects on it.</p>
     <ul class="onb-list">
-      <li><span aria-hidden="true">🙂</span><span><b>Mood</b> — note how you feel and see patterns over time.</span></li>
-      <li><span aria-hidden="true">🧠</span><span><b>Memory</b> — achievements, plans, people and places are gathered for you (needs an optional AI key).</span></li>
-      <li><span aria-hidden="true">📈</span><span><b>Insights &amp; Ask</b> — reflect on your weeks, or ask questions about your own life.</span></li>
+      <li><span aria-hidden="true">${ic('mood-happy')}</span><span><b>Mood</b> — note how you feel and see patterns over time.</span></li>
+      <li><span aria-hidden="true">${ic('brain')}</span><span><b>Memory</b> — achievements, plans, people and places are gathered for you (needs an optional AI key).</span></li>
+      <li><span aria-hidden="true">${ic('chart')}</span><span><b>Insights &amp; Ask</b> — reflect on your weeks, or ask questions about your own life.</span></li>
     </ul>
     <div class="onb-actions">
       <button class="btn btn-primary" onclick="finishOnboarding(true)">Write Your First Journal</button>
@@ -3902,7 +3920,7 @@ function renderSettings(){
       <div class="settings-row">
         <div><div class="label" id="themeLabel">Theme</div><div class="desc" id="themeSysNote">${mode === 'system' ? 'Following your device: currently ' + ThemeSvc.resolve('system') + '.' : ''}</div></div>
         <div class="seg" id="themeSeg" role="radiogroup" aria-labelledby="themeLabel">
-          ${[['light','☀️ Light'],['dark','🌙 Dark'],['system','🖥 System']].map(m=>`<button type="button" role="radio" data-mode="${m[0]}" aria-checked="${mode===m[0]}" onclick="setThemeMode('${m[0]}')">${m[1]}</button>`).join('')}
+          ${[['light',ic('sun') + ' Light'],['dark',ic('moon') + ' Dark'],['system',ic('monitor') + ' System']].map(m=>`<button type="button" role="radio" data-mode="${m[0]}" aria-checked="${mode===m[0]}" onclick="setThemeMode('${m[0]}')">${m[1]}</button>`).join('')}
         </div>
       </div>
       ${typeof accentPickerHTML==='function' ? accentPickerHTML() : ''}
@@ -4083,7 +4101,7 @@ function renderPrivacy(){
   `;
 }
 function clearThisDevice(){
-  confirmAction('Clear data on this device?', 'The unsaved draft stored in this browser will be removed. Anything already saved to your account is not affected.', ()=>{
+  confirmAction('Clear data on this device?', 'Unsaved drafts stored in this browser (journal and library pages) will be removed. Anything already saved to your account is not affected.', ()=>{
     clearLocalDeviceData(); toast('Cleared.', {type:'success'});
   }, 'Clear');
 }
@@ -4099,7 +4117,11 @@ async function loadAllAnalytics(){
 async function prepareExport(){
   let partial = false;
   try{ await withTimeout(loadAllAnalytics(), 20000); }catch(e){ partial = true; reportError(e, 'export analytics'); }
-  return {data: buildExportData(), partial};
+  const data = buildExportData();
+  // the library is the person's writing: if it cannot be read, fail loudly rather than export without it
+  const lib = await LibData.loadForExport();
+  data.library = {subjects: lib.subjects, chapters: lib.chapters, pages: lib.pages, reading: lib.reading};
+  return {data, partial};
 }
 async function exportDataJSON(){
   if(!canUseFeature('export')){ toast('এই অ্যাকাউন্টে এক্সপোর্ট বন্ধ করা আছে।', {type:'error'}); return; }
@@ -4176,9 +4198,9 @@ function renderMediaSectionInner(draft){
     <div class="section-title" style="margin-top:18px;">Attachments</div>
     ${ok ? '' : `<div class="ai-note" style="margin:0 0 8px;color:var(--danger);" role="alert">Attachments are unavailable right now (file storage isn't connected). Your journal text is unaffected.</div>`}
     <div class="media-toolbar">
-      <button type="button" class="btn btn-sm" ${ok ? '' : 'disabled'} onclick="document.getElementById('imagePickInput').click()">🖼️ Add image</button>
+      <button type="button" class="btn btn-sm" ${ok ? '' : 'disabled'} onclick="document.getElementById('imagePickInput').click()">${ic('image')} Add image</button>
       <input type="file" id="imagePickInput" accept="image/*" multiple aria-label="Choose images" onchange="handleImagePick(this.files, '${draft.id}')">
-      ${rec || !canUseFeature('voice') ? '' : `<button type="button" class="btn btn-sm" ${ok ? '' : 'disabled'} onclick="startVoiceRecording('${draft.id}')">🎙 Add voice</button>`}
+      ${rec || !canUseFeature('voice') ? '' : `<button type="button" class="btn btn-sm" ${ok ? '' : 'disabled'} onclick="startVoiceRecording('${draft.id}')">${ic('mic')} Add voice</button>`}
     </div>
     ${rec ? renderRecordingBar() : ''}
     ${images.length ? `<div class="media-gallery" id="mediaGallery">${images.map((m,i)=>renderImageThumb(m,i,images)).join('')}</div>` : ''}
@@ -4198,8 +4220,8 @@ function renderImageThumb(m, index, all){
   const p = state.pendingMedia[m.id];
   const src = mediaSrc(m);
   let overlay = '', cls = '', click = '';
-  if(p && p.status === 'uploading') overlay = `<div class="state" role="status">⬆️ Uploading… <span id="mprog_${m.id}">${p.progress || 0}</span>%</div>`;
-  else if(p && p.status === 'failed') overlay = `<div class="state fail" role="alert">⚠️ Not uploaded<br><button class="btn btn-sm" onclick="event.stopPropagation();retryMediaUpload('${m.id}')">Retry</button></div>`;
+  if(p && p.status === 'uploading') overlay = `<div class="state" role="status">${ic('upload')} Uploading… <span id="mprog_${m.id}">${p.progress || 0}</span>%</div>`;
+  else if(p && p.status === 'failed') overlay = `<div class="state fail" role="alert">${ic('warning')} Not uploaded<br><button class="btn btn-sm" onclick="event.stopPropagation();retryMediaUpload('${m.id}')">Retry</button></div>`;
   else if(!src) cls = 'is-missing';
   else click = `onclick="openLightbox('${m.journalId}',${all.filter(x=>!state.pendingMedia[x.id]).indexOf(m)})"`;
   const alt = escapeAttr(m.caption || 'Attached image');
@@ -4207,7 +4229,7 @@ function renderImageThumb(m, index, all){
       ${src ? `<img src="${escapeAttr(src)}" alt="${alt}" loading="lazy">` : `<span>Image unavailable</span>`}
       ${overlay}
       ${m.caption ? `<div class="cap">${escapeHtml(m.caption)}</div>` : ''}
-      <button type="button" class="rm" aria-label="Remove image" onclick="event.stopPropagation();removeMedia('${m.id}')">×</button>
+      <button type="button" class="rm" aria-label="Remove image" onclick="event.stopPropagation();removeMedia('${m.id}')">${ic('x')}</button>
     </div>`;
 }
 function renderVoiceRow(m){
@@ -4220,13 +4242,13 @@ function renderVoiceRow(m){
   else if(m.transcriptStatus === 'failed') stateStr = `<span class="vstate fail">Transcription failed — <a href="javascript:void(0)" onclick="transcribeVoice('${m.id}')">retry</a></span>`;
   const src = mediaSrc(m);
   return `<div class="voice-row" id="voiceRow_${m.id}">
-      <span aria-hidden="true">🎙</span><span class="dur">${durStr}</span>
+      <span aria-hidden="true">${ic('mic')}</span><span class="dur">${durStr}</span>
       ${src ? `<audio controls src="${escapeAttr(src)}"></audio>` : `<span class="vstate">Recording unavailable</span>`}
       ${stateStr}
       ${!p && src && canUseFeature('voiceTranscription') && !m.transcript && m.transcriptStatus !== 'transcribing' ? `<button type="button" class="btn btn-sm" onclick="transcribeVoice('${m.id}')">Transcribe</button>` : ''}
       <button type="button" class="btn btn-sm btn-danger" onclick="removeMedia('${m.id}')">Delete</button>
       ${m.transcript ? `<div class="voice-transcript" style="width:100%;">
-        <div style="font-size:11px;color:var(--text-faint);margin-bottom:4px;">✦ AI transcript — auto-generated, may contain errors. Edit if needed; your journal text is unaffected.</div>
+        <div style="font-size:11px;color:var(--text-faint);margin-bottom:4px;">${ic('sparkle')} AI transcript — auto-generated, may contain errors. Edit if needed; your journal text is unaffected.</div>
         <textarea aria-label="Transcript" onchange="editTranscript('${m.id}', this.value)">${escapeHtml(m.transcript)}</textarea>
       </div>` : ''}
     </div>`;
@@ -4537,7 +4559,7 @@ function applyGlobalGates(){
   const host = document.getElementById('appLock');
   if(!host) return;
   if(lock){
-    host.innerHTML = `<div class="lock-card"><div class="lock-ic">${lock.icon}</div><h2>${escapeHtml(lock.title)}</h2>
+    host.innerHTML = `<div class="lock-card"><div class="lock-ic">${icOrText(lock.icon, 'lock')}</div><h2>${escapeHtml(lock.title)}</h2>
       <p>${escapeHtml(lock.body)}</p>${lock.actions !== undefined ? `<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">${lock.actions}${lock.actions ? '<button class="btn" onclick="logout()">Sign out</button>' : ''}</div>` : '<button class="btn" onclick="logout()">Sign out</button>'}</div>`;
     host.classList.add('show');
   } else { host.classList.remove('show'); host.innerHTML=''; }
@@ -4780,13 +4802,19 @@ function applyMoodEmojis(){
 }
 function hasMood(id){ return !!id && MOODS.some(m=>m.id===id); }
 function moodInfo(id){ return MOODS.find(m=>m.id===id) || MOOD_NONE; }
+/* Mood face as HTML: our SVG face, unless the user or admin chose their own emoji for this mood. */
+function moodGlyph(m){
+  const mood = m || MOOD_NONE;
+  if(mood.emoji && mood.emoji !== defaultMoodEmoji(mood.id)) return `<span class="mood-face is-custom" aria-hidden="true">${escapeHtml(mood.emoji)}</span>`;
+  return ic('mood-' + (mood.id || 'none'), 'mood-face');
+}
 // One place that decides how a mood is shown on an entry — returns an empty
 // string when there's no mood, so an unlogged mood never shows up as a chip.
 function moodChip(entry, opts){
   const o = opts || {};
   if(!entry || !hasMood(entry.mood)) return o.showNone ? `<span class="mood-chip mood-none">${MOOD_NONE.label}</span>` : '';
   const m = moodInfo(entry.mood);
-  let out = `<span class="mood-chip ${m.cls}">${m.emoji} ${m.label}</span>`;
+  let out = `<span class="mood-chip ${m.cls}">${moodGlyph(m)} ${m.label}</span>`;
   if(o.intensity && typeof entry.moodIntensity === 'number'){
     out += `<span class="intensity-tag">${o.intensityLabel ? 'Intensity ' : ''}${entry.moodIntensity}/10</span>`;
   }
@@ -5727,6 +5755,8 @@ function boot(){
  if(unsubMoodLogs){ unsubMoodLogs(); unsubMoodLogs=null; }
  state.moodLogs = []; state.loaded.moodLogs = false;
     detachBooksListener();
+    PageEditor.reset(); LibData.detach(); LibData.contentCache.clear();
+    Object.assign(state, {subjectId:null, pageId:null, pageMode:null, pageJump:null, libTab:null, bookTab:null, obQ:'', subjectQ:'', closedChapters:null});
     if(unsubUserDoc){ unsubUserDoc(); unsubUserDoc=null; }
     detachLifeListeners();
     detachSearchIndexListener();
@@ -5772,6 +5802,7 @@ function boot(){
         attachAppConfigListener,   // global config (features, branding, maintenance)
         attachUserDocListener,
         attachEntriesListener,
+        attachMoodLogsListener,    // quick mood logs (Mood screen, trends, export)
         attachLifeListeners,
         attachAdminRoleCheck,      // is this person an administrator? (decides if the Backend entry exists)
         attachBooksListener,       // the bookshelf (custom books); the Daily Journal needs no document
@@ -5792,6 +5823,7 @@ function boot(){
 function showAuth(){
   document.getElementById('auth').style.display='flex';
   document.getElementById('app').classList.remove('shown');
+  document.getElementById('main').innerHTML = ''; // don't leave the previous account's text in the page
 }
 function showApp(){
   document.getElementById('auth').style.display='none';
@@ -5861,7 +5893,7 @@ function navSync(){
 }
 /* Mobile app bar: when the page title scrolls out of view it appears in the top bar and stays there. */
 /* ---------------- Sticky bars: tab bars and filter bars pin under the header; the Library list scrolls inside its own box ---------------- */
-function syncBottomNav(){ document.querySelectorAll('.bn-item[data-view="timeline"]').forEach(b => b.classList.toggle('active', ['timeline', 'calendar', 'shelf'].includes(state.view))); }
+function syncBottomNav(){ document.querySelectorAll('.bn-item[data-view="timeline"]').forEach(b => b.classList.toggle('active', ['timeline', 'calendar', 'shelf', 'subject'].includes(state.view))); }
 let SCROLL_RAF = 0, STICK_RO = null;
 function onScrollUi(){
   if(SCROLL_RAF) return;
@@ -5945,13 +5977,15 @@ function go(view, param){
   if(!JNAV.stack.length) JNAV.first = state.view || 'dashboard';
   state.view = view;
   state.editingId = (view==='write') ? (param||null) : state.editingId;
-  if(view==='shelf') state.shelfBook = param || null;
+  if(view==='shelf'){ state.shelfBook = param || null; }
+  if(view==='subject') state.subjectId = param || state.subjectId;
+  if(view==='page') state.pageId = param || state.pageId;
   if(view==='write' && !param){ state.writeBookId = state.writeBookIdOnce || null; state.writeBookIdOnce = null; }
   if(view!=='write') state.focusMode = false;
   else if(enteringWrite) state.focusMode = false; // always open in normal mode; Focus only via the ⛶ Focus button
   if(['search','settings'].includes(view)) ensureSearchIndexListener();
   if(view==='write'){ state.draftRecoveryResolved = false; state.appliedDraftData = null; } // re-check for a recoverable draft on every fresh entry into the editor
-  document.querySelectorAll('.nav-item,.bn-item').forEach(b=>{ const on = b.dataset.view===view || (view==='shelf' && b.dataset.view==='timeline'); b.classList.toggle('active', on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  document.querySelectorAll('.nav-item,.bn-item').forEach(b=>{ const on = b.dataset.view===view || (['shelf','subject','page'].includes(view) && b.dataset.view==='timeline'); b.classList.toggle('active', on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   render();
   document.getElementById('sidebar').classList.remove('open');
   document.querySelector('.overlay').classList.remove('show');
@@ -5962,8 +5996,9 @@ function go(view, param){
   document.getElementById('main').scrollTop = 0;
   window.scrollTo(0,0);
   if(enteringWrite && state.focusMode) toggleFocusMode(true);
-  navPush(state.view, state.view === 'write' ? state.editingId : (state.view === 'shelf' ? state.shelfBook : null));
+  navPush(state.view, navParam());
 }
+function navParam(){ return ({write: state.editingId, shelf: state.shelfBook, subject: state.subjectId, page: state.pageId})[state.view] || null; }
 function toggleSidebar(){
   document.getElementById('sidebar').classList.toggle('open');
   document.querySelector('.overlay').classList.toggle('show');
@@ -6117,7 +6152,7 @@ function closeMoodSheet(){ document.getElementById('moodSheet').classList.remove
 function renderQuickMoodOptions(){
   const el = document.getElementById('quickMoodGrid');
   if(!el) return;
-  el.innerHTML = MOODS.map(m=>`<button type="button" class="mood-opt" onclick="quickLogMood('${m.id}')">${m.emoji} ${m.label}</button>`).join('');
+  el.innerHTML = MOODS.map(m=>`<button type="button" class="mood-opt" onclick="quickLogMood('${m.id}')">${moodGlyph(m)} ${m.label}</button>`).join('');
 }
 function startQuickWrite(){
   closeQuickAdd();
@@ -6130,7 +6165,11 @@ function startQuickWrite(){
 let __lastView = null;
 function render(){ const main = document.getElementById('main'); if(state.view !== 'timeline') state.libPop = null;
   document.body.dataset.view = state.view; requestAnimationFrame(() => { syncPageTitle(); navSync(); syncBottomNav(); onScrollUi(); });
+  if(state.view !== 'page') PageEditor.leave();
+  // The page reader owns its DOM while it is open: data updates only refresh the chrome, never the text being typed.
+  else if(PageEditor.isMounted(state.pageId)){ PageEditor.onData(); return; }
   const views = {
+    subject: () => LibUI.subjectView(), page: () => PageEditor.view(),
     dashboard: renderDashboard, write: renderWrite, timeline: renderTimeline, calendar: renderCalendar, shelf: renderShelf,
     search: renderSearch, archive: renderArchive, insights: renderInsights, monthly: renderMonthly,
     yearly: renderYearly, life: renderLifeHub, settings: renderSettings, privacy: renderPrivacy,
@@ -6148,6 +6187,7 @@ function render(){ const main = document.getElementById('main'); if(state.view !
   const fk = viewChanged ? null : captureFocus(main);   // keep typing/tab position through same-view re-renders
   const y = window.scrollY;
   main.innerHTML = html;
+  if(state.view === 'page' && gate.status === 'ready') PageEditor.mount();
   if(viewChanged && !REDUCED_MOTION.matches){ main.classList.remove('view-anim'); requestAnimationFrame(()=>main.classList.add('view-anim')); } // animate view changes only — not every data update
   else if(!viewChanged) window.scrollTo(0, y);
   enhanceA11y(main);
@@ -6254,7 +6294,29 @@ function promptIndex(){
   if(!(i >= 0)) i = Math.floor(Date.now() / 86400000);
   return i % WRITING_PROMPTS.length;
 }
-function nextPrompt(){ try{ sessionStorage.setItem('journalos.promptIdx', String((promptIndex() + 3) % WRITING_PROMPTS.length)); }catch(e){} render(); }
+function nextPrompt(){ if(window.speechSynthesis) window.speechSynthesis.cancel(); try{ sessionStorage.setItem('journalos.promptIdx', String((promptIndex() + 4) % WRITING_PROMPTS.length)); }catch(e){} render(); }
+function setListenState(on){ const b = document.getElementById('drfListen'); if(b){ b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); } }
+/* Read the prompt aloud with the device's own voices; a second tap stops it. */
+function speakPrompt(i){
+  const synth = window.speechSynthesis; if(!synth) return;
+  if(synth.speaking){ synth.cancel(); setListenState(false); return; }
+  const text = WRITING_PROMPTS[i] || '';
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = /[\u0980-\u09FF]/.test(text) ? 'bn-BD' : 'en-US';
+  const voices = synth.getVoices();
+  if(voices.length && !voices.some(v => v.lang.toLowerCase().startsWith(u.lang.slice(0, 2)))){
+    toast(u.lang === 'bn-BD' ? 'এই ডিভাইসে বাংলা ভয়েস নেই।' : 'No matching voice on this device.', {type:'info'}); return;
+  }
+  u.onend = u.onerror = () => setListenState(false);
+  setListenState(true); synth.speak(u);
+}
+async function sharePrompt(i){
+  const text = WRITING_PROMPTS[i] || '';
+  try{
+    if(navigator.share){ await navigator.share({title:'JournalOS', text}); return; }
+    await navigator.clipboard.writeText(text); toast('Prompt copied.', {type:'success'});
+  }catch(e){ if(e && e.name === 'AbortError') return; toast('Could not share the prompt on this device.', {type:'error'}); }
+}
 function startPrompt(i){ window.__promptSeed = {t: WRITING_PROMPTS[typeof i === 'number' ? i : promptIndex()], at: Date.now()}; go('write'); }
 function takePromptSeed(){ const s = window.__promptSeed; window.__promptSeed = null; return s && Date.now() - s.at < 15000 ? s.t : ''; }
 const GENTLE_LINES = ['A few honest sentences are enough. Writing today already counts.', 'There is no right way to journal. Start with one line.', 'You do not have to write about everything. Just what matters today.', 'Missed a day? Nothing is lost. Your journal is here when you are.', 'Small entries add up to a whole year of you.'];
@@ -6262,7 +6324,7 @@ function gentleHtml(today){
   let gone = ''; try{ gone = localStorage.getItem('journalos.gentle') || ''; }catch(e){}
   if(gone === today) return '';
   const line = GENTLE_LINES[Math.floor(Date.now() / 86400000) % GENTLE_LINES.length];
-  return `<div class="gentle" role="note"><span class="sp" aria-hidden="true">✦</span><span class="t">${escapeHtml(line)}</span><button type="button" aria-label="Dismiss this note" onclick="dismissGentle(this)">✕</button></div>`;
+  return `<div class="gentle" role="note"><span class="sp" aria-hidden="true">${ic('sparkle')}</span><span class="t">${escapeHtml(line)}</span><button type="button" aria-label="Dismiss this note" onclick="dismissGentle(this)">${ic('x')}</button></div>`;
 }
 function dismissGentle(btn){ try{ localStorage.setItem('journalos.gentle', todayISO()); }catch(e){} const n = btn.closest('.gentle'); if(n) n.remove(); }
 /* ---------------- Daily mood log (separate from the mood of a journal entry) + dashboard widgets ---------------- */
@@ -6275,7 +6337,7 @@ function attachMoodLogsListener(){
   unsubMoodLogs = moodLogsColRef().orderBy('at', 'desc').limit(1500).onSnapshot(snap => {
     state.moodLogs = snap.docs.map(d => { const x = d.data(); return {id: d.id, date: x.date, at: x.at || '', mood: x.mood, intensity: (x.intensity >= 1 && x.intensity <= 10) ? x.intensity : 5, note: typeof x.note === 'string' ? x.note : ''}; }).filter(l => hasMood(l.mood) && l.date);
     state.loaded.moodLogs = true; requestRender();
-  }, err => { console.warn('moodLogs listener', err && err.code); state.loaded.moodLogs = true; });
+  }, err => { console.warn('moodLogs listener', err && err.code); state.loaded.moodLogs = true; requestRender(); });
 }
 async function logDailyMood(moodId, intensity, note){
   if(!assertCanWrite('mood') || !state.user || !hasMood(moodId)) return false;
@@ -6322,7 +6384,7 @@ function localMoodInsight(){
   moodDayMap().forEach((v, k) => { if(k >= ck){ c[v.mood] = (c[v.mood] || 0) + 1; n++; } });
   if(n < 3) return 'Log a few moods and entries, and patterns will start to appear here.';
   const top = Object.entries(c).sort((a, b) => b[1] - a[1])[0], m = moodInfo(top[0]);
-  return `Over the last 30 days you most often felt ${m.label.toLowerCase()} ${m.emoji} (${top[1]} of ${n} logged days).`;
+  return `Over the last 30 days you most often felt ${m.label.toLowerCase()} (${top[1]} of ${n} logged days).`;
 }
 /* ---- dashboard widgets ---- */
 function dashStats(todayEntry, todayWords, wordsDelta, streak, total, month){
@@ -6332,31 +6394,50 @@ function dashStats(todayEntry, todayWords, wordsDelta, streak, total, month){
   ${item("go('write')", 'Words today', todayWords.toLocaleString(), wordsDelta > 0 ? `▲ ${wordsDelta} vs yesterday` : wordsDelta < 0 ? `▼ ${Math.abs(wordsDelta)} vs yesterday` : 'Same as yesterday')}
   ${item("go('insights')", 'Day streak', streak, streak >= 2 ? 'Keep it going' : 'Write today to start one')}
   ${item("go('timeline')", 'Entries', total.toLocaleString(), `${month} this month`)}
-  ${item("go('mood')", 'Mood now', m ? `${m.emoji} ${escapeHtml(m.label)}` : '—', last ? `${last.intensity}/10 · ${timeLabel(last.at)}` : 'Tap to log')}
+  ${item("go('mood')", 'Mood now', m ? `${moodGlyph(m)} ${escapeHtml(m.label)}` : '—', last ? `${last.intensity}/10 · ${timeLabel(last.at)}` : 'Tap to log')}
   </div>`;
 }
 function dashMoodCheckin(){
   const logs = todayMoodLogs(), last = logs[logs.length - 1], m = last ? moodInfo(last.mood) : null;
-  const status = last ? `<b>${m.emoji} ${escapeHtml(m.label)}</b> · ${last.intensity}/10 · ${timeLabel(last.at)}${logs.length > 1 ? ` · ${logs.length} logs today` : ''}` : 'Tap a mood to log it. You can fine-tune it later.';
+  const status = last ? `<b>${moodGlyph(m)} ${escapeHtml(m.label)}</b> · ${last.intensity}/10 · ${timeLabel(last.at)}${logs.length > 1 ? ` · ${logs.length} logs today` : ''}` : 'Tap a mood to log it. You can fine-tune it later.';
   return `<section class="tile dash-mood"><div class="dp-head"><div><div class="t">How are you feeling?</div><div class="dm-s">${status}</div></div><button type="button" class="another" onclick="go('mood')">Mood Entry →</button></div>
-  <div class="dm-orbs" role="group" aria-label="Quick mood">${MOODS.map(x => `<button type="button" class="dm-orb ${x.cls}${last && last.mood === x.id ? ' on' : ''}" onclick="dashQuickMood('${x.id}')" title="${escapeAttr(x.label)}" aria-label="Log ${escapeAttr(x.label)}">${x.emoji}</button>`).join('')}</div></section>`;
+  <div class="dm-orbs" role="group" aria-label="Quick mood">${MOODS.map(x => `<button type="button" class="dm-orb ${x.cls}${last && last.mood === x.id ? ' on' : ''}" onclick="dashQuickMood('${x.id}')" title="${escapeAttr(x.label)}" aria-label="Log ${escapeAttr(x.label)}">${moodGlyph(x)}</button>`).join('')}</div></section>`;
 }
 function dashJournalCard(todayEntry, todayWords){
   return `<section class="tile dash-today"><div class="dt-eyebrow">Today's journal</div>${todayEntry ? `<h2>${escapeHtml(todayEntry.title || 'Untitled')}</h2><p>${escapeHtml(entryPreview(todayEntry, 170))}</p>
   <div class="dt-foot">${moodChip(todayEntry, {intensity: true})}<span class="intensity-tag">${todayWords} words</span><button type="button" class="btn btn-primary btn-sm" onclick="go('write','${todayEntry.id}')">Continue writing</button></div>`
   : `<h2>Nothing written yet today</h2><p>A few honest sentences are enough.</p><div class="dt-foot"><button type="button" class="btn btn-primary btn-sm" onclick="go('write')">Write today's journal</button></div>`}</section>`;
 }
+/* The day's prompt as a calm reading card, with Write / Listen / Share. */
+function dashReflection(){
+  const i = promptIndex(), text = WRITING_PROMPTS[i];
+  const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+  return `<section class="dash-reflect" aria-label="Today's writing prompt">
+    <div class="drf-card">
+      <span class="drf-q" aria-hidden="true">\u201C</span>
+      <p class="drf-eyebrow">Today's prompt</p>
+      <p class="drf-text">${escapeHtml(text)}</p>
+      <button type="button" class="drf-next" onclick="nextPrompt()" aria-label="Show another prompt" title="Another prompt">${ic('refresh')}</button>
+    </div>
+    <div class="drf-actions">
+      <button type="button" class="drf-act primary" onclick="startPrompt(${i})"><span>${ic('edit')}</span>Write</button>
+      ${canSpeak ? `<button type="button" class="drf-act" id="drfListen" aria-pressed="false" onclick="speakPrompt(${i})"><span>${ic('volume')}</span>Listen</button>` : ''}
+      <button type="button" class="drf-act" onclick="sharePrompt(${i})"><span>${ic('share')}</span>Share</button>
+    </div>
+  </section>`;
+}
 function dashPrompts(){
-  const b = promptIndex(), N = WRITING_PROMPTS.length, idx = [0, 1, 2].map(k => (b + k) % N);
-  return `<section class="tile dash-prompts"><div class="dp-head"><span class="t">Writing prompts for today</span><button type="button" class="another" onclick="nextPrompt()">Refresh <span aria-hidden="true">↻</span></button></div>
+  const b = promptIndex(), N = WRITING_PROMPTS.length, idx = [1, 2, 3].map(k => (b + k) % N);
+  return `<section class="tile dash-prompts"><div class="dp-head"><span class="t">More writing prompts</span><button type="button" class="another" onclick="nextPrompt()">Refresh ${ic('refresh')}</button></div>
   <div class="dp-grid">${idx.map(i => `<button type="button" class="dp-chip" onclick="startPrompt(${i})">${escapeHtml(WRITING_PROMPTS[i])}</button>`).join('')}</div></section>`;
 }
 function dashHeatmap(){ return `<section class="tile dash-heat"><div class="dp-head"><span class="t">Mood heatmap</span><button type="button" class="another" onclick="go('mood')">Details →</button></div>${moodHeatmapHtml(16)}</section>`; }
 function dashWeek(dv, streak){
   const today = todayISO(), dow = (new Date().getDay() + 6) % 7;
   const days = Array.from({length: 7}, (_, i) => { const d = new Date(); d.setDate(d.getDate() - dow + i); const key = dateToISO(d); return {done: dv.byDate.has(key), today: key === today, future: key > today, label: fmtDate(key, {weekday: 'short'})}; });
-  return `<section class="tile dash-week2"><div class="dp-head"><span class="t">This week</span><span class="streak-pill">🔥 ${streak} day streak</span></div>
-  <div class="wk2">${days.map(d => `<div class="${d.today ? 'today' : ''}${d.future ? ' future' : ''}" title="${d.done ? 'Written' : 'No entry'}"><span class="fl${d.done ? ' on' : ''}" aria-hidden="true">🔥</span><span class="dn">${escapeHtml(d.label)}</span></div>`).join('')}</div></section>`;
+  return `<section class="tile dash-streak" aria-label="This week's writing streak">
+  <div class="wk2">${days.map(d => `<div class="${d.today ? 'today' : ''}${d.future ? ' future' : ''}" title="${d.label}: ${d.done ? 'written' : 'no entry'}"><span class="fl${d.done ? ' on' : ''}" aria-hidden="true">${ic('flame', 'fill')}</span><span class="dn">${escapeHtml(d.label)}</span><span class="sr-only">${d.done ? 'written' : 'no entry'}</span></div>`).join('')}</div>
+  <button type="button" class="ds-count" onclick="go('insights')"><b>${pad2(streak)} ${streak === 1 ? 'Day' : 'Days'}</b><span>Streak</span></button></section>`;
 }
 function dashInsight(todayEntry){
   const has = todayEntry && todayEntry.content && todayEntry.content.trim().length >= 12;
@@ -6389,7 +6470,7 @@ function renderMood(){
   <div class="page-head"><div><h1>Mood Entry</h1><div class="sub">How are you feeling right now? This is your all-day mood. The mood of a journal entry stays with that entry.</div></div></div>
   <section class="mood-studio" style="--mc:${m ? `var(--mood-${m.id}-bg, var(--accent-soft))` : 'var(--accent-soft)'}">
     <div class="ms-aura" aria-hidden="true"></div>
-    <div class="ms-orbs" role="radiogroup" aria-label="Mood">${MOODS.map(x => `<button type="button" role="radio" aria-checked="${d.mood === x.id}" class="orb${d.mood === x.id ? ' on' : ''}" style="--oc:var(--mood-${x.id}-bg, var(--accent-soft))" onclick="moodPick('${x.id}')"><span class="em">${x.emoji}</span><span class="nm">${escapeHtml(x.label)}</span></button>`).join('')}</div>
+    <div class="ms-orbs" role="radiogroup" aria-label="Mood">${MOODS.map(x => `<button type="button" role="radio" aria-checked="${d.mood === x.id}" class="orb${d.mood === x.id ? ' on' : ''}" style="--oc:var(--mood-${x.id}-bg, var(--accent-soft))" onclick="moodPick('${x.id}')"><span class="em">${moodGlyph(x)}</span><span class="nm">${escapeHtml(x.label)}</span></button>`).join('')}</div>
     <div class="ms-meter">
       <div class="ms-read"><b>${d.intensity}</b><span>/10</span><em>${MOOD_WORDS[d.intensity]}</em></div>
       <div class="ms-bars" role="slider" tabindex="0" aria-label="Intensity" aria-valuemin="1" aria-valuemax="10" aria-valuenow="${d.intensity}" aria-valuetext="${MOOD_WORDS[d.intensity]}" onkeydown="moodKey(event)">${Array.from({length: 10}, (_, i) => `<button type="button" tabindex="-1" class="bar${i < d.intensity ? ' on' : ''}" style="--h:${34 + i * 7}%" onclick="moodIntensity(${i + 1})" aria-label="Intensity ${i + 1}"></button>`).join('')}</div>
@@ -6398,9 +6479,9 @@ function renderMood(){
   </section>
   <div class="mood-cols">
     <section class="tile"><div class="dp-head"><span class="t">Today</span><span class="dm-s">${logs.length} log${logs.length === 1 ? '' : 's'}</span></div>
-    ${!state.loaded.moodLogs ? ui.skeletonLines(2) : logs.length ? logs.map(l => { const x = moodInfo(l.mood); return `<div class="ml-row"><span class="mood-chip ${x.cls}">${x.emoji} ${escapeHtml(x.label)}</span><span class="ml-bar"><i style="width:${l.intensity * 10}%"></i></span><span class="ml-n">${l.intensity}/10</span><span class="ml-t">${timeLabel(l.at)}</span><button type="button" class="ml-x" aria-label="Remove this mood" onclick="deleteMoodLog('${l.id}')">✕</button>${l.note ? `<p class="ml-note">${escapeHtml(l.note)}</p>` : ''}</div>`; }).join('') : '<div class="empty">No mood logged yet today.</div>'}</section>
+    ${!state.loaded.moodLogs ? ui.skeletonLines(2) : logs.length ? logs.map(l => { const x = moodInfo(l.mood); return `<div class="ml-row"><span class="mood-chip ${x.cls}">${moodGlyph(x)} ${escapeHtml(x.label)}</span><span class="ml-bar"><i style="width:${l.intensity * 10}%"></i></span><span class="ml-n">${l.intensity}/10</span><span class="ml-t">${timeLabel(l.at)}</span><button type="button" class="ml-x" aria-label="Remove this mood" onclick="deleteMoodLog('${l.id}')">${ic('x')}</button>${l.note ? `<p class="ml-note">${escapeHtml(l.note)}</p>` : ''}</div>`; }).join('') : '<div class="empty">No mood logged yet today.</div>'}</section>
     <section class="tile"><div class="dp-head"><span class="t">Last 14 days</span></div>
-    <div class="trend14" role="img" aria-label="Mood intensity for the last 14 days">${days.map(x => { const m2 = x.v ? moodInfo(x.v.mood) : null; return `<div title="${escapeAttr(m2 ? fmtDate(x.key, {month: 'short', day: 'numeric'}) + ' · ' + m2.label + ' ' + x.v.intensity + '/10' : fmtDate(x.key, {month: 'short', day: 'numeric'}))}"><span class="e">${m2 ? m2.emoji : ''}</span><span class="b ${m2 ? m2.cls : ''}" style="height:${x.v ? x.v.intensity * 9 + 6 : 6}px"></span><span class="d">${escapeHtml(x.l)}</span></div>`; }).join('')}</div></section>
+    <div class="trend14" role="img" aria-label="Mood intensity for the last 14 days">${days.map(x => { const m2 = x.v ? moodInfo(x.v.mood) : null; return `<div title="${escapeAttr(m2 ? fmtDate(x.key, {month: 'short', day: 'numeric'}) + ' · ' + m2.label + ' ' + x.v.intensity + '/10' : fmtDate(x.key, {month: 'short', day: 'numeric'}))}"><span class="e">${m2 ? moodGlyph(m2) : ''}</span><span class="b ${m2 ? m2.cls : ''}" style="height:${x.v ? x.v.intensity * 9 + 6 : 6}px"></span><span class="d">${escapeHtml(x.l)}</span></div>`; }).join('')}</div></section>
   </div>
   <section class="tile"><div class="dp-head"><span class="t">Mood heatmap</span><span class="dm-s">Daily logs first, otherwise the mood of that day's journal</span></div>${moodHeatmapHtml(26)}</section>`;
 }
@@ -6434,30 +6515,36 @@ function renderDashboard(){
   // Short, calm supporting line under the date — only when it has something
   // meaningful to say, never forced.
   let supportLine = '';
-  if(streak >= 2) supportLine = `🔥 ${streak}-day streak চলছে — আজও একটু লিখে রাখো।`;
+  if(streak >= 2) supportLine = `${streak}-day streak চলছে — আজও একটু লিখে রাখো।`;
   else if(!todayEntry) supportLine = 'আজকের একটা ছোট মুহূর্ত হলেও লিখে রাখো।';
   const memTile = dashSectionOn('memories') && typeof dashMemoryTile === 'function' ? dashMemoryTile() : '';
   const planTile = dashSectionOn('planTile') && typeof dashPlanTile === 'function' ? dashPlanTile() : '';
   const monthCount = activeEntries.filter(e => e.date.slice(0, 7) === today.slice(0, 7)).length;
   const supportTxt = supportLine ? ` · ${supportLine}` : '';
+  const u = state.user || {}, initial = (u.name || u.email || '?').trim().charAt(0).toUpperCase();
+  const showStreak = dashSectionOn('streakStats'), showToday = dashSectionOn('todayJournal');
   return `
-  <div class="page-head">
-  <div><h1>Good ${dayPart()}, ${escapeHtml(state.user.name)}.</h1>
-  <div class="sub">${fmtDate(today,{weekday:'long', month:'long', day:'numeric'})}${supportTxt}</div></div>
-  </div>
+  <header class="dash-hero">
+    <button type="button" class="dh-avatar" onclick="go('settings')" aria-label="Open settings">${u.photoURL ? `<img src="${escapeAttr(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : `<span aria-hidden="true">${escapeHtml(initial)}</span>`}</button>
+    <div class="dh-text"><p class="dh-hi">Good ${dayPart()}</p><h1>${escapeHtml(u.name || 'You')}</h1>
+    <p class="dh-date">${fmtDate(today,{weekday:'long', month:'long', day:'numeric'})}${supportTxt}</p></div>
+  </header>
 
   ${gentleHtml(today)}
-  ${dashSectionOn('streakStats') ? dashStats(todayEntry, todayWords, wordsDelta, streak, activeEntries.length, monthCount) : ''}
+  ${showStreak || showToday ? `<div class="dash-top${showStreak && showToday ? ' both' : ''}">
+    ${showStreak ? dashWeek(dv, streak) : ''}
+    ${showToday ? dashReflection() : ''}
+    ${showStreak ? dashStats(todayEntry, todayWords, wordsDelta, streak, activeEntries.length, monthCount) : ''}
+  </div>` : ''}
 
   <div class="dash-main">
-  ${dashSectionOn('todayJournal') ? dashMoodCheckin() : ''}
-  ${dashSectionOn('streakStats') ? dashWeek(dv, streak) : ''}
-  ${dashSectionOn('todayJournal') ? dashJournalCard(todayEntry, todayWords) : ''}
+  ${showToday ? dashMoodCheckin() : ''}
+  ${showToday ? dashJournalCard(todayEntry, todayWords) : ''}
   ${dashSectionOn('aiSummary') ? dashInsight(todayEntry) : ''}
   ${dashSectionOn('todayJournal') ? dashPrompts() : ''}
   ${dashSectionOn('recentActivity') ? dashRecent(activeEntries, today, yesterdayISO) : ''}
   ${dashSectionOn('dailyOverview') ? dashHeatmap() : ''}
-  ${dashSectionOn('lifeHighlights') && lifeHighlightCards.length ? `<section class="tile dash-hl"><div class="dp-head"><span class="t">Life highlights</span><button type="button" class="another" onclick="go('life')">Life hub →</button></div><div class="dp-grid">${lifeHighlightCards.map(c => `<button type="button" class="dp-chip" onclick="${c.item.sourceEntryId ? `go('write','${c.item.sourceEntryId}')` : "go('life')"}"><b>${c.icon} ${c.label}</b><br>${escapeHtml(c.item.text)}</button>`).join('')}</div></section>` : ''}
+  ${dashSectionOn('lifeHighlights') && lifeHighlightCards.length ? `<section class="tile dash-hl"><div class="dp-head"><span class="t">Life highlights</span><button type="button" class="another" onclick="go('life')">Life hub →</button></div><div class="dp-grid">${lifeHighlightCards.map(c => `<button type="button" class="dp-chip" onclick="${c.item.sourceEntryId ? `go('write','${c.item.sourceEntryId}')` : "go('life')"}"><b>${ic(c.icon)} ${c.label}</b><br>${escapeHtml(c.item.text)}</button>`).join('')}</div></section>` : ''}
   </div>
   ${memTile || planTile ? `<div class="dash-grid" style="margin-top:14px;">${memTile}${planTile}</div>` : ''}
   `;
@@ -6526,7 +6613,7 @@ function openFontMenu(btn){
 }
 function openBookMenu(btn){
   const cur = (window.__draft && window.__draft.bookId) || DAILY_BOOK_ID, tmp = document.createElement('select'); tmp.innerHTML = bookOptionsHtml(cur);
-  wfbMenu(btn, 'Book', `<div class="uk-list">${[...tmp.options].map(o => `<button type="button" class="uk-opt${o.value === cur ? ' on' : ''}" data-v="${escapeAttr(o.value)}" onmousedown="event.preventDefault()" onclick="pickBookFromMenu(this.dataset.v)"><span>${escapeHtml(o.text)}</span><i class="uk-ck" aria-hidden="true">✓</i></button>`).join('')}</div>`);
+  wfbMenu(btn, 'Book', `<div class="uk-list">${[...tmp.options].map(o => `<button type="button" class="uk-opt${o.value === cur ? ' on' : ''}" data-v="${escapeAttr(o.value)}" onmousedown="event.preventDefault()" onclick="pickBookFromMenu(this.dataset.v)"><span>${escapeHtml(o.text)}</span><i class="uk-ck" aria-hidden="true">${ic('check')}</i></button>`).join('')}</div>`);
 }
 function pickBookFromMenu(v){ UK.close(); const t = document.createElement('select'); t.innerHTML = '<option value="' + escapeAttr(v) + '"></option>'; t.value = v; onBookSel(t); }
 function writeMoreInner(){
@@ -6606,18 +6693,18 @@ function renderWrite(){
 
   return `
     <div class="page-head">
-      <div><h1>${entry?'Edit Entry':'Write Journal'}</h1><div class="sub date-tag">${fmtDate(draft.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}${draft.archived?' · <span class="archived-pill">🗄 Archived</span>':''}</div></div>
+      <div><h1>${entry?'Edit Entry':'Write Journal'}</h1><div class="sub date-tag">${fmtDate(draft.date,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}${draft.archived?' · <span class="archived-pill">' + ic('archive') + ' Archived</span>':''}</div></div>
       ${entry ? `<div style="display:flex;gap:8px;">
         ${draft.archived
           ? `<button class="btn btn-ghost btn-sm" onclick="restoreEntry('${entry.id}')">↺ Restore from Archive</button>`
-          : `<button class="btn btn-ghost btn-sm" onclick="archiveEntry('${entry.id}')">🗄 Archive</button>`}
+          : `<button class="btn btn-ghost btn-sm" onclick="archiveEntry('${entry.id}')">${ic('archive')} Archive</button>`}
         <button class="btn btn-ghost btn-sm btn-danger" onclick="deleteEntry('${entry.id}')">Delete</button>
       </div>` : ''}
     </div>
 
     ${recoverable ? `
     <div class="draft-banner" id="draftBanner">
-      <span>✏️ একটি unsaved draft পাওয়া গেছে (${timeAgo(recoverable.savedAt)}) — চালিয়ে যাবে নাকি বাদ দেবে?</span>
+      <span>${ic('edit')} একটি unsaved draft পাওয়া গেছে (${timeAgo(recoverable.savedAt)}) — চালিয়ে যাবে নাকি বাদ দেবে?</span>
       <div class="row">
         <button class="btn btn-sm btn-primary" onclick="continueDraft()">Continue draft</button>
         <button class="btn btn-sm btn-ghost" onclick="discardDraftRecovery()">Discard</button>
@@ -6630,12 +6717,12 @@ function renderWrite(){
 
       <div class="focus-hide">
       <details class="notes-box" id="notesBox" ${(draft.notes||'').trim() ? 'open' : ''}>
-        <summary><span class="chev" aria-hidden="true">›</span> 📝 Notes <span class="notes-count" id="notesCount">${notesCountLabel(draft.notes)}</span></summary>
+        <summary><span class="chev" aria-hidden="true">›</span> ${ic('note')} Notes <span class="notes-count" id="notesCount">${notesCountLabel(draft.notes)}</span></summary>
         <div class="notes-body">
           <p class="notes-hint">অন্য কোথাও থেকে নোট থাকলে এখানে পেস্ট করে রাখো — এই জার্নালের সাথেই সেভ হবে। মূল লেখা থেকে আলাদা থাকে, তবে Search-এ পাওয়া যাবে।</p>
           <textarea class="notes-input" id="notesInput" aria-label="Notes for this journal" maxlength="${NOTES_MAX}" spellcheck="true" placeholder="নোট এখানে পেস্ট করো বা লিখো…" oninput="onNotesInput(this)">${escapeHtml(draft.notes||'')}</textarea>
           <div class="notes-actions">
-            <button type="button" class="btn btn-sm" onclick="pasteIntoNotes()">📋 Paste from clipboard</button>
+            <button type="button" class="btn btn-sm" onclick="pasteIntoNotes()">${ic('clipboard')} Paste from clipboard</button>
             <button type="button" class="btn btn-sm btn-ghost" onclick="copyNotes()">Copy</button>
             <button type="button" class="btn btn-sm btn-ghost btn-danger" onclick="clearNotes()">Clear</button>
           </div>
@@ -6645,7 +6732,7 @@ function renderWrite(){
   <button type="button" class="fb-pill wm-trig${hasMood(draft.mood)?' on':''}" id="moodTrigger" aria-haspopup="dialog" aria-expanded="false" onclick="toggleMoodPop()">${moodTriggerHtml(draft)}</button>
   <div id="moodHolder" hidden><div id="moodWrap">
   <div class="mood-picker" id="moodPicker" role="group" aria-label="Mood">
-  ${MOODS.map(m=>`<button type="button" class="mood-opt ${draft.mood===m.id?'selected':''}" data-mood="${m.id}" aria-pressed="${draft.mood===m.id}" onclick="setDraftMood('${m.id}')">${m.emoji} ${m.label}</button>`).join('')}
+  ${MOODS.map(m=>`<button type="button" class="mood-opt ${draft.mood===m.id?'selected':''}" data-mood="${m.id}" aria-pressed="${draft.mood===m.id}" onclick="setDraftMood('${m.id}')">${moodGlyph(m)} ${m.label}</button>`).join('')}
   </div>
   <div class="intensity-row" id="intensityRow" style="${hasMood(draft.mood)?'':'display:none;'}">
         <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-soft);margin-bottom:5px;">
@@ -6666,7 +6753,7 @@ function renderWrite(){
 
       <div class="ai-box">
         <div class="head">
-          <span>✦ AI Daily Summary</span>
+          <span>${ic('sparkle')} AI Daily Summary</span>
           <button class="btn btn-sm btn-ghost" id="aiGenBtn" onclick="refreshAIPreview('force')">Generate</button>
         </div>
         <p id="aiPreview" aria-live="polite">${escapeHtml(localDailySummary(draft))}</p>
@@ -6876,10 +6963,10 @@ function notesCountLabel(s){
 function entryPreview(e, n){
   const c = (e.content||'').trim();
   if(c) return c.slice(0, n);
-  return entryHasNotes(e) ? ('📝 ' + e.notes.trim().slice(0, n)) : '';
+  return entryHasNotes(e) ? ('Notes: ' + e.notes.trim().slice(0, n)) : '';
 }
 function notesChip(e){
-  return entryHasNotes(e) ? `<span class="tag notes-tag" title="This journal has notes">📝 Notes</span>` : '';
+  return entryHasNotes(e) ? `<span class="tag notes-tag" title="This journal has notes">${ic('note')} Notes</span>` : '';
 }
 function autosizeNotes(el){
   el.style.height = 'auto';
@@ -7057,7 +7144,7 @@ function openPalette(kind, btn){
   const colors = kind==='hl' ? HL_COLORS : TXT_COLORS;
   const pop = document.createElement('div'); pop.id='palPop'; pop.className='pal-pop'; pop.dataset.kind = kind; pop.setAttribute('role','menu');
   pop.innerHTML = colors.map(c=>`<button type="button" style="background:${c}" aria-label="${c}" data-c="${c}"></button>`).join('')
-    + `<button type="button" class="pal-none" aria-label="None" title="Remove" data-c="">✕</button>`;
+    + `<button type="button" class="pal-none" aria-label="None" title="Remove" data-c="">${ic('x')}</button>`;
   pop.addEventListener('mousedown', e=>e.preventDefault());
   pop.addEventListener('click', e=>{
     const b = e.target.closest('button'); if(!b) return;
@@ -7109,7 +7196,7 @@ function updateFormatState(){
 }
 document.addEventListener('selectionchange', ()=>{ if(window.__draft) updateFormatState(); });
 
-function tagChip(t){ return `<span class="tag-chip">${escapeHtml(t)}<button type="button" aria-label="Remove tag ${escapeAttr(t)}" data-tag="${escapeAttr(encodeURIComponent(t))}" onclick="removeTag(decodeURIComponent(this.dataset.tag))">×</button></span>`; }
+function tagChip(t){ return `<span class="tag-chip">${escapeHtml(t)}<button type="button" aria-label="Remove tag ${escapeAttr(t)}" data-tag="${escapeAttr(encodeURIComponent(t))}" onclick="removeTag(decodeURIComponent(this.dataset.tag))">${ic('x')}</button></span>`; }
 function addTag(v){ v=v.trim(); if(!v) return; if(!window.__draft.tags.includes(v)) window.__draft.tags.push(v); rerenderTagWrap(); scheduleAutosave(); }
 function removeTag(t){ window.__draft.tags = window.__draft.tags.filter(x=>x!==t); rerenderTagWrap(); scheduleAutosave(); }
 function rerenderTagWrap(){
@@ -7185,7 +7272,7 @@ function renderRecordingBar(){
   return `
     <div class="recording-bar" id="recordingBar">
       <span class="rec-dot"></span>
-      <span>🎙 Recording…</span>
+      <span>${ic('mic')} Recording…</span>
       <span class="rec-time" id="recTime">${fmtDuration(rec.elapsedSec)}</span>
       <div style="display:flex;gap:8px;margin-left:auto;">
         <button type="button" class="btn btn-sm" onclick="toggleRecordingPause()">${rec.paused?'Resume':'Pause'}</button>
@@ -7240,7 +7327,7 @@ function editTranscript(mediaId, value){
 // reachable, otherwise the first tap would become permanent.
 function moodTriggerHtml(d){
   const m = hasMood(d.mood) && MOODS.find(x=>x.id===d.mood);
-  return m ? `<span class="em">${m.emoji}</span><span class="fb-t">${escapeHtml(m.label)} · ${d.moodIntensity||5}/10</span>` : `${UK.ic.mood}<span class="fb-t">Add mood</span>`;
+  return m ? `<span class="em">${moodGlyph(m)}</span><span class="fb-t">${escapeHtml(m.label)} · ${d.moodIntensity||5}/10</span>` : `${UK.ic.mood}<span class="fb-t">Add mood</span>`;
 }
 function refreshMoodTrigger(){ const b = document.getElementById('moodTrigger'); if(b && window.__draft){ b.innerHTML = moodTriggerHtml(window.__draft); b.classList.toggle('on', hasMood(window.__draft.mood)); } }
 function toggleMoodPop(){
@@ -7427,7 +7514,7 @@ function renderArchive(){
   return `
     <div class="page-head">
       <div><h1>Archive</h1><div class="sub">আর্কাইভ করা এন্ট্রিগুলো এখানে নিরাপদে থাকে — ডিলিট হয় না, চাইলে ফিরিয়ে আনতে পারবে।</div></div>
-      <button class="btn btn-ghost btn-sm" onclick="go('timeline')">📋 Journal Library</button>
+      <button class="btn btn-ghost btn-sm" onclick="go('timeline')">${ic('list')} Journal Library</button>
     </div>
     <div class="card">
       ${list.length ? list.map(e=>`
@@ -7525,14 +7612,14 @@ function renderLibraryGroups(list, flat){
       <div class="entry-row" onclick="go('write','${e.id}')">
         <div class="entry-date"><div class="d">${new Date(e.date+'T00:00:00').getDate()}</div><div class="m">${fmtDate(e.date,{month:'short'})}</div></div>
         <div class="entry-body">
-          <h3>${escapeHtml(e.title || 'Untitled')} ${e.important?'📌':''} ${e.archived?'<span class="archived-pill">🗄 Archived</span>':''}</h3>
+          <h3>${escapeHtml(e.title || 'Untitled')} ${e.important?ic('pin'):''} ${e.archived?'<span class="archived-pill">' + ic('archive') + ' Archived</span>':''}</h3>
           <p>${escapeHtml(entryPreview(e,260))}</p>
           <div class="entry-meta">
             ${moodChip(e, {intensity:true})}
             ${notesChip(e)}
             ${bookChip(e)}
             ${(e.tags||[]).slice(0,3).map(t=>`<span class="tag">#${escapeHtml(t)}</span>`).join('')}
-            ${e.favorite?`<span class="entry-star">★</span>`:''}
+            ${e.favorite?`<span class="entry-star">${ic('star','fill')}</span>`:''}
           </div>
         </div>
       </div>`;
@@ -7634,9 +7721,9 @@ function libCalBody(){
     const sel = iso === c.from || iso === c.to, mid = c.from && c.to && iso > c.from && iso < c.to;
     g += `<button type="button" class="lf-cd${sel?' sel':''}${mid?' mid':''}${iso===today?' today':''}" data-d="${iso}" aria-pressed="${sel}" aria-label="${escapeAttr(fmtDate(iso,{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}" onclick="libCalPick('${iso}')">${d}</button>`;
   }
-  return `<div class="lf-cal-h"><button type="button" aria-label="Previous year" onclick="libCalNav(-12)">«</button><button type="button" aria-label="Previous month" onclick="libCalNav(-1)">‹</button>
+  return `<div class="lf-cal-h"><button type="button" aria-label="Previous year" onclick="libCalNav(-12)">${ic('left')}${ic('left')}</button><button type="button" aria-label="Previous month" onclick="libCalNav(-1)">${ic('left')}</button>
     <b>${escapeHtml(fmtDate(c.y+'-'+pad2(c.m+1)+'-01',{month:'long',year:'numeric'}))}</b>
-    <button type="button" aria-label="Next month" onclick="libCalNav(1)">›</button><button type="button" aria-label="Next year" onclick="libCalNav(12)">»</button></div>
+    <button type="button" aria-label="Next month" onclick="libCalNav(1)">${ic('right')}</button><button type="button" aria-label="Next year" onclick="libCalNav(12)">${ic('right')}${ic('right')}</button></div>
     <div class="lf-cal-g">${g}</div>
     <div class="lf-hint" role="status">${c.from && !c.to ? 'Now pick the end date' : 'Pick a start date, then an end date'}</div>`;
 }
@@ -7658,16 +7745,16 @@ const LF_IC = {
   search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'
 };
 function libPopHtml(key){
-  const f = state.filters, opt = (on, v, label, field, extra) => `<button type="button" class="lf-opt${on?' on':''}" role="menuitemradio" aria-checked="${on}" data-v="${escapeAttr(v)}" ${extra||''} onclick="libPick('${field}',this.dataset.v)"><span>${label}</span><i class="ck" aria-hidden="true">✓</i></button>`;
-  const head = t => `<div class="lf-ph"><b>${t}</b><button type="button" class="lp-close" aria-label="Close" onclick="libPopClose()">✕</button></div>`;
-  if(key === 'mood') return head('Mood') + `<div class="lf-moods">${[...MOODS.map(m=>[m.id,m.emoji,m.label]), ['__none','🫥','No mood']].map(m=>`<button type="button" class="lf-mood${f.mood===m[0]?' on':''}" aria-pressed="${f.mood===m[0]}" data-v="${m[0]}" onclick="libPick('mood',this.dataset.v)"><span class="em">${m[1]}</span><span>${escapeHtml(m[2])}</span></button>`).join('')}</div>${f.mood ? `<button type="button" class="lf-any" onclick="libPick('mood','')">Any mood</button>` : ''}`;
+  const f = state.filters, opt = (on, v, label, field, extra) => `<button type="button" class="lf-opt${on?' on':''}" role="menuitemradio" aria-checked="${on}" data-v="${escapeAttr(v)}" ${extra||''} onclick="libPick('${field}',this.dataset.v)"><span>${label}</span><i class="ck" aria-hidden="true">${ic('check')}</i></button>`;
+  const head = t => `<div class="lf-ph"><b>${t}</b><button type="button" class="lp-close" aria-label="Close" onclick="libPopClose()">${ic('x')}</button></div>`;
+  if(key === 'mood') return head('Mood') + `<div class="lf-moods">${[...MOODS.map(m=>[m.id,moodGlyph(m),m.label]), ['__none',moodGlyph(MOOD_NONE),'No mood']].map(m=>`<button type="button" class="lf-mood${f.mood===m[0]?' on':''}" aria-pressed="${f.mood===m[0]}" data-v="${m[0]}" onclick="libPick('mood',this.dataset.v)"><span class="em">${m[1]}</span><span>${escapeHtml(m[2])}</span></button>`).join('')}</div>${f.mood ? `<button type="button" class="lf-any" onclick="libPick('mood','')">Any mood</button>` : ''}`;
   if(key === 'tag'){ const tags = [...new Set(state.entries.filter(e=>!e.archived).flatMap(e=>e.tags||[]))].sort((a,b)=>a.localeCompare(b));
     return head('Tag') + (tags.length > 8 ? `<input class="lf-find" type="search" placeholder="Find a tag" aria-label="Find a tag" oninput="libPopFind(this)">` : '')
       + `<div class="lf-list">${opt(!f.tag,'','Any tag','tag')}${tags.map(t=>opt(f.tag===t,t,'#'+escapeHtml(t),'tag',`data-s="${escapeAttr(t.toLowerCase())}"`)).join('')}</div>`; }
-  if(key === 'book') return head('Book') + `<div class="lf-list">${opt(!f.book,'','Any book','book')}${allBooks().map(b=>opt(f.book===b.id,b.id,`${b.emblem} ${escapeHtml(b.title)}`,'book')).join('')}</div>`;
-  if(key === 'sort') return head('Sort by') + `<div class="lf-list">${LIB_SORTS.map(s=>`<button type="button" class="lf-opt${s[0]===libSortKey()?' on':''}" role="menuitemradio" aria-checked="${s[0]===libSortKey()}" onclick="libSort('${s[0]}')"><span>${s[1]}</span><i class="ck" aria-hidden="true">✓</i></button>`).join('')}</div>`;
+  if(key === 'book') return head('Book') + `<div class="lf-list">${opt(!f.book,'','Any book','book')}${allBooks().map(b=>opt(f.book===b.id,b.id,`${ic(b.emblem,'','book')} ${escapeHtml(b.title)}`,'book')).join('')}</div>`;
+  if(key === 'sort') return head('Sort by') + `<div class="lf-list">${LIB_SORTS.map(s=>`<button type="button" class="lf-opt${s[0]===libSortKey()?' on':''}" role="menuitemradio" aria-checked="${s[0]===libSortKey()}" onclick="libSort('${s[0]}')"><span>${s[1]}</span><i class="ck" aria-hidden="true">${ic('check')}</i></button>`).join('')}</div>`;
   if(key === 'date') return head('Date range') + `<div class="lf-presets">${[['today','Today'],['7d','7 days'],['30d','30 days'],['month','This month'],['year','This year']].map(p=>`<button type="button" onclick="libDatePreset('${p[0]}')">${p[1]}</button>`).join('')}${f.dateFrom||f.dateTo ? `<button type="button" class="lf-x" onclick="libApplyDates('','')">Clear</button>` : ''}</div><div id="lfCal">${libCalBody()}</div>`;
-  if(key === 'status') return head('Status') + `<div class="lf-list">${[['active', 'Active'], ['archived', 'Archived'], ['all', 'All entries']].map(s => `<button type="button" class="lf-opt${f.archived === s[0] ? ' on' : ''}" role="menuitemradio" aria-checked="${f.archived === s[0]}" onclick="libPickStatus('${s[0]}')"><span>${s[1]}</span><i class="ck" aria-hidden="true">✓</i></button>`).join('')}</div>`;
+  if(key === 'status') return head('Status') + `<div class="lf-list">${[['active', 'Active'], ['archived', 'Archived'], ['all', 'All entries']].map(s => `<button type="button" class="lf-opt${f.archived === s[0] ? ' on' : ''}" role="menuitemradio" aria-checked="${f.archived === s[0]}" onclick="libPickStatus('${s[0]}')"><span>${s[1]}</span><i class="ck" aria-hidden="true">${ic('check')}</i></button>`).join('')}</div>`;
   const sw = (on, field, label) => `<button type="button" class="lf-row" role="switch" aria-checked="${on}" onclick="libFilter('${field}',${!on})"><span>${label}</span><i class="sw"></i></button>`;
   return head('More filters') + `${sw(f.favOnly,'favOnly','Favorites only')}${sw(f.importantOnly,'importantOnly','Important only')}${sw(f.notesOnly,'notesOnly','Has notes')}`;
 }
@@ -7678,9 +7765,9 @@ function libToolbarHtml(f, list, allTags){
   const pill = (key, icon, text, on, badge) => `<button type="button" class="lf-pill${on?' on':''}${state.libPop===key?' open':''}" data-pop="${key}" aria-haspopup="dialog" aria-expanded="${state.libPop===key}" onclick="libPopOpen('${key}')">${icon}<span class="lp-t">${text}</span>${badge?`<span class="flt-count">${badge}</span>`:''}<svg class="car" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`;
   return `<div class="lfw">
   <div class="lfb">
-    <div class="lf-search">${LF_IC.search}<input id="libQ" type="search" value="${escapeAttr(f.q||'')}" placeholder="Search journals" aria-label="Search your journals" autocomplete="off" enterkeyhint="search" oninput="libSearchInput(this)" oncompositionstart="this.dataset.c='1'" oncompositionend="this.dataset.c='0';libSearchInput(this)">${f.q ? `<button type="button" class="x" aria-label="Clear search" onclick="libClearSearch()">✕</button>` : ''}</div>
+    <div class="lf-search">${LF_IC.search}<input id="libQ" type="search" value="${escapeAttr(f.q||'')}" placeholder="Search journals" aria-label="Search your journals" autocomplete="off" enterkeyhint="search" oninput="libSearchInput(this)" oncompositionstart="this.dataset.c='1'" oncompositionend="this.dataset.c='0';libSearchInput(this)">${f.q ? `<button type="button" class="x" aria-label="Clear search" onclick="libClearSearch()">${ic('x')}</button>` : ''}</div>
     <div class="lf-pills">
-      ${pill('mood', m ? `<span class="em">${m.emoji}</span>` : f.mood==='__none' ? '<span class="em">🫥</span>' : LF_IC.mood, m ? escapeHtml(m.label) : f.mood==='__none' ? 'No mood' : 'Mood', !!f.mood)}
+      ${pill('mood', m ? `<span class="em">${moodGlyph(m)}</span>` : f.mood==='__none' ? '<span class="em">' + moodGlyph(MOOD_NONE) + '</span>' : LF_IC.mood, m ? escapeHtml(m.label) : f.mood==='__none' ? 'No mood' : 'Mood', !!f.mood)}
       ${pill('tag', LF_IC.tag, f.tag ? '#'+escapeHtml(f.tag) : 'Tag', !!f.tag)}
       ${(state.books||[]).length ? pill('book', LF_IC.book, b ? escapeHtml(b.title) : 'Book', !!f.book) : ''}
       ${pill('date', LF_IC.date, f.dateFrom||f.dateTo ? `${f.dateFrom?d(f.dateFrom):'Start'} – ${f.dateTo?d(f.dateTo):'Today'}` : 'Date', !!(f.dateFrom||f.dateTo))}
@@ -7727,7 +7814,7 @@ function renderTimeline(){
 function libTabs(active){
   const t = [['timeline','📋','List'],['calendar','📅','Calendar'],['shelf','📚','Bookshelf']];
   return `<div class="lib-tabs" role="tablist" aria-label="Library view">${t.map(([v,i,l])=>
-    `<button type="button" role="tab" aria-selected="${v===active}" class="lib-tab ${v===active?'on':''}" onclick="go('${v}')"><span aria-hidden="true">${i}</span><span>${l}</span></button>`).join('')}</div>`;
+    `<button type="button" role="tab" aria-selected="${v===active}" class="lib-tab ${v===active?'on':''}" onclick="go('${v}')"><span aria-hidden="true">${ic(i)}</span><span>${l}</span></button>`).join('')}</div>`;
 }
 function entriesByDateMap(showArchived, f){
   const m = {}, src = f ? applyFilters(state.entries, {...f, dateFrom: '', dateTo: '', q: ''}) : state.entries;
@@ -7751,7 +7838,7 @@ function dayDetailHtml(iso, list){
   }
   return head + list.map(e=>`
     <button type="button" class="dayd-entry" onclick="go('write','${e.id}')" style="--c:${hasMood(e.mood)?moodDotColor(e.mood):'var(--ink-faint)'}">
-      <span class="dayd-title">${escapeHtml(e.title || 'Untitled')} ${e.important?'📌':''}${e.favorite?'<span class="entry-star">★</span>':''}${e.archived?' <span class="archived-pill">🗄</span>':''}</span>
+      <span class="dayd-title">${escapeHtml(e.title || 'Untitled')} ${e.important?ic('pin'):''}${e.favorite?'<span class="entry-star">'+ic('star','fill')+'</span>':''}${e.archived?' <span class="archived-pill">'+ic('archive')+'</span>':''}</span>
       <span class="dayd-prev">${escapeHtml(entryPreview(e,140))}</span>
       <span class="entry-meta">${moodChip(e,{intensity:true})}${notesChip(e)}</span>
       <span class="dayd-go" aria-hidden="true">খুলুন →</span>
@@ -7767,6 +7854,7 @@ function renderCalendar(){
   const cur = state.calMonth;
   const year = cur.getFullYear(), month = cur.getMonth();
   const entriesByDate = entriesByDateMap(false, state.filters);
+  const showArchived = state.filters.archived !== 'active';
   window.__calEntriesByDate = entriesByDate; // read by calPick() / openDayEntries()
   const today = todayISO();
   const daysInMonth = new Date(year, month+1, 0).getDate();
@@ -7805,7 +7893,7 @@ function renderCalendar(){
       data-iso="${iso}" onclick="calPick('${iso}')" ondblclick="calOpen('${iso}')" aria-label="${escapeAttr(label)}" ${iso===today?'aria-current="date"':''}
       ${list.length?`style="--mc:${col};--mt:${pct}%"`:''}>
       <span class="wc-num">${dt.getDate()}</span>
-      ${list.some(e=>e.important)?'<span class="wc-pin">📌</span>':''}
+      ${list.some(e=>e.important)?'<span class="wc-pin">'+ic('pin')+'</span>':''}
       <span class="wc-marks">${chips}</span>
       <span class="wc-dots">${dots}</span>
     </button>`;
@@ -7826,13 +7914,13 @@ function renderCalendar(){
           <div class="wc-month">${months[month]} <span>${year}</span></div>
           <div class="wc-stats">
             <span><b>${daysWritten}</b> দিন লেখা</span><span><b>${monthEntries}</b> এন্ট্রি</span>
-            ${topMood?`<span>সবচেয়ে বেশি ${topMood.emoji} <b>${escapeHtml(topMood.label)}</b></span>`:''}
+            ${topMood?`<span>সবচেয়ে বেশি ${moodGlyph(topMood)} <b>${escapeHtml(topMood.label)}</b></span>`:''}
           </div>
         </div>
         <div class="wc-nav">
-          <button class="wc-nb" onclick="shiftMonth(-1)" aria-label="Previous month">‹</button>
+          <button class="wc-nb" onclick="shiftMonth(-1)" aria-label="Previous month">${ic('left')}</button>
           <button class="wc-nb wc-today" onclick="calToday()">Today</button>
-          <button class="wc-nb" onclick="shiftMonth(1)" aria-label="Next month">›</button>
+          <button class="wc-nb" onclick="shiftMonth(1)" aria-label="Next month">${ic('right')}</button>
           <select class="wc-sel" aria-label="Month" onchange="calJump(${year}, +this.value)">${months.map((m,i)=>`<option value="${i}" ${i===month?'selected':''}>${m.slice(0,3)}</option>`).join('')}</select>
           <select class="wc-sel" aria-label="Year" onchange="calJump(+this.value, ${month})">${years.map(y=>`<option ${y===year?'selected':''}>${y}</option>`).join('')}</select>
         </div>
@@ -7844,8 +7932,8 @@ function renderCalendar(){
       </div>
       <div class="dayd" id="calDetail">${dayDetailHtml(sel, entriesByDate[sel])}</div>
       <div class="cal-legend" style="margin:0 18px 16px;">
-        ${MOODS.map(m=>`<span class="item"><span class="dot" style="background:${moodDotColor(m.id)}"></span>${m.emoji} ${m.label}</span>`).join('')}
-        <span class="item">📌 Important</span>
+        ${MOODS.map(m=>`<span class="item"><span class="dot" style="background:${moodDotColor(m.id)}"></span>${moodGlyph(m)} ${m.label}</span>`).join('')}
+        <span class="item">${ic('pin')} Important</span>
         ${showArchived ? `<span class="item">┄ Archived-only day</span>` : ''}
       </div>
     </div>
@@ -7924,6 +8012,9 @@ function normBook(id, d){
   return {
     id,
     title: String(d.title || 'Untitled').slice(0, 60),
+    subtitle: String(d.subtitle || '').slice(0, 120),
+    author: String(d.author || '').slice(0, 80),
+    subjectId: String(d.subjectId || ''),
     desc: String(d.desc || '').slice(0, 200),
     emblem: d.emblem || '📖',
     color: coverById(d.color).id,
@@ -7945,12 +8036,12 @@ function attachBooksListener(){
       .sort((a,b)=>(a.order-b.order) || (a.createdAt||'').localeCompare(b.createdAt||''));
     state.loaded.books = true; state.booksOk = true; clearTimeout(window.__booksTimer);
     syncUserStats();
-    if(state.view==='shelf' || state.view==='timeline') requestRender();
+    if(['shelf','timeline','subject','page'].includes(state.view)) requestRender();
     else if(state.view==='write') refreshBookSelect();
   }, err=>{
     console.warn('books listener unavailable', err && err.code);
     state.loaded.books = true; state.booksOk = false; clearTimeout(window.__booksTimer);
-    if(state.view==='shelf') requestRender();
+    if(['shelf','subject','page'].includes(state.view)) requestRender();
   });
 }
 function detachBooksListener(){
@@ -8040,14 +8131,14 @@ function bookSpineHtml(b, list, i){
   const label = `${b.title} — ${n} লেখা`;
   return `<button type="button" class="bk st-${b.style}${daily?' bk-daily':''}${lit?' lit':''}" style="--w:${d.w}px;--h:${d.h}px;${bookVars(b)};--i:${i}"
     onclick="openBook('${b.id}', this)" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}">
-    <span class="em" aria-hidden="true">${b.emblem}</span>
+    <span class="em" aria-hidden="true">${ic(b.emblem, '', 'book')}</span>
     <span class="ti"><span class="tt">${escapeHtml(b.title)}</span></span>
     <span class="ct">${daily ? String(new Date().getFullYear()).slice(2)+'′ · '+n : n}</span>
   </button>`;
 }
-function bookNewSlotHtml(){
-  return `<button type="button" class="bk bk-new" style="--w:46px;--h:176px" onclick="openBookModal()" aria-label="নতুন বই বানাও" title="নতুন বই বানাও">
-    <span class="plus" aria-hidden="true">＋</span><span class="ti"><span class="tt">নতুন বই</span></span></button>`;
+function bookNewSlotHtml(subjectId){
+  return `<button type="button" class="bk bk-new" style="--w:46px;--h:176px" data-lib="newBook" data-id="${escapeAttr(subjectId || '')}" aria-label="নতুন বই বানাও" title="নতুন বই বানাও">
+    <span class="plus" aria-hidden="true">${ic('plus')}</span><span class="ti"><span class="tt">নতুন বই</span></span></button>`;
 }
 function shelfBooks(){
   const buckets = bookBuckets(), q = (state.shelfQ || '').trim().toLowerCase(), show = state.shelfShow || 'all', sort = state.shelfSort || 'default';
@@ -8060,33 +8151,34 @@ function shelfBooks(){
   else if(sort === 'recent') list.sort((a, b) => last(b).localeCompare(last(a)));
   return list;
 }
-function shelfItems(){
-  const buckets = bookBuckets(); const items = [];
-  shelfBooks().forEach((b,i)=>{ const list = buckets[b.id] || []; items.push({w: bookDims(b, list.length).w, html: bookSpineHtml(b, list, i)});
-  });
-  if(booksEnabled()) items.push({w:46, html: bookNewSlotHtml()});
-  return items;
-}
 // Packs the spines into shelves for the width actually available, so the same
 // bookcase works on a phone and a wide desktop. Re-run on resize.
 function shelfLayout(){
-  const host = document.getElementById('shCase');
-  if(!host || state.view !== 'shelf' || state.shelfBook) return;
+  if(state.view !== 'shelf' || state.shelfBook) return;
+  const hosts = document.querySelectorAll('.sh-case[data-shelf]'); if(!hosts.length) return;
+  const visible = shelfBooks(), buckets = bookBuckets();
+  hosts.forEach(host => layoutShelf(host, visible, buckets));
+}
+function layoutShelf(host, visible, buckets){
   const W = host.clientWidth; if(!W) return;
+  const sid = host.dataset.shelf;
+  const mine = visible.filter(b => sid ? !b.builtin && LibData.subjectIdOf(b) === sid : b.builtin || !LibData.subjectIdOf(b));
+  const items = mine.map((b, i) => ({w: bookDims(b, (buckets[b.id] || []).length).w, html: bookSpineHtml(b, buckets[b.id] || [], i)}));
+  if(booksEnabled()) items.push({w:46, html: bookNewSlotHtml(sid)});
   const s = W < 430 ? .8 : W < 640 ? .9 : 1;
   host.style.setProperty('--s', s);
   const avail = W - 40, rows = [[]]; let used = 0;
-  shelfItems().forEach(it=>{
+  items.forEach(it=>{
     const iw = it.w * s + 3;
     if(used + iw > avail && rows[rows.length-1].length){ rows.push([]); used = 0; }
     rows[rows.length-1].push(it); used += iw;
   });
   host.dataset.w = String(W);
-  const DECOR = ['🪴','🕰️','🕯️','⏳','🔭'];
+  const DECOR = ['leaf','clock','flame','hourglass','globe'];
   host.innerHTML = rows.map((r,ri)=>{
     const free = avail - r.reduce((n,x)=>n + x.w*s + 3, 0);
     // a little ornament fills the spare end of a shelf — purely decorative
-    const decor = free > 120 ? `<span class="sh-decor" aria-hidden="true">${DECOR[ri % DECOR.length]}</span>` : '';
+    const decor = free > 120 ? `<span class="sh-decor" aria-hidden="true">${ic(DECOR[ri % DECOR.length])}</span>` : '';
     return `<div class="sh-row"><div class="sh-books">${r.map(x=>x.html).join('')}${decor}</div><div class="sh-plank"></div></div>`;
   }).join('');
   fitShelfTitles(host);
@@ -8095,53 +8187,22 @@ let __shelfResizeT = null, __shelfLast = 0, __shelfStart = 0;
 window.addEventListener('resize', ()=>{
   clearTimeout(__shelfResizeT);
   __shelfResizeT = setTimeout(()=>{
-    const host = document.getElementById('shCase');
-    if(host && String(host.clientWidth) !== host.dataset.w) shelfLayout();
+    if(Array.from(document.querySelectorAll('.sh-case[data-shelf]')).some(h => String(h.clientWidth) !== h.dataset.w)) shelfLayout();
     fitOpenBook();
   }, 120);
 });
 
 /* ---------- the shelf view ---------- */
 function renderShelf(){
-  const head = `
-  <div class="page-head"><div><h1>Journal Library</h1></div></div>
-  ${libTabs('shelf')}`;
   if(state.shelfBook){
     const b = getBook(state.shelfBook);
-    if(b){ setTimeout(fitOpenBook, 0); return head + renderOpenBook(b); }
-    state.shelfBook = null;
+    if(b){ setTimeout(fitOpenBook, 0); return LibUI.bookView(b); }
+    if(state.booksOk) state.shelfBook = null; else return ui.skeleton();
   }
-  const buckets = bookBuckets();
-  const custom = (state.books||[]).length;
-  const total = Object.values(buckets).reduce((n,a)=>n + a.length, 0);
-  const dust = Array.from({length:9}, (_,i)=>`<i style="--x:${(i*11+6)%96}%;--d:${6+(i*5)%7}s;--dl:${-(i*1.7)}s;--sz:${2+(i%3)}px"></i>`).join('');
-  const hint = (!custom && booksEnabled()) ? `
-    <div class="card sh-hint">
-      <div class="sh-hint-t">📕 আলাদা বই বানাতে চাও?</div>
-      <p>এখন সব লেখা <b>Daily Journal</b>-এ জমা হচ্ছে। কোনো বিষয়ের লেখা আলাদা রাখতে নতুন বই বানাও — তারপর লেখার সময় বইটা বেছে নিলেই হবে।</p>
-      <div class="sh-tpl">${BOOK_TEMPLATES.map((t,i)=>`<button type="button" class="sh-tpl-b" style="${bookVars(t)}" onclick="bookTemplate(${i})"><span>${t.emblem}</span>${escapeHtml(t.title)}</button>`).join('')}</div>
-    </div>` : '';
-  setTimeout(shelfLayout, 0);
-  const now = Date.now();
-  if(now - __shelfLast > 3000) __shelfStart = now;
-  __shelfLast = now;
-  const elapsed = now - __shelfStart, intro = elapsed < 1500;
-  return head + UK.fb.html('shelfBar') + ` <section class="shelf-room" aria-label="Bookshelf">
-      <div class="sh-dust" aria-hidden="true">${dust}</div>
-      <div class="sh-top">
-        <div>
-          <div class="sh-kick">YOUR LIBRARY · তোমার বুকশেলফ</div>
-          <h2>${allBooks().length} বই · ${total} লেখা</h2>
-          <p>কোনো বইয়ের স্পাইনে ট্যাপ করলে বইটা খুলবে।</p>
-        </div>
-        ${booksEnabled() ? `<button type="button" class="btn btn-sm sh-new" onclick="openBookModal()">＋ নতুন বই</button>` : ''}
-      </div>
-      <div class="sh-case${intro ? ' intro' : ''}" id="shCase" style="--el:${Math.round(elapsed)}ms" aria-label="Books"></div>
-    </section>
-    ${hint}`;
+  return LibUI.home();
 }
 function openBook(id, el){
-  const commit = ()=>{ state.shelfBook = id; state.shelfQ = ''; state.shelfLimit = 40; render(); window.scrollTo(0,0); };
+  const commit = ()=>{ state.shelfQ = ''; state.obQ = ''; state.bookTab = null; state.shelfLimit = 40; go('shelf', id); };
   if(!el || REDUCED_MOTION.matches || !el.animate || window.__bkFlying){ commit(); return; }
   // The spine is lifted out of its slot, turns to show its cover, flies to the
   // middle of the screen and opens into the book.
@@ -8156,7 +8217,7 @@ function openBook(id, el){
   Object.assign(box.style, {left:r.left+'px', top:r.top+'px', width:r.width+'px', height:r.height+'px'});
   const face = el.cloneNode(true); face.removeAttribute('onclick'); face.className = el.className.replace('bk-gone','');
   const cover = document.createElement('div'); cover.className = 'fly-cover st-' + b.style;
-  cover.innerHTML = `<span class="fc-em">${b.emblem}</span><b style="--fs:${fs}cqw">${escapeHtml(b.title)}</b>`;
+  cover.innerHTML = `<span class="fc-em">${ic(b.emblem, '', 'book')}</span><b style="--fs:${fs}cqw">${escapeHtml(b.title)}</b>`;
   const dim = document.createElement('div'); dim.className = 'bk-fly-dim';
   box.append(face, cover); ov.append(dim, box); document.body.appendChild(ov);
   el.classList.add('bk-gone');
@@ -8186,7 +8247,7 @@ function openBook(id, el){
   Promise.all([turn.finished, move.finished]).then(finish).catch(finish);
   setTimeout(finish, 1500);   // never leave the person on a dimmed screen
 }
-function closeBook(){ state.shelfBook = null; render(); window.scrollTo(0,0); }
+function closeBook(){ go('shelf'); }
 function bookTemplate(i){ const t = BOOK_TEMPLATES[i]; if(t) openBookModal(null, null, t); }
 
 /* ---------- an open book ---------- */
@@ -8195,44 +8256,14 @@ function bookPagesFor(b){
   const pageNo = {}; asc.forEach((e,i)=>{ pageNo[e.id] = i + 1; });
   return {asc, pageNo};
 }
-function renderOpenBook(b){
-  const {asc} = bookPagesFor(b);
-  const n = asc.length, words = bookWords(asc);
-  const first = n ? asc[0].date : '', last = n ? asc[n-1].date : '';
-  const daily = b.id === DAILY_BOOK_ID;
-  const range = n ? (first === last ? fmtDate(first,{day:'numeric',month:'short',year:'numeric'}) : fmtDate(first,{month:'short',year:'numeric'}) + ' → ' + fmtDate(last,{month:'short',year:'numeric'})) : '';
-  return `
-    <div class="ob" style="${bookVars(b)}">
-      <div class="ob-bar"><button type="button" class="btn btn-sm btn-ghost" onclick="closeBook()">← বুকশেলফ</button></div>
-      <div class="ob-spread">
-        <aside class="ob-cover st-${b.style}">
-          <div class="ob-emblem" aria-hidden="true">${b.emblem}</div>
-          <div class="ob-ct">
-            <h2 class="ob-title">${escapeHtml(b.title)}</h2>
-            ${b.desc ? `<p class="ob-desc">${escapeHtml(b.desc)}</p>` : ''}
-            <div class="ob-stats"><span><b>${n}</b> লেখা</span><span><b>${words}</b> শব্দ</span>${range?`<span>${escapeHtml(range)}</span>`:''}</div>
-          </div>
-          <div class="ob-actions">
-            <button type="button" class="btn btn-sm ob-write" onclick="writeInBook('${b.id}')">✍️ এই বইয়ে লেখো</button>
-            ${daily ? '' : `<button type="button" class="btn btn-sm ob-ghost" onclick="openBookModal('${b.id}')">✏️ এডিট</button>
-            <button type="button" class="btn btn-sm ob-ghost" onclick="deleteBook('${b.id}')">🗑 মুছো</button>`}
-          </div>
-        </aside>
-        <div class="ob-pages">
-          <div class="ob-search"><input type="search" id="obSearch" placeholder="এই বইয়ের ভেতরে খোঁজো…" aria-label="Search inside this book" value="${escapeAttr(state.shelfQ||'')}" oninput="shelfSearch(this.value)"></div>
-          <div id="obList">${obListHtml(b)}</div>
-        </div>
-      </div>
-    </div>`;
-}
 function obListHtml(b){
   const {asc, pageNo} = bookPagesFor(b);
-  const q = (state.shelfQ||'').trim().toLowerCase();
+  const q = (state.obQ||'').trim().toLowerCase();
   let list = asc.slice().reverse();
   if(q) list = list.filter(e=>((e.title||'') + ' ' + (e.content||'') + ' ' + (e.notes||'') + ' ' + (e.tags||[]).join(' ')).toLowerCase().includes(q));
   if(!list.length){
-    return q ? `<div class="ob-empty"><div>🔎</div><p>“${escapeHtml(state.shelfQ)}” খুঁজে পাওয়া যায়নি।</p></div>`
-             : `<div class="ob-empty"><div>${b.emblem}</div><p>${b.id===DAILY_BOOK_ID?'আজকের প্রথম পাতাটা লেখো।':'এই বইয়ের প্রথম পাতা এখনো ফাঁকা।'}</p><button class="btn btn-primary btn-sm" onclick="writeInBook('${b.id}')">✍️ লেখা শুরু করো</button></div>`;
+    return q ? `<div class="ob-empty">${ic('search','big')}<p>“${escapeHtml(state.obQ)}” খুঁজে পাওয়া যায়নি।</p></div>`
+             : `<div class="ob-empty">${ic('note','big')}<p>${b.id===DAILY_BOOK_ID?'আজকের প্রথম পাতাটা লেখো।':'এই বইয়ে এখনো কোনো journal entry নেই।'}</p><button class="btn btn-primary btn-sm" onclick="writeInBook('${b.id}')">${ic('edit')} লেখা শুরু করো</button></div>`;
   }
   const shown = list.slice(0, state.shelfLimit || 40);
   let out = '', cur = '';
@@ -8247,7 +8278,7 @@ function obListHtml(b){
       <button type="button" class="pg" style="--i:${Math.min(i,14)}" onclick="go('write','${e.id}')">
         <span class="pg-date"><b>${new Date(e.date+'T00:00:00').getDate()}</b><i>${escapeHtml(fmtDate(e.date,{month:'short'}))}</i></span>
         <span class="pg-body">
-          <span class="pg-title">${escapeHtml(e.title || 'Untitled')}${e.important?' 📌':''}</span>
+          <span class="pg-title">${escapeHtml(e.title || 'Untitled')}${e.important?' '+ic('pin'):''}</span>
           <span class="pg-prev">${escapeHtml(entryPreview(e,170))}</span>
           <span class="pg-meta">${moodChip(e,{intensity:true})}${notesChip(e)}${(e.tags||[]).slice(0,2).map(t=>`<span class="tag">#${escapeHtml(t)}</span>`).join('')}</span>
         </span>
@@ -8259,7 +8290,7 @@ function obListHtml(b){
   return out;
 }
 function shelfSearch(v){
-  state.shelfQ = v; state.shelfLimit = 40;
+  state.obQ = v; state.shelfLimit = 40;
   const b = getBook(state.shelfBook), el = document.getElementById('obList');
   if(b && el) el.innerHTML = obListHtml(b);
 }
@@ -8279,8 +8310,8 @@ function bookFormPreviewHtml(f){
   const b = {id:f.id||'preview', title:(f.title||'').trim() || 'নতুন বই', desc:f.desc||'', emblem:f.emblem, color:f.color, style:f.style};
   const dm = bookDims(b, 0);
   return `
-    <div class="bf-spine"><div class="bk st-${b.style}" style="--w:${dm.w}px;--h:${dm.h}px;${bookVars(b)}"><span class="em">${b.emblem}</span><span class="ti"><span class="tt">${escapeHtml(b.title)}</span></span><span class="ct">0</span></div></div>
-    <div class="bf-cover st-${b.style}" style="${bookVars(b)}"><span class="bf-em">${b.emblem}</span><b>${escapeHtml(b.title)}</b>${b.desc?`<small>${escapeHtml(b.desc)}</small>`:''}</div>`;
+    <div class="bf-spine"><div class="bk st-${b.style}" style="--w:${dm.w}px;--h:${dm.h}px;${bookVars(b)}"><span class="em">${ic(b.emblem, '', 'book')}</span><span class="ti"><span class="tt">${escapeHtml(b.title)}</span></span><span class="ct">0</span></div></div>
+    <div class="bf-cover st-${b.style}" style="${bookVars(b)}"><span class="bf-em">${ic(b.emblem, '', 'book')}</span><b>${escapeHtml(b.title)}</b>${b.desc?`<small>${escapeHtml(b.desc)}</small>`:''}</div>`;
 }
 function openBookModal(id, onDone, preset){
   if(!assertCanWrite('বই তৈরি')) return;
@@ -8290,13 +8321,21 @@ function openBookModal(id, onDone, preset){
   if(!ex && bookLimitReached()){ toast('বই বানানোর সর্বোচ্চ সীমায় পৌঁছে গেছ — অ্যাডমিনের সাথে যোগাযোগ করো।', {type:'error'}); return; }
   const p = preset || {};
   state.bookForm = {id: ex ? ex.id : null, title: ex ? ex.title : (p.title||''), desc: ex ? ex.desc : (p.desc||''),
-    emblem: ex ? ex.emblem : (p.emblem||'📖'), color: ex ? ex.color : (p.color||'oxblood'), style: ex ? ex.style : (p.style||'classic'), onDone: onDone||null};
+    emblem: ex ? ex.emblem : (p.emblem||'📖'), color: ex ? ex.color : (p.color||'oxblood'), style: ex ? ex.style : (p.style||'classic'), onDone: onDone||null,
+    subtitle: ex ? ex.subtitle : '', author: ex ? ex.author : '', subjectId: ex ? ex.subjectId : (p.subjectId||''), subjectTouched: !ex && !!p.subjectId};
+  LibData.attach();
   const f = state.bookForm;
   document.getElementById('bookModalBody').innerHTML = `
     <h3>${f.id ? 'বই এডিট করো' : 'নতুন বই বানাও'}</h3>
     <div class="bf-prev" id="bfPrev">${bookFormPreviewHtml(f)}</div>
     <label class="bf-l" for="bfTitle">বইয়ের নাম</label>
     <input id="bfTitle" class="bf-in" maxlength="60" placeholder="যেমন: ভ্রমণের গল্প" value="${escapeAttr(f.title)}" oninput="bookFormSet('title',this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();saveBookForm();}">
+    <label class="bf-l" for="bfSubtitle">Subtitle <span>(ঐচ্ছিক)</span></label>
+    <input id="bfSubtitle" class="bf-in" maxlength="120" value="${escapeAttr(f.subtitle)}" oninput="bookFormSet('subtitle',this.value)">
+    <label class="bf-l" for="bfAuthor">লেখক বা উৎস <span>(ঐচ্ছিক)</span></label>
+    <input id="bfAuthor" class="bf-in" maxlength="80" value="${escapeAttr(f.author)}" oninput="bookFormSet('author',this.value)">
+    ${LibData.ready() ? `<label class="bf-l" for="bfSubject">Subject</label>
+    <select id="bfSubject" class="bf-in" onchange="bookFormSet('subjectId',this.value)"><option value="">No subject (General shelf)</option>${LibData.L.subjects.map(s=>`<option value="${escapeAttr(s.id)}"${f.subjectId===s.id?' selected':''}>${escapeHtml(s.name)}</option>`).join('')}</select>` : ''}
     <label class="bf-l" for="bfDesc">ছোট বর্ণনা <span>(ঐচ্ছিক)</span></label>
     <input id="bfDesc" class="bf-in" maxlength="140" placeholder="এই বইয়ে কী লিখবে?" value="${escapeAttr(f.desc)}" oninput="bookFormSet('desc',this.value)">
     <div class="bf-l">কভারের রং</div>
@@ -8304,7 +8343,7 @@ function openBookModal(id, onDone, preset){
     <div class="bf-l">স্পাইনের ধরন</div>
     <div class="bf-st" id="bfStyles">${BOOK_STYLES.map(s=>`<button type="button" class="bf-s${f.style===s.id?' on':''}" data-v="${s.id}" aria-pressed="${f.style===s.id}" onclick="bookFormSet('style','${s.id}')"><b>${s.name}</b><small>${s.hint}</small></button>`).join('')}</div>
     <div class="bf-l">প্রতীক</div>
-    <div class="bf-em" id="bfEmblems">${BOOK_EMBLEMS.map(e=>`<button type="button" class="bf-e${f.emblem===e?' on':''}" data-v="${e}" aria-pressed="${f.emblem===e}" onclick="bookFormSet('emblem','${e}')">${e}</button>`).join('')}</div>
+    <div class="bf-em" id="bfEmblems">${BOOK_EMBLEMS.map(e=>`<button type="button" class="bf-e${f.emblem===e?' on':''}" data-v="${e}" aria-pressed="${f.emblem===e}" onclick="bookFormSet('emblem','${e}')" aria-label="${e}">${ic(e, '', 'book')}</button>`).join('')}</div>
     <div class="row bf-row">
       <button type="button" class="btn" onclick="closeBookModal()">বাতিল</button>
       <button type="button" class="btn btn-primary" id="bfSave" onclick="saveBookForm()">${f.id ? 'সংরক্ষণ' : 'বই বানাও'}</button>
@@ -8316,6 +8355,7 @@ function openBookModal(id, onDone, preset){
 function bookFormSet(k, v){
   const f = state.bookForm; if(!f) return;
   f[k] = v;
+  if(k === 'subjectId') f.subjectTouched = true;
   const prev = document.getElementById('bfPrev'); if(prev){ prev.innerHTML = bookFormPreviewHtml(f); fitBookPreview(); }
   const map = {color:'bfColors', style:'bfStyles', emblem:'bfEmblems'};
   if(map[k]) document.querySelectorAll('#'+map[k]+' button').forEach(b=>{ const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
@@ -8336,45 +8376,53 @@ async function saveBookForm(){
   try{
     const id = f.id || booksColRef().doc().id;
     const now = nowISO();
-    const data = {title, desc:(f.desc||'').trim(), emblem:f.emblem, color:f.color, style:f.style, updatedAt:now, schemaVersion:APP.schemaVersion};
+    const data = {title, subtitle:(f.subtitle||'').trim(), author:(f.author||'').trim(), desc:(f.desc||'').trim(), emblem:f.emblem, color:f.color, style:f.style, updatedAt:now, schemaVersion:APP.schemaVersion};
+    if(f.subjectTouched) data.subjectId = f.subjectId || '';     // never clear a book's subject just because the list had not loaded
     if(!f.id){ data.createdAt = now; data.order = Date.now(); }
     await withTimeout(booksColRef().doc(id).set(data, {merge:true}), 15000);
     const done = f.onDone;
     document.getElementById('bookModal').classList.remove('show'); state.bookForm = null;
     toast(f.id ? 'বই আপডেট হয়েছে।' : '“'+title+'” বইটা তাকে উঠেছে।', {type:'success'});
     if(done) done(id);
-    else if(!f.id && state.view !== 'write'){ state.shelfBook = null; if(state.view !== 'shelf') go('shelf'); }
+    else if(!f.id && !['write','subject'].includes(state.view)){ state.shelfBook = null; if(state.view !== 'shelf') go('shelf'); }
     refreshBookSelect();
   }catch(err){ toastError(err, "We couldn't save this book."); }
   finally{ __bookSaving = false; const b2 = document.getElementById('bfSave'); if(b2) b2.disabled = false; }
 }
-function deleteBook(id){
+async function deleteBook(id){
   const b = getBook(id); if(!b || b.builtin) return;
   if(!assertCanWrite('বই মুছতে')) return;
+  if(!NET.online){ toast("You're offline — বইটা মোছা হয়নি।", {type:'error'}); return; }
+  let content;
+  try{ content = await withTimeout(LibData.bookContentCounts(id), 15000); }
+  catch(err){ toastError(err, "We couldn't check what is inside this book, so nothing was deleted."); return; }
+  const nC = content.chapters.length, nP = content.pages.length;
   const inside = state.entries.filter(e=>e.bookId === id);
-  confirmAction('“'+b.title+'” বইটা মুছবে?',
-    inside.length ? `বইয়ের ${inside.length}টি লেখা মুছবে না — সেগুলো Daily Journal-এ ফিরে যাবে।` : 'বইটা তাক থেকে সরে যাবে।',
-    async ()=>{
-      try{
-        for(let i=0; i<inside.length; i+=400){
-          const batch = db.batch();
-          inside.slice(i, i+400).forEach(e=>batch.set(entriesColRef().doc(e.id), {bookId:DAILY_BOOK_ID, updatedAt:nowISO()}, {merge:true}));
-          await batch.commit();
-        }
-        await booksColRef().doc(id).delete();
-        state.shelfBook = null;
-        toast('বইটা মুছে ফেলা হয়েছে।', {type:'success'});
-        render();
-      }catch(err){ toastError(err, "We couldn't delete that book."); }
-    }, 'বই মুছো');
+  const run = async ()=>{
+    try{
+      for(let i=0; i<inside.length; i+=400){
+        const batch = db.batch();
+        inside.slice(i, i+400).forEach(e=>batch.set(entriesColRef().doc(e.id), {bookId:DAILY_BOOK_ID, updatedAt:nowISO()}, {merge:true}));
+        await batch.commit();
+      }
+      content.pages.forEach(d=>PageEditor.discard(d.id));
+      await LibData.deleteBookContents(id);
+      await booksColRef().doc(id).delete();
+      toast('বইটা মুছে ফেলা হয়েছে।', {type:'success'});
+      go('shelf');
+    }catch(err){ toastError(err, "We couldn't delete that book."); }
+  };
+  const kept = inside.length ? ` বইয়ের ${inside.length}টি journal entry মুছবে না — সেগুলো Daily Journal-এ ফিরে যাবে।` : '';
+  if(nC || nP) typeConfirmAction('“'+b.title+'” বইটা মুছবে?', `এই বইয়ের ${nC}টি chapter আর ${nP}টি page স্থায়ীভাবে মুছে যাবে।` + kept, 'DELETE', run, 'Delete book');
+  else confirmAction('“'+b.title+'” বইটা মুছবে?', kept || 'বইটা তাক থেকে সরে যাবে।', run, 'বই মুছো');
 }
 
 /* ---------- the editor's "which book?" picker ---------- */
 function bookOptionsHtml(cur){
-  const opts = [`<option value="daily"${cur==='daily'?' selected':''}>📔 Daily Journal (ডিফল্ট)</option>`];
-  (state.books||[]).forEach(b=>opts.push(`<option value="${escapeAttr(b.id)}"${cur===b.id?' selected':''}>${b.emblem} ${escapeHtml(b.title)}</option>`));
-  if(cur !== 'daily' && !(state.books||[]).some(b=>b.id===cur)) opts.push(`<option value="${escapeAttr(cur)}" selected>📕 (অন্য বই)</option>`);
-  if(booksEnabled()) opts.push('<option value="__new">＋ নতুন বই বানাও…</option>');
+  const opts = [`<option value="daily"${cur==='daily'?' selected':''}>Daily Journal (ডিফল্ট)</option>`];
+  (state.books||[]).forEach(b=>opts.push(`<option value="${escapeAttr(b.id)}"${cur===b.id?' selected':''}>${escapeHtml(b.title)}</option>`));
+  if(cur !== 'daily' && !(state.books||[]).some(b=>b.id===cur)) opts.push(`<option value="${escapeAttr(cur)}" selected>(অন্য বই)</option>`);
+  if(booksEnabled()) opts.push('<option value="__new">নতুন বই বানাও…</option>');
   return opts.join('');
 }
 function refreshBookSelect(){
@@ -8417,12 +8465,12 @@ function openDayEntries(iso){
     listEl.innerHTML = entries.map(e=>`
       <div class="entry-row" style="padding:10px 6px;" onclick="closeDayEntries(); go('write','${e.id}')">
         <div class="entry-body">
-          <h3 style="font-size:14px;">${escapeHtml(e.title || 'Untitled')} ${e.important?'📌':''} ${e.archived?'<span class="archived-pill">🗄</span>':''}</h3>
+          <h3 style="font-size:14px;">${escapeHtml(e.title || 'Untitled')} ${e.important?ic('pin'):''} ${e.archived?'<span class="archived-pill">'+ic('archive')+'</span>':''}</h3>
           <p style="margin:0 0 6px;">${escapeHtml(entryPreview(e,90))}${((e.content||'').trim() ? (e.content||'').length : (e.notes||'').trim().length)>90?'…':''}</p>
           <div class="entry-meta">
             ${moodChip(e, {intensity:true})}
             ${notesChip(e)}
-            ${e.favorite?'<span class="entry-star">★</span>':''}
+            ${e.favorite?'<span class="entry-star">'+ic('star','fill')+'</span>':''}
           </div>
         </div>
       </div>
@@ -8455,10 +8503,10 @@ function renderLifeHub(){
   return `
     <div class="page-head">
       <div><h1>Life</h1><div class="sub">তোমার জার্নাল থেকে AI যা খুঁজে পেয়েছে — সবই মূল জার্নালের সাথে যুক্ত, কখনো এর বাইরের কিছু বানানো হয় না।</div></div>
-      ${!(state.settings && state.settings.apiKey) ? `<button class="btn btn-sm btn-ghost" onclick="go('settings')">⚙️ Gemini API key লাগবে</button>` : ''}
+      ${!(state.settings && state.settings.apiKey) ? `<button class="btn btn-sm btn-ghost" onclick="go('settings')">${ic('settings')} Gemini API key লাগবে</button>` : ''}
     </div>
     <div class="fb-tabs" role="tablist" aria-label="Life sections">
-  ${LIFE_TABS.map(t=>`<button type="button" role="tab" aria-selected="${tab===t.key}" class="${tab===t.key?'on':''}" onclick="setLifeTab('${t.key}')">${t.icon} ${t.label}</button>`).join('')}
+  ${LIFE_TABS.map(t=>`<button type="button" role="tab" aria-selected="${tab===t.key}" class="${tab===t.key?'on':''}" onclick="setLifeTab('${t.key}')">${ic(t.icon)} ${t.label}</button>`).join('')}
   </div>
     ${tab==='memories' ? renderMemoriesSection() : renderLifeList(tab)}
   `;
@@ -8467,7 +8515,7 @@ function renderMemoriesSection(){
   const tab = state.memoryTab || 'people';
   return `
     <div class="fb-tabs" role="tablist" aria-label="Memories">
-  ${MEMORY_TABS.map(t=>`<button type="button" role="tab" aria-selected="${tab===t.key}" class="${tab===t.key?'on':''}" onclick="setMemoryTab('${t.key}')">${t.icon} ${t.label}</button>`).join('')}
+  ${MEMORY_TABS.map(t=>`<button type="button" role="tab" aria-selected="${tab===t.key}" class="${tab===t.key?'on':''}" onclick="setMemoryTab('${t.key}')">${ic(t.icon)} ${t.label}</button>`).join('')}
   </div>
     ${tab==='people' ? renderEntityLibrary('people') : tab==='places' ? renderEntityLibrary('places') : renderLifeList(tab)}
   `;
@@ -8509,20 +8557,20 @@ function renderLifeCard(type, item, cfg){
         ${dateForDisplay ? `<div class="d">${new Date(dateForDisplay+'T00:00:00').getDate()}</div><div class="m">${fmtDate(dateForDisplay,{month:'short'})}</div>` : `<div class="m" style="padding-top:8px;">—</div>`}
       </div>
       <div class="entry-body">
-        <h3>${escapeHtml(mainText||'')} ${item.favorite?'<span class="entry-star">★</span>':''}</h3>
+        <h3>${escapeHtml(mainText||'')} ${item.favorite?'<span class="entry-star">'+ic('star','fill')+'</span>':''}</h3>
         ${item.context ? `<p>${escapeHtml(item.context)}</p>` : ''}
         ${item.reason ? `<p>${escapeHtml(item.reason)}</p>` : ''}
-        ${type==='events' && (item.relatedPeople||[]).length ? `<p style="margin:0 0 6px;color:var(--ink-faint);font-size:12.5px;">👥 ${item.relatedPeople.map(escapeHtml).join(', ')}</p>` : ''}
-        ${type==='events' && item.relatedPlace ? `<p style="margin:0 0 6px;color:var(--ink-faint);font-size:12.5px;">📍 ${escapeHtml(item.relatedPlace)}</p>` : ''}
+        ${type==='events' && (item.relatedPeople||[]).length ? `<p style="margin:0 0 6px;color:var(--ink-faint);font-size:12.5px;">${ic('users')} ${item.relatedPeople.map(escapeHtml).join(', ')}</p>` : ''}
+        ${type==='events' && item.relatedPlace ? `<p style="margin:0 0 6px;color:var(--ink-faint);font-size:12.5px;">${ic('pin')} ${escapeHtml(item.relatedPlace)}</p>` : ''}
         <div class="entry-meta">
           ${item.category ? `<span class="tag">${escapeHtml(item.category)}</span>` : ''}
           ${item.status ? `<span class="pill">${escapeHtml(item.status)}</span>` : ''}
           ${type==='plans' && item.plannedDate ? `<span class="intensity-tag">Planned: ${fmtDate(item.plannedDate)}</span>` : ''}
-          ${item.sourceEntryId ? `<span class="tag" style="cursor:pointer;" onclick="go('write','${item.sourceEntryId}')">📓 Source · ${item.sourceDate?fmtDate(item.sourceDate):''}</span>` : ''}
+          ${item.sourceEntryId ? `<span class="tag" style="cursor:pointer;" onclick="go('write','${item.sourceEntryId}')">${ic('note')} Source · ${item.sourceDate?fmtDate(item.sourceDate):''}</span>` : ''}
         </div>
       </div>
       <div style="display:flex;gap:6px;flex-direction:column;flex:none;">
-        ${cfg && cfg.hasFavorite ? `<button class="btn btn-sm" onclick="toggleLifeFavorite('${type}','${item.id}')">${item.favorite?'★':'☆'}</button>` : ''}
+        ${cfg && cfg.hasFavorite ? `<button class="btn btn-sm" onclick="toggleLifeFavorite('${type}','${item.id}')">${item.favorite?ic('star','fill'):ic('star')}</button>` : ''}
         <button class="btn btn-sm" onclick="openLifeEdit('${type}','${item.id}')">Edit</button>
         <button class="btn btn-sm btn-danger" onclick="deleteLifeItem('${type}','${item.id}')">Delete</button>
       </div>
@@ -8542,7 +8590,7 @@ function renderEntityLibrary(type){
     <div class="card">
       ${items.length ? items.slice(0, state.lifeLimit[type]||PAGE_SIZE).map(p=>`
         <div class="entry-row" style="cursor:default;align-items:flex-start;">
-          <div class="entry-date"><div class="d" style="font-size:20px;">${type==='people'?'🧑':'📍'}</div></div>
+          <div class="entry-date"><div class="d" style="font-size:20px;">${ic(type==='people'?'user':'pin')}</div></div>
           <div class="entry-body">
             <h3>${escapeHtml(p.name)}</h3>
             <div class="entry-meta">
@@ -8553,7 +8601,7 @@ function renderEntityLibrary(type){
             ${(p.sourceEntryIds||[]).length ? `<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;">
               ${(p.sourceEntryIds||[]).slice(0,10).map(id=>{
                 const e = state.entries.find(en=>en.id===id);
-                return e ? `<span class="tag" style="cursor:pointer;" onclick="go('write','${id}')">📓 ${fmtDate(e.date)}</span>` : '';
+                return e ? `<span class="tag" style="cursor:pointer;" onclick="go('write','${id}')">${ic('note')} ${fmtDate(e.date)}</span>` : '';
               }).join('')}
             </div>` : ''}
           </div>
@@ -8893,7 +8941,7 @@ function highlightExcerpt(text, q){
 function searchExcerptHtml(e, q){
   const ql = (q||'').toLowerCase().trim();
   const inContent = ql && (e.content||'').toLowerCase().includes(ql);
-  if(ql && !inContent && (e.notes||'').toLowerCase().includes(ql)) return '<span class="tag notes-tag">📝 in Notes</span> ' + highlightExcerpt(e.notes, q);
+  if(ql && !inContent && (e.notes||'').toLowerCase().includes(ql)) return '<span class="tag notes-tag">' + ic('note') + ' in Notes</span> ' + highlightExcerpt(e.notes, q);
   if(!(e.content||'').trim() && entryHasNotes(e)) return highlightExcerpt(e.notes, q);
   return highlightExcerpt(e.content, q);
 }
@@ -8904,21 +8952,21 @@ function openSearchResult(kind, id){
 }
 function renderSearchResultRow(r, q){
   const meta = SEARCH_TYPE_META[r.kind] || {icon:'📄', label:r.kind};
-  const typeTag = `<span class="tag search-type-tag">${meta.icon} ${meta.label}</span>`;
-  const relatedTag = r.matchedBy==='semantic' ? `<span class="tag search-type-tag">✨ Related meaning</span>` : (r.matchedBy==='both' ? `<span class="tag search-type-tag">✓ Match + related</span>` : '');
+  const typeTag = `<span class="tag search-type-tag">${ic(meta.icon)} ${meta.label}</span>`;
+  const relatedTag = r.matchedBy==='semantic' ? `<span class="tag search-type-tag">${ic('sparkle')} Related meaning</span>` : (r.matchedBy==='both' ? `<span class="tag search-type-tag">${ic('check')} Match + related</span>` : '');
   if(r.kind==='journal'){
     const e = r.ref;
     return `<div class="entry-row" onclick="openSearchResult('journal','${e.id}')">
       <div class="entry-date"><div class="d">${new Date(e.date+'T00:00:00').getDate()}</div><div class="m">${fmtDate(e.date,{month:'short'})}</div></div>
       <div class="entry-body">
         <div class="entry-meta" style="margin-bottom:4px;">${typeTag}${relatedTag}${e.archived?'<span class="pill">Archived</span>':''}</div>
-        <h3>${escapeHtml(e.title||'Untitled')} ${e.favorite?'<span class="entry-star">★</span>':''}</h3>
+        <h3>${escapeHtml(e.title||'Untitled')} ${e.favorite?'<span class="entry-star">'+ic('star','fill')+'</span>':''}</h3>
         <p>${searchExcerptHtml(e, q)}</p>
         <div class="entry-meta">
           ${moodChip(e, {intensity:true, intensityLabel:true})}
           ${notesChip(e)}
           ${(e.tags||[]).slice(0,4).map(t=>`<span class="tag">#${escapeHtml(t)}</span>`).join('')}
-          ${e.important ? `<span class="pill">🔖 Important</span>` : ''}
+          ${e.important ? `<span class="pill">${ic('bookmark')} Important</span>` : ''}
         </div>
       </div>
     </div>`;
@@ -8926,7 +8974,7 @@ function renderSearchResultRow(r, q){
   if(r.kind==='people' || r.kind==='places'){
     const p = r.ref;
     return `<div class="entry-row" onclick="openSearchResult('${r.kind}','${p.id}')">
-      <div class="entry-date"><div class="d" style="font-size:20px;">${meta.icon}</div></div>
+      <div class="entry-date"><div class="d" style="font-size:20px;">${ic(meta.icon)}</div></div>
       <div class="entry-body">
         <div class="entry-meta" style="margin-bottom:4px;">${typeTag}</div>
         <h3>${highlightExcerpt(p.name, q)}</h3>
@@ -8941,7 +8989,7 @@ function renderSearchResultRow(r, q){
     <div class="entry-date">${dateForDisplay ? `<div class="d">${new Date(dateForDisplay+'T00:00:00').getDate()}</div><div class="m">${fmtDate(dateForDisplay,{month:'short'})}</div>` : `<div class="m" style="padding-top:8px;">—</div>`}</div>
     <div class="entry-body">
       <div class="entry-meta" style="margin-bottom:4px;">${typeTag}${relatedTag}</div>
-      <h3>${highlightExcerpt(mainText, q)} ${item.favorite?'<span class="entry-star">★</span>':''}</h3>
+      <h3>${highlightExcerpt(mainText, q)} ${item.favorite?'<span class="entry-star">'+ic('star','fill')+'</span>':''}</h3>
       <div class="entry-meta">
         ${item.category ? `<span class="tag">${escapeHtml(item.category)}</span>` : ''}
         ${item.status ? `<span class="pill">${escapeHtml(item.status)}</span>` : ''}
@@ -8999,6 +9047,7 @@ async function runSearchAndRender(){
   state.searchResults = hybrid.results; state.lastHybrid = hybrid; state.searchLimit = PAGE_SIZE;
   area.innerHTML = renderSearchResultsList(hybrid, q, state.searchMode);
   enhanceA11y(area);
+  LibUI.appendToSearch(area, q);
 }
 function afterSearchViewRender(){
   if(state.view!=='search') return;
@@ -9007,9 +9056,9 @@ function afterSearchViewRender(){
 
 // ---- Search modes ----
 const SEARCH_MODES = [
-  {key:'text', label:'🔎 Search', feature:null},
-  {key:'semantic', label:'✨ Semantic Search', feature:'semanticSearch'},
-  {key:'ask', label:'💬 Ask Your Life', feature:'askYourLife'}
+  {key:'text', icon:'search', label:'Search', feature:null},
+  {key:'semantic', icon:'sparkle', label:'Semantic Search', feature:'semanticSearch'},
+  {key:'ask', icon:'message', label:'Ask Your Life', feature:'askYourLife'}
 ];
 function setSearchMode(m){ state.searchMode = m; render(); }
 function renderSearch(){
@@ -9019,7 +9068,7 @@ function renderSearch(){
       <div><h1>Search</h1><div class="sub">তোমার জার্নাল ও Life data — keyword, meaning অনুযায়ী, অথবা সরাসরি প্রশ্ন করে খুঁজো।</div></div>
     </div>
     <div class="fb-tabs" role="tablist" aria-label="Search mode">
-  ${SEARCH_MODES.filter(m=>!m.feature || canUseFeature(m.feature)).map(m=>`<button type="button" role="tab" aria-selected="${mode===m.key}" class="${mode===m.key?'on':''}" onclick="setSearchMode('${m.key}')">${m.label}</button>`).join('')}
+  ${SEARCH_MODES.filter(m=>!m.feature || canUseFeature(m.feature)).map(m=>`<button type="button" role="tab" aria-selected="${mode===m.key}" class="${mode===m.key?'on':''}" onclick="setSearchMode('${m.key}')">${ic(m.icon)} ${m.label}</button>`).join('')}
   </div>
     ${mode==='ask' ? renderAskYourLife() : `
       <div class="search-hero" style="margin-bottom:16px;">
@@ -9055,13 +9104,13 @@ function renderAskThread(){
 function renderAskTurn(turn){
   let body;
   if(turn.status==='thinking') body = `<div class="empty">ভাবা হচ্ছে…</div>`;
-  else if(turn.status==='no-key') body = `<div class="empty">Settings-এ Gemini API key যোগ করলে Ask Your Life কাজ করবে। <button class="btn btn-sm" onclick="go('settings')" style="margin-left:6px;">⚙️ Settings</button></div>`;
+  else if(turn.status==='no-key') body = `<div class="empty">Settings-এ Gemini API key যোগ করলে Ask Your Life কাজ করবে। <button class="btn btn-sm" onclick="go('settings')" style="margin-left:6px;">${ic('settings')} Settings</button></div>`;
   else if(turn.status==='no-evidence') body = `<div class="empty">${escapeHtml(turn.answer || "I couldn't find enough information in your JournalOS data to answer that.")}</div>`;
   else if(turn.status==='ai-unavailable') body = `<div class="empty" role="alert">${escapeHtml(AI.errorMessage({code:turn.errorCode}))}${(turn.sources||[]).length ? ' Here are the relevant records I found.' : ''} <button class="btn btn-sm" onclick="retryAsk(${state.askConversation.indexOf(turn)})" style="margin-left:6px;">Try again</button></div>`;
   else if(turn.status==='failed') body = `<div class="empty" role="alert">We couldn't put together an answer. <button class="btn btn-sm" onclick="retryAsk(${state.askConversation.indexOf(turn)})" style="margin-left:6px;">Try again</button></div>`;
   else body = `<div class="ai-reflect">${formatReflectionText(turn.answer)}</div>`;
   const sources = (turn.sources||[]).length ? `<div class="pattern-sources" style="margin-top:10px;">
-    ${turn.sources.map(s=>`<span class="tag" style="cursor:pointer;" onclick="openSearchResult('${s.kind}','${s.id}')">${(SEARCH_TYPE_META[s.kind]||{icon:'📄'}).icon} ${escapeHtml(s.label)}</span>`).join('')}
+    ${turn.sources.map(s=>`<span class="tag" style="cursor:pointer;" onclick="openSearchResult('${s.kind}','${s.id}')">${ic((SEARCH_TYPE_META[s.kind]||{icon:'📄'}).icon)} ${escapeHtml(s.label)}</span>`).join('')}
   </div>` : '';
   return `<div class="card ins-section" style="margin-bottom:14px;">
     <div class="ins-section-head"><h2 style="font-size:14.5px;">${escapeHtml(turn.question)}</h2></div>
@@ -9209,7 +9258,7 @@ function renderInsights(){
     </div>
     <div class="period-tabs" style="margin-bottom:14px;justify-content:space-between;">
       <div class="fb-tabs" role="tablist" aria-label="Period">${PERIODS.map(p=>`<button type="button" role="tab" aria-selected="${state.insightsPeriod===p.key}" class="${state.insightsPeriod===p.key?'on':''}" onclick="setInsightsPeriod('${p.key}')">${p.label}</button>`).join('')}</div>
-      <div class="period-tabs"><button class="btn btn-sm btn-ghost" onclick="go('monthly')">📆 Monthly view</button><button class="btn btn-sm btn-ghost" onclick="go('yearly')">🗓️ Yearly view</button></div>
+      <div class="period-tabs"><button class="btn btn-sm btn-ghost" onclick="go('monthly')">${ic('calendar')} Monthly view</button><button class="btn btn-sm btn-ghost" onclick="go('yearly')">${ic('calendar')} Yearly view</button></div>
     </div>
     <div class="fb-tabs" role="tablist" aria-label="Insights">
   ${INSIGHTS_TABS.filter(t=>t.key!=='ai' || canUseFeature('advancedInsights')).map(t=>`<button type="button" role="tab" aria-selected="${tab===t.key}" class="${tab===t.key?'on':''}" onclick="setInsightsTab('${t.key}')">${t.label}</button>`).join('')}
@@ -9248,7 +9297,7 @@ function renderInsightsOverview(a){
         ${MOODS.map(m=>{
           const n = c.moodCount[m.id]||0;
           const pct = c.moodLogged ? Math.round((n/c.moodLogged)*100) : 0;
-          return `<div class="bar-row"><div class="bar-label"><span>${m.emoji} ${m.label}</span><span class="n">${pct}% · ${n}</span></div>
+          return `<div class="bar-row"><div class="bar-label"><span>${moodGlyph(m)} ${m.label}</span><span class="n">${pct}% · ${n}</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
         }).join('')}
       </div>
@@ -9324,7 +9373,7 @@ function renderInsightsMood(a){
         ${MOODS.map(m=>{
           const n = c.moodCount[m.id]||0;
           const pct = c.moodLogged ? Math.round((n/c.moodLogged)*100) : 0;
-          return `<div class="bar-row"><div class="bar-label"><span>${m.emoji} ${m.label}</span><span class="n">${pct}% · ${n}</span></div>
+          return `<div class="bar-row"><div class="bar-label"><span>${moodGlyph(m)} ${m.label}</span><span class="n">${pct}% · ${n}</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
         }).join('')}
       </div>
@@ -9342,7 +9391,7 @@ function renderInsightsMood(a){
     <div class="card" style="margin-top:16px;">
       <div class="section-title">Mood Trend — dominant mood per ${a.mTrend.granularity}</div>
       ${a.mTrend.points.length ? `<div style="display:flex;gap:4px;flex-wrap:wrap;">
-        ${a.mTrend.points.map(p=>`<span class="pill" title="${bucketLabel(p.key,a.mTrend.granularity)}">${p.dominant?moodInfo(p.dominant).emoji:'—'} ${bucketLabel(p.key,a.mTrend.granularity)}${p.avgIntensity?` · ${p.avgIntensity}`:''}</span>`).join('')}
+        ${a.mTrend.points.map(p=>`<span class="pill" title="${bucketLabel(p.key,a.mTrend.granularity)}">${p.dominant?moodGlyph(moodInfo(p.dominant)):'—'} ${bucketLabel(p.key,a.mTrend.granularity)}${p.avgIntensity?` · ${p.avgIntensity}`:''}</span>`).join('')}
       </div>` : `<div class="empty">ডেটা নেই।</div>`}
     </div>
     <div class="card" style="margin-top:16px;">
@@ -9350,7 +9399,7 @@ function renderInsightsMood(a){
       ${MOODS.filter(m=>(c.moodWords[m.id]||{}).n>0).map(m=>{
         const mw = c.moodWords[m.id];
         const avg = mw.n ? Math.round(mw.sum/mw.n) : 0;
-        return `<div class="compare-row"><span class="lbl">${m.emoji} ${m.label}</span><div class="vals"><span class="now">${avg} words</span><span class="prev">avg over ${mw.n} entr${mw.n===1?'y':'ies'}</span></div></div>`;
+        return `<div class="compare-row"><span class="lbl">${moodGlyph(m)} ${m.label}</span><div class="vals"><span class="now">${avg} words</span><span class="prev">avg over ${mw.n} entr${mw.n===1?'y':'ies'}</span></div></div>`;
       }).join('') || `<div class="empty">ডেটা নেই।</div>`}
       <p style="font-size:11.5px;color:var(--ink-faint);margin-top:10px;">এগুলো তোমার নিজের ডেটা থেকে observation — কার্যকারণ (causation) নির্দেশ করে না।</p>
     </div>
@@ -9369,7 +9418,7 @@ function renderInsightsLife(a){
     <div class="card">
       <div class="section-title">Life Organization — ${periodLabel(a.periodKey)}</div>
       ${total ? `<div class="life-mini-grid">
-        ${items.map(([icon,label,key])=>`<div class="life-mini"><b>${l[key]}</b><span>${icon} ${label}</span></div>`).join('')}
+        ${items.map(([icon,label,key])=>`<div class="life-mini"><b>${l[key]}</b><span>${ic(icon)} ${label}</span></div>`).join('')}
       </div>` : `<div class="empty">এই সময়ে কোনো Life data নেই।</div>`}
       <div class="row" style="margin-top:16px;"><button class="btn btn-sm" onclick="go('life')">Life হাবে দেখুন →</button></div>
     </div>
@@ -9396,7 +9445,7 @@ function renderInsightsAI(a){
   }
 
   return `
-    ${noKey ? `<div class="card" style="margin-bottom:16px;"><div class="empty">Settings-এ Gemini API key যোগ করলে এখানে weekly/monthly/yearly AI reflection এবং pattern detection দেখতে পাবে। <button class="btn btn-sm" onclick="go('settings')" style="margin-left:6px;">⚙️ Settings</button></div></div>` : ''}
+    ${noKey ? `<div class="card" style="margin-bottom:16px;"><div class="empty">Settings-এ Gemini API key যোগ করলে এখানে weekly/monthly/yearly AI reflection এবং pattern detection দেখতে পাবে। <button class="btn btn-sm" onclick="go('settings')" style="margin-left:6px;">${ic('settings')} Settings</button></div></div>` : ''}
     ${renderReflectionCard('weekly', 'সাপ্তাহিক Reflection', weeklyId)}
     ${renderReflectionCard('monthly', 'মাসিক Reflection', monthlyId)}
     ${renderReflectionCard('yearly', 'বাৎসরিক Reflection', yearlyId)}
@@ -9493,7 +9542,7 @@ function renderPatternItem(p){
       ${p.sourceDates.length ? `<div class="pattern-sources">
         ${p.sourceDates.slice(0,12).map(d=>{
           const e = state.entries.find(en=>en.date===d && !en.archived);
-          return e ? `<span class="tag" style="cursor:pointer;" onclick="go('write','${e.id}')">📓 ${fmtDate(d)}</span>` : `<span class="tag">${fmtDate(d)}</span>`;
+          return e ? `<span class="tag" style="cursor:pointer;" onclick="go('write','${e.id}')">${ic('note')} ${fmtDate(d)}</span>` : `<span class="tag">${fmtDate(d)}</span>`;
         }).join('')}
       </div>` : ''}
     </div>`;
@@ -9564,18 +9613,18 @@ function renderMonthly(){
         <div class="section-title">Mood Distribution</div>
         ${MOODS.map(mo=>{
           const n=c.moodCount[mo.id]||0, pct=c.moodLogged?Math.round((n/c.moodLogged)*100):0;
-          return `<div class="bar-row"><div class="bar-label"><span>${mo.emoji} ${mo.label}</span><span class="n">${pct}% · ${n}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
+          return `<div class="bar-row"><div class="bar-label"><span>${moodGlyph(mo)} ${mo.label}</span><span class="n">${pct}% · ${n}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
         }).join('')}
       </div>
       <div class="card">
         <div class="section-title">Life Organization this month</div>
         <div class="life-mini-grid">
-          <div class="life-mini"><b>${m.life.achievements}</b><span>🏆 Achievements</span></div>
-          <div class="life-mini"><b>${m.life.plans}</b><span>🗺️ Plans</span></div>
-          <div class="life-mini"><b>${m.life.challenges}</b><span>⛰️ Challenges</span></div>
-          <div class="life-mini"><b>${m.life.ideas}</b><span>💡 Ideas</span></div>
-          <div class="life-mini"><b>${m.life.lessons}</b><span>📚 Lessons</span></div>
-          <div class="life-mini"><b>${m.life.moments}</b><span>✨ Moments</span></div>
+          <div class="life-mini"><b>${m.life.achievements}</b><span>${ic('trophy')} Achievements</span></div>
+          <div class="life-mini"><b>${m.life.plans}</b><span>${ic('map')} Plans</span></div>
+          <div class="life-mini"><b>${m.life.challenges}</b><span>${ic('mountain')} Challenges</span></div>
+          <div class="life-mini"><b>${m.life.ideas}</b><span>${ic('bulb')} Ideas</span></div>
+          <div class="life-mini"><b>${m.life.lessons}</b><span>${ic('books')} Lessons</span></div>
+          <div class="life-mini"><b>${m.life.moments}</b><span>${ic('sparkle')} Moments</span></div>
         </div>
       </div>
     </div>
@@ -9613,19 +9662,19 @@ function renderYearly(){
         <div class="section-title">Yearly Mood Distribution</div>
         ${MOODS.map(mo=>{
           const n=c.moodCount[mo.id]||0, pct=c.moodLogged?Math.round((n/c.moodLogged)*100):0;
-          return `<div class="bar-row"><div class="bar-label"><span>${mo.emoji} ${mo.label}</span><span class="n">${pct}% · ${n}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
+          return `<div class="bar-row"><div class="bar-label"><span>${moodGlyph(mo)} ${mo.label}</span><span class="n">${pct}% · ${n}</span></div><div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div></div>`;
         }).join('')}
         <p style="font-size:11.5px;color:var(--ink-faint);margin-top:8px;">Avg intensity: ${c.avgIntensity===null?'—':c.avgIntensity}</p>
       </div>
       <div class="card">
         <div class="section-title">Life Activity this year</div>
         <div class="life-mini-grid">
-          <div class="life-mini"><b>${y.life.achievements}</b><span>🏆 Achievements</span></div>
-          <div class="life-mini"><b>${y.life.plans}</b><span>🗺️ Plans</span></div>
-          <div class="life-mini"><b>${y.life.challenges}</b><span>⛰️ Challenges</span></div>
-          <div class="life-mini"><b>${y.life.ideas}</b><span>💡 Ideas</span></div>
-          <div class="life-mini"><b>${y.life.lessons}</b><span>📚 Lessons</span></div>
-          <div class="life-mini"><b>${y.life.moments}</b><span>✨ Moments</span></div>
+          <div class="life-mini"><b>${y.life.achievements}</b><span>${ic('trophy')} Achievements</span></div>
+          <div class="life-mini"><b>${y.life.plans}</b><span>${ic('map')} Plans</span></div>
+          <div class="life-mini"><b>${y.life.challenges}</b><span>${ic('mountain')} Challenges</span></div>
+          <div class="life-mini"><b>${y.life.ideas}</b><span>${ic('bulb')} Ideas</span></div>
+          <div class="life-mini"><b>${y.life.lessons}</b><span>${ic('books')} Lessons</span></div>
+          <div class="life-mini"><b>${y.life.moments}</b><span>${ic('sparkle')} Moments</span></div>
         </div>
       </div>
     </div>
@@ -9741,7 +9790,7 @@ function buildExportData(){
     exportedAt: new Date().toISOString(),
     app: 'JournalOS', formatVersion: 1, appVersion: APP.version, schemaVersion: APP.schemaVersion,
     account: {name: state.user?.name||'', email: state.user?.email||''},
-    books: [DAILY_BOOK, ...(state.books||[])].map(b=>({id:b.id, title:b.title, description:b.desc||'', emblem:b.emblem, cover:b.color, style:b.style})),
+    books: [DAILY_BOOK, ...(state.books||[])].map(b=>({id:b.id, title:b.title, subtitle:b.subtitle||'', author:b.author||'', subjectId:b.subjectId||'', description:b.desc||'', emblem:b.emblem, cover:b.color, style:b.style, createdAt:b.createdAt||'', updatedAt:b.updatedAt||''})),
     journals: entries,
     lifeOrganization: life,
  moodLog: (state.moodLogs||[]).map(l=>({date:l.date, at:l.at, mood:l.mood, intensity:l.intensity, note:l.note})),
@@ -9780,6 +9829,22 @@ function buildExportMarkdown(data){
     }
     lines.push(`---`, ``);
   });
+  const lib = data.library || {subjects:[], chapters:[], pages:[]};
+  if(lib.pages.length || lib.chapters.length){
+    const byOrder = (a,b)=>(a.order||0)-(b.order||0);
+    lines.push(`## Library (${lib.pages.length} pages)`, ``);
+    data.books.forEach(b=>{
+      const chs = lib.chapters.filter(c=>c.bookId === b.id).sort(byOrder);
+      if(!chs.length) return;
+      const s = lib.subjects.find(x=>x.id === b.subjectId);
+      lines.push(`### ${s ? s.name + ' — ' : ''}${b.title}`, ``);
+      chs.forEach((c,i)=>{
+        lines.push(`#### Chapter ${i+1}: ${c.title || 'Untitled'}`, ``);
+        lib.pages.filter(p=>p.chapterId === c.id).sort(byOrder).forEach(p=>lines.push(`##### ${p.title || 'Untitled page'}`, ``, blocksToMarkdown(p.blocks), ``));
+      });
+    });
+    lines.push(`---`, ``);
+  }
   const sectionTitle = {achievements:'Achievements', plans:'Plans', quotes:'Quotes', ideas:'Ideas', lessons:'Lessons',
     challenges:'Challenges', people:'People', places:'Places', events:'Events', moments:'Important Moments'};
   LIFE_COLLECTIONS.forEach(key=>{
@@ -9812,10 +9877,10 @@ function renderNotificationPermissionRow(){
     return `<div class="settings-row"><div class="desc">এই ব্রাউজার notification সমর্থন করে না।</div></div>`;
   }
   if(p==='granted'){
-    return `<div class="settings-row"><div class="desc">✅ Notifications enabled for this browser.</div></div>`;
+    return `<div class="settings-row"><div class="desc">${ic('check')} Notifications enabled for this browser.</div></div>`;
   }
   if(p==='denied'){
-    return `<div class="settings-row"><div class="desc">🔕 Notifications blocked — enable them from your browser's site settings (usually the lock/info icon next to the address bar) to receive reminders.</div></div>`;
+    return `<div class="settings-row"><div class="desc">${ic('bell')} Notifications blocked — enable them from your browser's site settings (usually the lock/info icon next to the address bar) to receive reminders.</div></div>`;
   }
   return `<div class="settings-row">
     <div><div class="label">Enable notifications</div><div class="desc">Needed for reminders to actually appear.</div></div>
@@ -9893,7 +9958,7 @@ function saveDashboardSection(key, val){
   saveUserSettings(s);
 }
 /* ---------------- MODULE 09: type-to-confirm modal (§24) ---------------- */
-function typeConfirmAction(title, body, label, onConfirm){
+function typeConfirmAction(title, body, label, onConfirm, buttonLabel){
   document.getElementById('typeConfirmTitle').textContent = title;
   document.getElementById('typeConfirmBody').textContent = body;
   document.getElementById('typeConfirmLabel').textContent = `Type ${label} to confirm`;
@@ -9901,7 +9966,7 @@ function typeConfirmAction(title, body, label, onConfirm){
   input.value = ''; input.placeholder = label;
   input.oninput = function(){ document.getElementById('typeConfirmBtn').disabled = (this.value !== label); };
   const btn = document.getElementById('typeConfirmBtn');
-  btn.disabled = true; btn.textContent = 'Delete Everything';
+  btn.disabled = true; btn.textContent = buttonLabel || 'Delete Everything';
   const modal = document.getElementById('typeConfirmModal');
   modal.classList.add('show');
   btn.onclick = ()=>{ modal.classList.remove('show'); onConfirm(); };
@@ -10120,7 +10185,7 @@ function renderSubBar(){
   const el = document.getElementById('subBar'); if(!el) return;
   const s = state.sub; let html = '', tone = 'warn';
   if(state.user && s && !isAdminUser() && appConfig().requirePro !== false && !(state.access && state.access.complimentary)){
-    if(s.status === 'pending'){ html = `<span>⏳ পেমেন্ট ভেরিফিকেশন পেন্ডিং — তুমি এখনই Pro ব্যবহার করতে পারছ। ভেরিফাই হলে এখানেই জানিয়ে দেওয়া হবে।</span>`; }
+    if(s.status === 'pending'){ html = `<span>${ic('hourglass')} পেমেন্ট ভেরিফিকেশন পেন্ডিং — তুমি এখনই Pro ব্যবহার করতে পারছ। ভেরিফাই হলে এখানেই জানিয়ে দেওয়া হবে।</span>`; }
     else if(s.status === 'active' && s.daysLeft <= 5){ tone = 'info'; html = `<span>Pro-র মেয়াদ আর ${bnDigits(s.daysLeft)} দিন — <a href="${SUBSCRIPTION.checkoutUrl}">রিনিউ করো</a></span>`; }
   }
   el.className = 'announce-bar sub-bar' + (html ? ' show tone-' + tone : '');
@@ -10198,15 +10263,15 @@ function paymentRowsHtml(){
     const id = escapeAttr(o.id);
     return `<div class="pay-row">
       <div class="pay-main">
-        <div><b>${escapeHtml(o.name || '—')}</b> ${payBadge(o.status)} ${dup ? '<span class="badge" style="background:var(--rust-soft);color:var(--rust)">⚠ duplicate TrxID</span>' : ''}</div>
+        <div><b>${escapeHtml(o.name || '—')}</b> ${payBadge(o.status)} ${dup ? '<span class="badge" style="background:var(--rust-soft);color:var(--rust)">' + ic('warning') + ' duplicate TrxID</span>' : ''}</div>
         <div class="au-mail">${escapeHtml(o.email || '')} · ${escapeHtml(o.phone || '')}</div>
         <div class="pay-line"><b>${escapeHtml(o.planLabel || o.planId || '')}</b> · <b>${escapeHtml(String(o.amount || ''))}৳</b> · ${escapeHtml((o.method || '').toUpperCase())} from ${escapeHtml(o.senderNumber || '')}</div>
         <div class="pay-line">TrxID <code>${escapeHtml(o.txnId || '')}</code> <button class="btn btn-sm btn-ghost" onclick="copyText('${escapeAttr(o.txnId || '')}')">copy</button></div>
         <div class="au-when">${escapeHtml(o.id)} · ${orderWhen(o)}${o.note ? ' · note: ' + escapeHtml(o.note) : ''}${o.reviewedBy ? ' · by ' + escapeHtml(o.reviewedBy) : ''}</div>
       </div>
       <div class="pay-act">
-        ${o.status !== 'verified' ? `<button class="btn btn-sm btn-primary" onclick="adminSetOrder('${id}','verified')">✓ Verify</button>` : ''}
-        ${o.status !== 'rejected' ? `<button class="btn btn-sm btn-danger" onclick="adminSetOrder('${id}','rejected')">✕ Reject</button>` : ''}
+        ${o.status !== 'verified' ? `<button class="btn btn-sm btn-primary" onclick="adminSetOrder('${id}','verified')">${ic('check')} Verify</button>` : ''}
+        ${o.status !== 'rejected' ? `<button class="btn btn-sm btn-danger" onclick="adminSetOrder('${id}','rejected')">${ic('x')} Reject</button>` : ''}
         ${o.status !== 'pending' ? `<button class="btn btn-sm" onclick="adminSetOrder('${id}','pending')">↺ Pending</button>` : ''}
       </div>
     </div>`;
@@ -10246,7 +10311,7 @@ function renderAdminReviews(){
   const list = state.adminReviews || [];
   return `<div class="hook-box" style="margin-bottom:12px;">ল্যান্ডিং পেজে শুধু <b>Published</b> রিভিউ দেখায়। ইউজারের লেখা রিভিউ প্রথমে এখানে আসে — দেখে Publish করো।</div>
     ${list.length ? list.map(r=>`<div class="pay-row"><div class="pay-main">
-      <div><b>${escapeHtml(r.name || '—')}</b> <span style="color:var(--accent)">${'★'.repeat(r.rating | 0)}</span> ${payBadge(r.approved ? 'verified' : 'pending').replace('verified', 'published')}</div>
+      <div><b>${escapeHtml(r.name || '—')}</b> <span style="color:var(--accent)">${ic('star','fill').repeat(r.rating | 0)}</span> ${payBadge(r.approved ? 'verified' : 'pending').replace('verified', 'published')}</div>
       <div class="pay-line">${escapeHtml(r.text || '')}</div></div>
       <div class="pay-act">
         <button class="btn btn-sm ${r.approved ? '' : 'btn-primary'}" onclick="adminSetReview('${escapeAttr(r.id)}',${!r.approved})">${r.approved ? 'Unpublish' : 'Publish'}</button>
@@ -10266,15 +10331,15 @@ function adminDeleteReview(id){
 
 /* ---------------- Admin view ---------------- */
 const ADMIN_TABS = [
-  {key:'overview', label:'Overview', icon:'\u{1F4CA}'},
-  {key:'users',    label:'Users',    icon:'\u{1F465}'},
-  {key:'payments', label:'Payments', icon:'\u{1F4B3}'},
-  {key:'reviews',  label:'Reviews',  icon:'\u2B50'},
-  {key:'config',   label:'App Config', icon:'\u2699\uFE0F'},
-  {key:'moods',    label:'Moods',    icon:'\u{1F3AD}'},
-  {key:'data',     label:'Data',     icon:'\u{1F5C3}\uFE0F'},
-  {key:'audit',    label:'Audit',    icon:'\u{1F4DC}'},
-  {key:'security', label:'Security', icon:'\u{1F512}'}
+  {key:'overview', label:'Overview', icon:'chart'},
+  {key:'users',    label:'Users',    icon:'users'},
+  {key:'payments', label:'Payments', icon:'crown'},
+  {key:'reviews',  label:'Reviews',  icon:'star'},
+  {key:'config',   label:'App Config', icon:'settings'},
+  {key:'moods',    label:'Moods',    icon:'mood-happy'},
+  {key:'data',     label:'Data',     icon:'archive'},
+  {key:'audit',    label:'Audit',    icon:'list'},
+  {key:'security', label:'Security', icon:'lock'}
 ];
 function adminTab(k){ state.adminTab = k; render(); }
 
@@ -10306,11 +10371,11 @@ function renderAdmin(){
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-ghost btn-sm" onclick="go('dashboard')">\u2190 Back to app</button>
-        <button class="btn btn-sm btn-danger" onclick="lockBackend()">\u{1F512} Lock backend</button>
+        <button class="btn btn-sm btn-danger" onclick="lockBackend()">${ic('lock')} Lock backend</button>
       </div>
     </div>
     <div class="admin-tabs" role="tablist">
-      ${ADMIN_TABS.map(x=>`<button role="tab" aria-selected="${t===x.key}" class="admin-tab ${t===x.key?'active':''}" onclick="adminTab('${x.key}')">${x.icon} ${x.label}${x.key==='payments' && adminPendingCount() ? `<span class="tabcount">${adminPendingCount()}</span>` : ''}</button>`).join('')}
+      ${ADMIN_TABS.map(x=>`<button role="tab" aria-selected="${t===x.key}" class="admin-tab ${t===x.key?'active':''}" onclick="adminTab('${x.key}')">${ic(x.icon)} ${x.label}${x.key==='payments' && adminPendingCount() ? `<span class="tabcount">${adminPendingCount()}</span>` : ''}</button>`).join('')}
     </div>
     <div class="admin-body">${body}</div>
   `;
@@ -10513,7 +10578,7 @@ function paintAdminUser(){
       </div>
       <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:8px;">
         <button class="btn btn-sm" onclick="resetUserRestrictions('${escapeAttr(u.uid)}')">\u21BA Reset all restrictions</button>
-        <button class="btn btn-sm" onclick="adminPeekUser('${escapeAttr(u.uid)}')">\u{1F50D} Inspect stored data</button>
+        <button class="btn btn-sm" onclick="adminPeekUser('${escapeAttr(u.uid)}')">${ic('search')} Inspect stored data</button>
         <button class="btn btn-sm btn-danger" onclick="adminRemoveUserRow('${escapeAttr(u.uid)}')">Remove from directory</button>
       </div>
     </div>`;
@@ -10623,7 +10688,7 @@ function renderAdminConfig(){
       ${cfgToggle('header.showAddMood','Show "Add Mood" option','+ মেনুতে মুড যোগ করার অপশন।',(d.header||{}).showAddMood!==false)}
       ${cfgToggle('header.showSearch','Show search','পিলের সার্চ আইকন (হোভারে খোলে)।',(d.header||{}).showSearch!==false)}
       ${cfgToggle('header.showThemeMenu','Show theme menu','থিম বাটন ও লাইট/ডার্ক + রঙের মেনু।',(d.header||{}).showThemeMenu!==false)}
-      ${cfgToggle('header.showStreak','Show day-streak chip','হেডারের 🔥 স্ট্রিক।',(d.header||{}).showStreak!==false)}
+      ${cfgToggle('header.showStreak','Show day-streak chip','হেডারের স্ট্রিক।',(d.header||{}).showStreak!==false)}
       ${cfgToggle('header.showDownload','Show "Download the app"','প্রোফাইল মেনুর অ্যাপ ডাউনলোড অপশন।',(d.header||{}).showDownload!==false)}
       <div class="settings-row"><div><div class="label">Menus open on</div><div class="desc">hover = কার্সার নিলেই খোলে; click = ক্লিকে খোলে।</div></div>
         <select style="max-width:130px;" onchange="setCfg('header.openOn',this.value)">
@@ -10631,7 +10696,7 @@ function renderAdminConfig(){
           <option value="click" ${(d.header||{}).openOn==='click'?'selected':''}>Click</option></select></div>
       <div class="settings-row"><div><div class="label">Theme-menu colours (4)</div><div class="desc">যে ৪টি রং থিম মেনুতে দেখাবে; লাইট ও ডার্ক দুটোতেই কাজ করে।</div></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">${[0,1,2,3].map(i=>{ const cur=(headerCfg().accents)[i];
-          return `<select aria-label="Colour ${i+1}" onchange="setCfg('header.accents.${i}',this.value)">${Object.keys(ACCENTS).map(k=>`<option value="${k}" ${k===cur?'selected':''}>${k}</option>`).join('')}</select>`; }).join('')}</div></div>
+          return `<select aria-label="Colour ${i+1}" onchange="setCfg('header.accents.${i}',this.value)">${Object.keys(window.__ACCENTS__ || {}).map(k=>`<option value="${k}" ${k===cur?'selected':''}>${k}</option>`).join('')}</select>`; }).join('')}</div></div>
     </section>
     <section class="settings-group card">
       <h3>Access</h3>
@@ -10733,7 +10798,7 @@ async function adminPeekUser(uid){
 }
 function renderAdminData(){
   const p = state.adminPeek;
-  if(!p) return `<div class="card">${ui.empty({icon:'\u{1F5C3}\uFE0F', title:'Pick a user to inspect.',
+  if(!p) return `<div class="card">${ui.empty({icon:'archive', title:'Pick a user to inspect.',
     body:'Users ট্যাব থেকে কারো সারিতে ক্লিক করে "Inspect stored data" চাপো — তার প্রোফাইল, সেটিংস আর সাম্প্রতিক এন্ট্রিগুলো এখানে দেখাবে।',
     action:{label:'Open Users', onclick:"adminTab('users')"}})}</div>`;
   const who = (p.user && (p.user.email||p.user.name)) || p.uid;
@@ -11235,7 +11300,7 @@ const Dictate = (function(){
     r.onerror = e=>{
       const code = e.error;
       if(code === 'no-speech' || code === 'aborted') return;
-      if(code === 'not-allowed' || code === 'service-not-allowed'){ fail('মাইক্রোফোনের অনুমতি দেওয়া নেই। ব্রাউজারের অ্যাড্রেস বারের 🔒 থেকে Microphone → Allow করো।'); }
+      if(code === 'not-allowed' || code === 'service-not-allowed'){ fail('মাইক্রোফোনের অনুমতি দেওয়া নেই। ব্রাউজারের অ্যাড্রেস বারের তালা আইকন থেকে Microphone → Allow করো।'); }
       else if(code === 'audio-capture'){ fail('কোনো মাইক্রোফোন পাওয়া যায়নি।'); }
       else if(code === 'network'){ fail('ভয়েস সার্ভিসে সংযোগ হচ্ছে না। ইন্টারনেট চেক করো (Brave ব্রাউজারে এই ফিচার বন্ধ থাকে — Chrome/Edge ব্যবহার করো)।'); }
       else if(code === 'language-not-supported'){ fail('এই ভাষা এই ব্রাউজারে সাপোর্ট করে না। English মোড চেষ্টা করো।'); }
@@ -11288,10 +11353,10 @@ const Dictate = (function(){
   function refreshPop(){ const p = $('dictPop'); if(p && p.classList.contains('show')) fillPop(); }
   function fillPop(){
     const p = $('dictPop'); p.innerHTML =
-      '<div class="dp-h">ভয়েস টাইপিং</div>' + ['mix','bn','en'].map(k=>'<button type="button" class="dp-opt' + (cfg.lang === k ? ' on' : '') + '" onclick="Dictate.setLang(\'' + k + '\')"><span>' + LANGS[k].label + '</span>' + (cfg.lang === k ? '<i>✓</i>' : '') + '</button>').join('') +
+      '<div class="dp-h">ভয়েস টাইপিং</div>' + ['mix','bn','en'].map(k=>'<button type="button" class="dp-opt' + (cfg.lang === k ? ' on' : '') + '" onclick="Dictate.setLang(\'' + k + '\')"><span>' + LANGS[k].label + '</span>' + (cfg.lang === k ? '<i>' + ic('check') + '</i>' : '') + '</button>').join('') +
       '<div class="dp-sep"></div><label class="dp-row"><span>English শব্দ ইংরেজি হরফে<small>meeting, project, app…</small></span><input type="checkbox" ' + (cfg.latin ? 'checked' : '') + ' onchange="Dictate.opt(\'latin\',this.checked)"></label>' +
       '<label class="dp-row"><span>স্বয়ংক্রিয় দাঁড়ি / full stop<small>থামলে বাক্যের শেষে বসবে</small></span><input type="checkbox" ' + (cfg.autoPunct ? 'checked' : '') + ' onchange="Dictate.opt(\'autoPunct\',this.checked)"></label>' +
-      '<div class="dp-sep"></div><button type="button" class="dp-opt" onclick="Dictate.vocabModal()"><span>📚 আমার শব্দভান্ডার</span></button><button type="button" class="dp-opt" onclick="Dictate.helpModal()"><span>❔ ভয়েস কমান্ড</span></button>';
+      '<div class="dp-sep"></div><button type="button" class="dp-opt" onclick="Dictate.vocabModal()"><span>' + ic('books') + ' আমার শব্দভান্ডার</span></button><button type="button" class="dp-opt" onclick="Dictate.helpModal()"><span>' + ic('info') + ' ভয়েস কমান্ড</span></button>';
   }
   function langMenu(btn){
     let p = $('dictPop'); if(!p){ p = document.createElement('div'); p.id = 'dictPop'; p.className = 'dict-pop'; document.body.appendChild(p); document.addEventListener('click', e=>{ const q = $('dictPop'); if(q && q.classList.contains('show') && !q.contains(e.target) && e.target.id !== 'dictLangBtn') q.classList.remove('show'); }); }
@@ -11360,9 +11425,9 @@ const PWA = {
     const p = this.platform();
     let steps;
     if(!this.secure){
-      steps = `<p class="pg-note">⚠️ ইনস্টল করতে হলে সাইটটি <b>HTTPS</b>-এ (যেমন Firebase Hosting, Netlify, Vercel, GitHub Pages) হোস্ট করা থাকতে হবে। ফাইল সরাসরি খুলে (file://) বা http-তে ইনস্টল হয় না।</p>`;
+      steps = `<p class="pg-note">${ic('warning')} ইনস্টল করতে হলে সাইটটি <b>HTTPS</b>-এ (যেমন Firebase Hosting, Netlify, Vercel, GitHub Pages) হোস্ট করা থাকতে হবে। ফাইল সরাসরি খুলে (file://) বা http-তে ইনস্টল হয় না।</p>`;
     } else if(p === 'ios'){
-      steps = `<ol><li>Safari-তে এই পেজ খোলা রাখো।</li><li>নিচের (বা উপরের) <span class="pg-ic">Share ⬆︎</span> বাটনে ট্যাপ করো।</li><li>নিচে স্ক্রল করে <b>“Add to Home Screen”</b> বেছে নাও।</li><li><b>Add</b> চাপলেই JournalOS অ্যাপ হিসেবে হোম স্ক্রিনে চলে আসবে।</li></ol>`;
+      steps = `<ol><li>Safari-তে এই পেজ খোলা রাখো।</li><li>নিচের (বা উপরের) <span class="pg-ic">Share ${ic('upload')}</span> বাটনে ট্যাপ করো।</li><li>নিচে স্ক্রল করে <b>“Add to Home Screen”</b> বেছে নাও।</li><li><b>Add</b> চাপলেই JournalOS অ্যাপ হিসেবে হোম স্ক্রিনে চলে আসবে।</li></ol>`;
     } else if(p === 'android'){
       steps = `<ol><li>Chrome-এর <span class="pg-ic">⋮</span> মেনু খোলো।</li><li><b>“Install app”</b> অথবা <b>“Add to Home screen”</b> বেছে নাও।</li><li>নিশ্চিত করলেই অ্যাপ লিস্টে JournalOS যুক্ত হবে।</li></ol><p class="pg-note">অপশনটি না দেখালে পেজটা একবার রিলোড করে কয়েক সেকেন্ড অপেক্ষা করো।</p>`;
     } else {
@@ -11455,7 +11520,7 @@ const PWA = {
     let bar = $('updateBar');
     if(!bar){
       bar = document.createElement('div'); bar.id = 'updateBar'; bar.className = 'update-bar'; bar.setAttribute('role', 'status'); bar.setAttribute('aria-live', 'polite');
-      bar.innerHTML = `<span class="ub-ic" aria-hidden="true">🚀</span><div class="ub-txt"><b>নতুন আপডেট প্রস্তুত</b><span>রিলোড করলেই সর্বশেষ ভার্সন চালু হবে।</span></div>
+      bar.innerHTML = `<span class="ub-ic" aria-hidden="true">${ic('rocket')}</span><div class="ub-txt"><b>নতুন আপডেট প্রস্তুত</b><span>রিলোড করলেই সর্বশেষ ভার্সন চালু হবে।</span></div>
         <div class="ub-act"><button class="btn btn-sm btn-ghost" onclick="PWA.dismissBar()">পরে</button><button class="btn btn-sm btn-primary" onclick="PWA.applyUpdate()">এখনই আপডেট</button></div>`;
       document.body.appendChild(bar);
     }
@@ -11486,7 +11551,7 @@ function renderPwaStatus(){
     : '<span class="badge">—</span>';
   return `
     <div class="settings-row"><div><div class="label">Install status</div><div class="desc">${inst ? 'অ্যাপ হিসেবে চলছে — ব্রাউজার ছাড়াই।' : 'এখনো ব্রাউজারে চলছে। ইনস্টল করলে আলাদা অ্যাপ হিসেবে খুলবে।'}</div></div>
-      ${inst ? '<span class="badge tone-ok">Installed</span>' : `<button class="btn btn-sm btn-primary" onclick="PWA.install()">⬇ Install app</button>`}</div>
+      ${inst ? '<span class="badge tone-ok">Installed</span>' : `<button class="btn btn-sm btn-primary" onclick="PWA.install()">${ic('download')} Install app</button>`}</div>
     <div class="settings-row"><div><div class="label">Version</div><div class="desc">JournalOS v${esc(APP.version)}${PWA.build ? ' · build ' + esc(PWA.build) : ''}</div></div>${upd}</div>
     <div class="settings-row"><div><div class="label">Updates</div><div class="desc">নতুন ভার্সন থাকলে নিজে থেকেই জানানো হয় (প্রতি ঘণ্টায় ও অ্যাপে ফিরলে চেক হয়)।</div></div>
       ${PWA.updateReady ? '<button class="btn btn-sm btn-primary" onclick="PWA.applyUpdate()">এখনই আপডেট</button>' : `<button class="btn btn-sm" onclick="PWA.check(true)" ${PWA.checking ? 'disabled' : ''}>Check for updates</button>`}</div>`;
@@ -11511,6 +11576,7 @@ function cmdAll(q){
     nav('📅','Calendar','', ()=>go('calendar'), ''),
     nav('📚','Bookshelf','বইয়ের তাক', ()=>go('shelf'), 'books shelf library বই তাক diary'),
     act('📕','New book','', ()=>{ go('shelf'); setTimeout(()=>openBookModal(), 60); }, 'create book নতুন বই'),
+    act('folder','New subject','Library', ()=>{ go('shelf'); setTimeout(()=>{ const b = document.querySelector('[data-lib="newSubject"]'); if(b) b.click(); }, 400); }, 'create subject বিষয়'),
     nav('📈','Insights','Mood & Writing', ()=>go('insights'), 'analytics mood'),
     nav('🧠','Life','Achievements, Plans, Memories', ()=>go('life'), 'achievements plans quotes ideas people places'),
     nav('🔎','Search','', ()=>openAdvancedSearch(), 'find ask'),
@@ -11526,7 +11592,13 @@ function cmdAll(q){
   if(isAdminUser && isAdminUser()) items.push(act('🛠','Go to Backend','', ()=>openBackend(), 'admin console'));
   const s = q.trim().toLowerCase();
   let out = s ? items.filter(i=>s.split(/\s+/).every(w=>i.kw.includes(w))) : items;
-  if(s) out = out.concat([{icon:'🔎', label:'Search journals for “' + q.trim() + '”', sub:'Enter', group:'Search', kw:'', fn:()=>submitTopSearch(q.trim())}]);
+  if(s){
+    LibData.attach();
+    const lib = LibUI.search(q).filter(r=>r.kind !== 'entry' && r.kind !== 'text').slice(0, 6);
+    out = out.concat(lib.map(r=>({icon:{subject:'folder',book:'book',chapter:'bookmark',page:'note',heading:'h2'}[r.kind], label:r.title, sub:r.path, group:'Library', kw:'',
+      fn:()=>{ if(r.kind === 'subject') go('subject', r.id); else if(r.kind === 'book') go('shelf', r.id); else if(r.kind === 'chapter') go('shelf', (LibData.chapter(r.id)||{}).bookId); else { state.pageJump = {pageId:r.id, block:r.block}; go('page', r.id); } }})));
+    out = out.concat([{icon:'🔎', label:'Search everything for “' + q.trim() + '”', sub:'Enter', group:'Search', kw:'', fn:()=>submitTopSearch(q.trim())}]);
+  }
   return out;
 }
 function cmdRender(){
@@ -11537,7 +11609,7 @@ function cmdRender(){
   let html = '', last = '';
   cmdItems.forEach((it, i)=>{
     if(it.group !== last){ html += `<div class="cmdk-group" role="presentation">${esc(it.group)}</div>`; last = it.group; }
-    html += `<button type="button" class="cmdk-item" role="option" id="cmdk-opt-${i}" data-i="${i}" aria-selected="${i === cmdSel}"><span class="ci-ic" aria-hidden="true">${it.icon}</span><span>${esc(it.label)}</span>${it.sub ? `<span class="ci-sub">${esc(it.sub)}</span>` : ''}</button>`;
+    html += `<button type="button" class="cmdk-item" role="option" id="cmdk-opt-${i}" data-i="${i}" aria-selected="${i === cmdSel}"><span class="ci-ic" aria-hidden="true">${ic(it.icon)}</span><span>${esc(it.label)}</span>${it.sub ? `<span class="ci-sub">${esc(it.sub)}</span>` : ''}</button>`;
   });
   list.innerHTML = html;
 }
@@ -11638,6 +11710,7 @@ const esc = s => escapeHtml(String(s == null ? '' : s));
 const bn = n => (typeof bnDigits === 'function' ? bnDigits(n) : String(n));
 const DAY = 86400000;
 const WHATS_NEW = [
+  {id:'v2.0.0', at:'2026-12-30', icon:'📚', title:'নতুন লাইব্রেরি এসেছে', body:'বিষয়, বই, অধ্যায় আর পাতা আকারে জ্ঞান সাজাও। সাথে নতুন পেজ এডিটর, অটোসেভ আর নতুন চেহারার ড্যাশবোর্ড। তোমার আগের সব লেখা আগের মতোই আছে।', action:{label:'লাইব্রেরি খোলো', go:'shelf'}},
   {id:'v1.7.0', at:'2026-11-09', icon:'✨', title:'JournalOS আরও প্রিমিয়াম হলো', body:'নতুন নোটিফিকেশন সেন্টার, গ্লাস-লাক্সারি ডিজাইন, দ্রুত অ্যাকশন বার আর অনেক ছোট ছোট উন্নতি।', action:{label:'ড্যাশবোর্ড', go:'dashboard'}}
 ];
 const MS_STREAK = [3, 7, 14, 30, 50, 100, 200, 365, 500, 1000];
@@ -11848,7 +11921,7 @@ function paintBell(){
   try{ if(navigator.setAppBadge){ n ? navigator.setAppBadge(n) : navigator.clearAppBadge(); } }catch(e){}
 }
 function ringHtml(p){
-  if(p.days == null || !p.total) return '<div class="nf-ring"><i>' + p.icon + '</i></div>';
+  if(p.days == null || !p.total) return '<div class="nf-ring"><i>' + icOrText(p.icon, 'crown') + '</i></div>';
   const pct = Math.max(3, Math.min(100, Math.round(p.days / p.total * 100)));
   return '<div class="nf-ring"><svg viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="19"/><circle class="fg" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="' + pct + ' 100"/></svg><b>' + bn(p.days) + '</b><small>দিন</small></div>';
 }
@@ -11866,7 +11939,7 @@ function paintTabs(){
 }
 function itemHtml(n, i){
   return '<div class="nf-item tone-' + esc(n.tone || 'info') + (n.read ? '' : ' unread') + '" role="listitem" tabindex="0" data-i="' + i + '">' +
-    '<span class="nf-ic" aria-hidden="true">' + esc(n.icon || '🔔') + '</span>' +
+    '<span class="nf-ic" aria-hidden="true">' + icOrText(n.icon, 'bell') + '</span>' +
     '<div class="nf-bd"><div class="nf-tt">' + esc(n.title) + (n.from === 'admin' ? '<em>' + (n.dm ? 'তোমার জন্য' : 'Admin') + '</em>' : '') + '</div>' +
     (n.body ? '<div class="nf-tx">' + esc(n.body) + '</div>' : '') +
     '<div class="nf-mt"><span>' + ago(n.at) + '</span>' + (n.action ? '<button type="button" class="nf-act" data-act="' + i + '">' + esc(n.action.label || 'খোলো') + ' <b aria-hidden="true">→</b></button>' : '') + '</div></div>' +
@@ -11876,7 +11949,7 @@ function paintList(){
   const el = $('nfList'); if(!el) return;
   const vis = list.map((n, i) => [n, i]).filter(([n]) => tab === 'all' || n.kind === tab);
   if(!vis.length){
-    el.innerHTML = '<div class="nf-empty"><div class="nf-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/></svg><i>✦</i></div><b>সব ঠিকঠাক</b><span>নতুন কিছু নেই। কিছু ঘটলেই এখানে জানাব।</span></div>';
+    el.innerHTML = '<div class="nf-empty"><div class="nf-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/></svg><i>' + ic('sparkle') + '</i></div><b>সব ঠিকঠাক</b><span>নতুন কিছু নেই। কিছু ঘটলেই এখানে জানাব।</span></div>';
     return;
   }
   const un = vis.filter(([n]) => !n.read), rd = vis.filter(([n]) => n.read);
@@ -11889,7 +11962,7 @@ function prefRow(id, label, desc, on, dis){
 function paintPrefs(){
   const el = $('nfPrefs'); if(!el) return;
   const s = load(), sup = typeof Notification !== 'undefined', perm = sup ? Notification.permission : 'unsupported';
-  const bdesc = !sup ? 'এই ব্রাউজারে সাপোর্ট নেই' : perm === 'denied' ? 'ব্রাউজারে ব্লক করা আছে — ঠিকানার পাশের 🔒 থেকে অনুমতি দাও' : 'অ্যাপ খোলা থাকলে নতুন নোটিফিকেশনে ব্রাউজার অ্যালার্ট দেখাবে';
+  const bdesc = !sup ? 'এই ব্রাউজারে সাপোর্ট নেই' : perm === 'denied' ? 'ব্রাউজারে ব্লক করা আছে — ঠিকানার পাশের তালা আইকন থেকে অনুমতি দাও' : 'অ্যাপ খোলা থাকলে নতুন নোটিফিকেশনে ব্রাউজার অ্যালার্ট দেখাবে';
   el.innerHTML = '<div class="nf-prefs-h">পছন্দ</div>' +
     prefRow('nfPBrowser', 'ব্রাউজার অ্যালার্ট', bdesc, !!s.prefs.browser && perm === 'granted', !sup || perm === 'denied') +
     prefRow('nfPNudge', 'লেখার রিমাইন্ডার ও স্ট্রিক', '“আজ এখনো লেখোনি” ও স্ট্রিক সতর্কতা', s.prefs.nudges !== false) +
@@ -12064,10 +12137,10 @@ window.dashPlanTile = function(){
   if(!window.Notifs) return '';
   const p = Notifs.plan(), n = Notifs.unread, days = (Notifs.cfg().expiryDays || []).map(Number).filter(x => x > 0).sort((a, b) => b - a);
   const note = (p.k === 'active' || p.k === 'pending' || p.k === 'comp') && days.length
-    ? '<div class="pt-note">⏰ মেয়াদ শেষের <b>' + days.map(bnDigits).join(', ') + ' দিন</b> আগে নোটিফিকেশন পাবে।</div>' : '';
-  return '<div class="tile dash-narrow plan-tile"><div class="dash-tile-head"><span class="t">👑 Your plan</span><span class="link" style="cursor:pointer;" onclick="Notifs.open()">🔔 Alerts</span></div>' +
+    ? '<div class="pt-note">' + ic('clock') + ' মেয়াদ শেষের <b>' + days.map(bnDigits).join(', ') + ' দিন</b> আগে নোটিফিকেশন পাবে।</div>' : '';
+  return '<div class="tile dash-narrow plan-tile"><div class="dash-tile-head"><span class="t">' + ic('crown') + ' Your plan</span><span class="link" style="cursor:pointer;" onclick="Notifs.open()">' + ic('bell') + ' Alerts</span></div>' +
     Notifs.planCardHtml('tile') + note +
-    '<button type="button" class="pt-bell" onclick="Notifs.open()"><span>🔔</span><b>' + (n ? bnDigits(n) + 'টি নতুন নোটিফিকেশন' : 'সব নোটিফিকেশন দেখা হয়েছে') + '</b><i>→</i></button></div>';
+    '<button type="button" class="pt-bell" onclick="Notifs.open()"><span>' + ic('bell') + '</span><b>' + (n ? bnDigits(n) + 'টি নতুন নোটিফিকেশন' : 'সব নোটিফিকেশন দেখা হয়েছে') + '</b><i>' + ic('arrow-right') + '</i></button></div>';
 };
 window.dashMemoryTile = function(){
   const today = todayISO(), md = today.slice(5), yr = +today.slice(0, 4);
@@ -12076,7 +12149,7 @@ window.dashMemoryTile = function(){
     const n = yr - +e.date.slice(0, 4), t = (e.title || '').trim();
     return '<div class="mem-row" role="button" tabindex="0" onclick="go(\'write\',\'' + e.id + '\')" onkeydown="if(event.key===\'Enter\')this.click()"><div class="mem-yr">' + bnDigits(n) + '<small>বছর আগে</small></div><div class="mem-bd"><b>' + escapeHtml(t || 'Untitled') + '</b><span>' + escapeHtml(entryPreview(e, 120)) + '</span></div></div>';
   }).join('') : '<div class="empty" style="padding:12px 0;">আজকের দিনের পুরোনো লেখা এখনো নেই। এক বছর পর এখানে আজকের এই দিনটা ফিরে আসবে।</div>';
-  return '<div class="tile dash-wide mem-tile"><div class="dash-tile-head"><span class="t">🕰️ On This Day</span></div>' + body + '</div>';
+  return '<div class="tile dash-wide mem-tile"><div class="dash-tile-head"><span class="t">' + ic('clock') + ' On This Day</span></div>' + body + '</div>';
 };
 
 /* keyboard: B = notifications, N = new journal (never while typing, never over a dialog) */
@@ -12118,7 +12191,7 @@ document.addEventListener('keydown', e => {
   function open(trig, title, body, cls, onClose){
     ensure(); close();
     pop.className = 'uk-pop ' + (cls || ''); pop.innerHTML = ''; 
-    const h = el('div', 'uk-ph', `<b>${esc(title)}</b>`); const x = el('button', 'uk-x', '✕'); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = () => { close(); trig.focus(); }; h.append(x);
+    const h = el('div', 'uk-ph', `<b>${esc(title)}</b>`); const x = el('button', 'uk-x', ic('x')); x.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = () => { close(); trig.focus(); }; h.append(x);
     pop.append(h, body); pop.hidden = false; scrim.hidden = false; cur = {trig, onClose}; trig.setAttribute('aria-expanded', 'true'); place();
   }
   function close(){ if(!cur) return; const c = cur; pop.hidden = true; scrim.hidden = true; c.trig.setAttribute('aria-expanded', 'false'); cur = null; if(c.onClose) c.onClose(); }
@@ -12158,7 +12231,7 @@ document.addEventListener('keydown', e => {
     b.onkeydown = e => { if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); openSelect(s, b); } };
   }
   function openSelect(s, b){
-    const opt = o => `<button type="button" role="option" class="uk-opt${o.selected ? ' on' : ''}" data-i="${o.index}" data-s="${esc(o.text.toLowerCase())}" aria-selected="${o.selected}" ${o.disabled ? 'disabled' : ''}><span>${esc(o.text) || '—'}</span><i class="uk-ck" aria-hidden="true">✓</i></button>`;
+    const opt = o => `<button type="button" role="option" class="uk-opt${o.selected ? ' on' : ''}" data-i="${o.index}" data-s="${esc(o.text.toLowerCase())}" aria-selected="${o.selected}" ${o.disabled ? 'disabled' : ''}><span>${esc(o.text) || '—'}</span><i class="uk-ck" aria-hidden="true">${ic('check')}</i></button>`;
     const list = el('div', 'uk-list'); list.setAttribute('role', 'listbox');
     list.innerHTML = [...s.children].map(c => c.tagName === 'OPTGROUP' ? `<div class="uk-grp">${esc(c.label)}</div>` + [...c.children].map(opt).join('') : opt(c)).join('');
     const body = el('div', 'uk-body');
@@ -12267,7 +12340,7 @@ document.addEventListener('keydown', e => {
   };
   FB.refresh = id => { const bar = document.getElementById(id); if(!bar) return; bar.outerHTML = FB.html(id); FB.rebind(id); };
   const on1 = (v, cv) => String(v) === String(cv);
-  FB.opts = (items, cv, k, keep) => `<div class="uk-list" role="menu">${items.map(([v, t, n]) => `<button type="button" role="menuitemradio" aria-checked="${on1(v, cv)}" class="uk-opt${on1(v, cv) ? ' on' : ''}" data-v="${esc(v)}" ${k ? `data-k="${k}"` : ''} ${keep ? 'data-keep="1"' : ''} onclick="UK.fb.pick(this)"><span>${t}</span>${n != null ? `<small class="fb-cnt">${n}</small>` : ''}<i class="uk-ck" aria-hidden="true">✓</i></button>`).join('')}</div>`;
+  FB.opts = (items, cv, k, keep) => `<div class="uk-list" role="menu">${items.map(([v, t, n]) => `<button type="button" role="menuitemradio" aria-checked="${on1(v, cv)}" class="uk-opt${on1(v, cv) ? ' on' : ''}" data-v="${esc(v)}" ${k ? `data-k="${k}"` : ''} ${keep ? 'data-keep="1"' : ''} onclick="UK.fb.pick(this)"><span>${t}</span>${n != null ? `<small class="fb-cnt">${n}</small>` : ''}<i class="uk-ck" aria-hidden="true">${ic('check')}</i></button>`).join('')}</div>`;
   FB.chips = (items, isOn, k, keep) => `<div class="fb-chips">${items.map(([v, t]) => `<button type="button" class="fb-chip${isOn(v) ? ' on' : ''}" aria-pressed="${!!isOn(v)}" data-v="${esc(v)}" data-k="${k}" ${keep ? 'data-keep="1"' : ''} onclick="UK.fb.pick(this)">${t}</button>`).join('')}</div>`;
   FB.moods = (items, isOn, k, keep = true) => `<div class="fb-moods">${items.map(([v, e, t]) => `<button type="button" class="fb-mood${isOn(v) ? ' on' : ''}" aria-pressed="${!!isOn(v)}" data-v="${esc(v)}" data-k="${k}" ${keep ? 'data-keep="1"' : ''} onclick="UK.fb.pick(this)"><span class="em">${e}</span><span>${esc(t)}</span></button>`).join('')}</div>`;
   FB.sw = (isOn, label, k, v) => `<button type="button" class="uk-opt fb-row" role="switch" aria-checked="${!!isOn}" data-k="${k}" data-v="${v}" data-keep="1" onclick="UK.fb.pick(this)"><span>${label}</span><i class="sw"></i></button>`;
@@ -12308,8 +12381,8 @@ document.addEventListener('keydown', e => {
     pop(k){
       const f = state.searchFilters;
       if(k==='date') return FB.chips(PRESETS, v=>f.dateRange===v, 'dateRange') + FB.range(f.dateRange==='custom'?f.dateFrom:'', f.dateRange==='custom'?f.dateTo:'');
-      if(k==='mood') return FB.moods(MOODS.map(m=>[m.id,m.emoji,m.label]), v=>f.moods.includes(v), 'mood');
-      if(k==='type') return FB.chips(Object.entries(SEARCH_TYPE_META).map(([id,m])=>[id, `${m.icon} ${escapeHtml(m.label)}s`]), v=>f.types.includes(v), 'type', true);
+      if(k==='mood') return FB.moods(MOODS.map(m=>[m.id,moodGlyph(m),m.label]), v=>f.moods.includes(v), 'mood');
+      if(k==='type') return FB.chips(Object.entries(SEARCH_TYPE_META).map(([id,m])=>[id, `${ic(m.icon)} ${escapeHtml(m.label)}s`]), v=>f.types.includes(v), 'type', true);
       return FB.sw(f.favOnly,'Favorite','flag','favOnly') + FB.sw(f.importantOnly,'Important','flag','importantOnly') + FB.sw(f.archived,'Include archived','flag','archived');
     },
     apply(k, v){ if(k==='dateRange') setSearchDateRange(v); else if(k==='mood') toggleSearchMood(v); else if(k==='type') toggleSearchType(v); else toggleSearchBoolFilter(v); },
@@ -12328,7 +12401,7 @@ document.addEventListener('keydown', e => {
     pills(){
       const f = state.filters, m = f.mood && MOODS.find(x => x.id === f.mood), b = f.book && allBooks().find(x => x.id === f.book), more = (f.favOnly ? 1 : 0) + (f.importantOnly ? 1 : 0) + (f.notesOnly ? 1 : 0);
       const p = [
-        {k:'mood', ic: m ? `<span class="em">${m.emoji}</span>` : f.mood === '__none' ? '<span class="em">🫥</span>' : UK.ic.mood, t: m ? escapeHtml(m.label) : f.mood === '__none' ? 'No mood' : 'Mood', on: !!f.mood},
+        {k:'mood', ic: m ? `<span class="em">${moodGlyph(m)}</span>` : f.mood === '__none' ? '<span class="em">' + moodGlyph(MOOD_NONE) + '</span>' : UK.ic.mood, t: m ? escapeHtml(m.label) : f.mood === '__none' ? 'No mood' : 'Mood', on: !!f.mood},
         {k:'tag', ic: UK.ic.tag, t: f.tag ? '#' + escapeHtml(f.tag) : 'Tag', on: !!f.tag}];
       if((state.books || []).length) p.push({k:'book', ic: UK.ic.book, t: b ? escapeHtml(b.title) : 'Book', on: !!f.book});
       p.push({k:'status', ic: UK.ic.status, t: {active:'Active', archived:'Archived', all:'All entries'}[f.archived] || 'Active', on: f.archived !== 'active'}, {k:'more', ic: UK.ic.more, t:'More', on: more > 0, n: more || ''});
@@ -12336,7 +12409,7 @@ document.addEventListener('keydown', e => {
     },
     pop(k){
       const f = state.filters;
-      if(k === 'mood') return FB.moods(MOODS.map(m => [m.id, m.emoji, m.label]).concat([['__none', '🫥', 'No mood']]), v => f.mood === v, 'mood', false);
+      if(k === 'mood') return FB.moods(MOODS.map(m => [m.id, moodGlyph(m), m.label]).concat([['__none', moodGlyph(MOOD_NONE), 'No mood']]), v => f.mood === v, 'mood', false);
       if(k === 'tag'){ const tags = [...new Set(state.entries.flatMap(e => e.tags || []))].sort((a, b) => a.localeCompare(b)); return FB.opts([['', 'Any tag']].concat(tags.map(t => [t, '#' + escapeHtml(t)])), f.tag || '', 'tag'); }
       if(k === 'book') return FB.opts([['', 'Any book']].concat(allBooks().map(b => [b.id, escapeHtml(b.title)])), f.book || '', 'book');
       if(k === 'status') return FB.opts([['active', 'Active'], ['archived', 'Archived'], ['all', 'All entries']], f.archived, 'archived');
@@ -12348,18 +12421,19 @@ document.addEventListener('keydown', e => {
       else state.filters[k] = state.filters[k] === v ? '' : v;
       render(); FB.rebind('calBar');
     },
-    dirty(){ return ptFilterCount() > 0; }, reset(){ clearLibraryFilters(); }
+    dirty(){ return countLibraryFilters(state.filters) > 0; }, reset(){ clearLibraryFilters(); }
   };
   let shelfT = null;
   window.shelfSearchInput = function(el){
     if(el.dataset.c === '1') return;
     clearTimeout(shelfT);
-    shelfT = setTimeout(() => { const pos = el.selectionStart; state.shelfQ = el.value; render(); const n = document.getElementById('shelfQ'); if(n){ n.focus(); try{ n.setSelectionRange(pos, pos); }catch(e){} } }, 220);
+    shelfT = setTimeout(() => LibUI.liveSearch(el.value), 220);
   };
   FB.defs.shelfBar = {
     titles: {show:'Show', sort:'Sort by'},
-    lead(){ return FB.search('Search books', state.shelfQ || '', 'shelfSearchInput(this)', 'id="shelfQ"'); },
+    lead(){ return FB.search('Search subjects, books, pages and text', state.shelfQ || '', 'shelfSearchInput(this)', 'id="shelfQ"'); },
     pills(){
+      if((state.libTab || 'shelf') !== 'shelf' || (state.shelfQ || '').trim()) return [];
       const SH = {all:'All books', filled:'With entries', empty:'Empty books'}, SO = {default:'Shelf order', name:'Name A–Z', entries:'Most entries', recent:'Recently written'}, sh = state.shelfShow || 'all';
       return [{k:'show', ic: UK.ic.status, t: SH[sh], on: sh !== 'all'}, {k:'sort', ic: UK.ic.sort, t: SO[state.shelfSort || 'default'], on: false}];
     },
