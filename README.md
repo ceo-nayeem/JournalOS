@@ -74,3 +74,24 @@ A completely separate backend area with its own top bar and sidebar: Dashboard, 
 - Same admin Gmail + passcode as before (`admin/core.js` → `ADMIN_EMAILS`, `PASS`).
 - Website content is stored in Firestore `siteConfig/site` (public read, admin write) — **re-publish `firestore.rules`** after updating.
 - In the app, "Go to Backend" now opens `/admin/`.
+
+## v2.0.0 — নতুন ডিজাইন ও ডিজিটাল লাইব্রেরি
+
+**গঠন:** Subject → Book → Chapter → Page → Content block। আগের বই আর জার্নাল আগের মতোই আছে।
+যে বইয়ের subject নেই সেটা "General" তাকে থাকে। বিস্তারিত: `docs/ARCHITECTURE.md`।
+
+**নতুন ফাইল:** `app/js/` (icons, library-data, library-ui, editor), `app/css/` (design, library)।
+
+**ডেটা:** `users/{uid}/` এর নিচে নতুন `subjects`, `chapters`, `pages`, `pageContent`, `reading`।
+বইয়ে নতুন ঐচ্ছিক ফিল্ড `subjectId`, `subtitle`, `author`। কোনো migration চালাতে হবে না।
+আগের `firestore.rules`-ই এগুলো কভার করে, এই আপডেটের জন্য rules বদলাতে হয়নি।
+
+**ডিপ্লয়:** সব ফাইল একসাথে GitHub-এ পুশ করো (নতুন `app/js`, `app/css` ফোল্ডারসহ)। Vercel নিজে ডিপ্লয় করবে।
+
+**পরে JS/CSS বদলালে:** `app/index.html` আর `app/sw.js` — দুই জায়গাতেই `?v=2.0.0` নম্বর বাড়াও এবং `sw.js`-এর `VERSION` বাড়াও।
+
+**সীমাবদ্ধতা**
+- পরীক্ষা হয়েছে নকল (mock) Firebase দিয়ে Chromium-এ; আসল Firebase প্রজেক্ট আর আসল ফোনে নয়।
+- একটা পেজে সর্বোচ্চ প্রায় ৮০০ KB লেখা রাখা যায়; পেজের ভেতরে ছবি যোগ করা যায় না।
+- অফলাইনে লেখা ডিভাইসে draft হিসেবে থাকে; লাইব্রেরি লোড করতে নেট লাগে।
+- দুই জায়গায় একই পেজ বদলালে পুরো পেজ ধরে বেছে নিতে হয়, লাইন ধরে মেশানো হয় না।
