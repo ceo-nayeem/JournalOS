@@ -199,7 +199,7 @@ A.uTagAdd = async function(uid){ const t = (await A.prompt('নতুন ট্�
 A.uTagDel = function(uid, i){ const u = S.users.find(x => x.uid === uid) || {}; const t = (u.tags || []).slice(); t.splice(i, 1); A.uField(uid, 'tags', t); };
 A.uReset = async function(uid){ if(!await A.confirm('সব রেস্ট্রিকশন তুলে নেবে?', 'ইউজার আবার পুরো অ্যাপ ব্যবহার করতে পারবে।', 'রিসেট')) return; try{ await uref(uid).set({restrictions:Object.assign({}, A.DEF_RESTR)}, {merge:true}); A.audit('restriction:reset', uid, ''); A.toast('Reset', 'ok'); }catch(e){ A.err(e); } };
 /* ---- Trash / delete forever. The owner account is never touched. ---- */
-const USER_SUBS = ['entries', 'books', 'media', 'moodLogs', 'analytics', 'searchIndex', 'meta', 'achievements', 'plans', 'quotes', 'ideas', 'lessons', 'challenges', 'moments', 'events', 'people', 'places'];
+const USER_SUBS = ['entries', 'books', 'media', 'moodLogs', 'analytics', 'searchIndex', 'meta', 'achievements', 'plans', 'quotes', 'ideas', 'lessons', 'challenges', 'moments', 'events', 'people', 'places', 'subjects', 'chapters', 'pages', 'pageContent', 'reading'];
 A.isOwnerUser = u => A.ADMIN_EMAILS.includes(String((u && u.email) || '').toLowerCase());
 const uLabel = u => (u && (u.name || u.email)) || 'this user';
 const pickable = ids => ids.filter(id => { const u = S.users.find(x => x.uid === id); return u && !A.isOwnerUser(u); });
