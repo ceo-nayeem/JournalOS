@@ -37,8 +37,10 @@ const LibUI = (function(){
   function home(){
     D.attach();
     const tab = state.libTab || 'shelf', q = (state.shelfQ || '').trim();
-    const head = `<div class="page-head"><div><h1>Journal Library</h1><div class="sub">${D.ready() ? `${plural(L.subjects.length,'subject')} · ${plural(customBooks().length + 1,'book')} · ${plural(L.pages.length,'page')}` : 'Loading your library…'}</div></div>
-      ${booksEnabled() ? `<div class="head-actions">${btn('newSubject', null, 'New subject', 'folder', 'btn')}${btn('newBook', null, 'New book', 'plus', 'btn btn-primary')}</div>` : ''}</div>`;
+    const head = LibBar.header({
+      sub: D.ready() ? `${plural(L.subjects.length,'subject')} · ${plural(customBooks().length + 1,'book')} · ${plural(L.pages.length,'page')}` : 'Loading your library…',
+      actions: booksEnabled() ? `${btn('newSubject', null, 'New subject', 'folder', 'btn lh-alt')}${btn('newBook', null, 'New book', 'plus', 'btn btn-primary')}` : ''
+    });
     let body;
     if(L.error) body = errorHtml();
     else if(!D.ready()) body = loadingHtml();
@@ -48,7 +50,7 @@ const LibUI = (function(){
       body = continueHtml() + `<div class="seg-tabs" role="tablist" aria-label="Library section">${tabs.map(([k,l,i]) => `<button type="button" role="tab" aria-selected="${tab === k}" class="${tab === k ? 'on' : ''}" data-lib="tab" data-id="${k}">${ic(i)}<span>${l}</span></button>`).join('')}</div>`
         + (tab === 'subjects' ? subjectsHtml() : tab === 'books' ? booksHtml() : tab === 'recent' ? recentHtml() : shelvesHtml());
     }
-    return head + libTabs('shelf') + UK.fb.html('shelfBar') + `<div class="lib-home">${body}</div>`;
+    return head + LibBar.toolbar() + `<div class="lib-home">${body}</div>`;
   }
 
   function continueHtml(){
@@ -488,7 +490,7 @@ const LibUI = (function(){
     const box = document.getElementById('libResults');
     if(had && box && v.trim()){ box.innerHTML = resultsHtml(v.trim()); return; }
     render();
-    const n = document.getElementById('shelfQ'); if(n){ n.focus(); try{ n.setSelectionRange(v.length, v.length); }catch(e){} }
+    const n = document.getElementById('lbarQ'); if(n){ n.focus({preventScroll:true}); try{ n.setSelectionRange(v.length, v.length); }catch(e){} }
   }
 
   function onData(){

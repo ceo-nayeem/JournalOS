@@ -10,6 +10,7 @@
     layers:'M12 3 3 8l9 5 9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5',
     folder:'M3 7a2 2 0 0 1 2-2h4l2 2.500h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
     bookmark:'M6 3.500h12V21l-6-4-6 4z',
+    grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
     note:'M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5',
     edit:'M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4',
     plus:'M12 5v14M5 12h14', minus:'M5 12h14',
