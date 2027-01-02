@@ -1,0 +1,140 @@
+/* ============================================================
+   JournalOS design tokens (v3)
+   One place for colour, glass, type, space, radius, shadow,
+   motion and size. Components read these; they never hard-code.
+
+   Breakpoints
+     phone    <= 600px   sheets, single column
+     tablet   <= 860px   bottom navigation, drawer sidebar
+     desktop  >= 861px   dock sidebar
+     wide     >= 1100px  multi column dashboards
+
+   Glass levels
+     primary    navigation and page containers   (blurred)
+     secondary  cards                            (no blur: sits on a soft wash)
+     floating   toolbars, popovers, sheets       (blurred, most opaque)
+     subtle     inputs, chips, small controls
+     active     selected state
+   ============================================================ */
+:root{
+  /* ambient palette */
+  --c-purple:#8B6CFF; --c-blue:#4C8DFF; --c-pink:#FF6FAE; --c-orange:#FF8A4C;
+  --c-emerald:#2FCF95; --c-amber:#FFB547; --c-red:#FF5E6C;
+
+  /* type */
+  --font-ui:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,sans-serif;
+  --font-serif:'Inter','Hind Siliguri','Noto Sans Bengali',system-ui,-apple-system,sans-serif;
+  --font-read:'Lora','Noto Serif Bengali',Georgia,serif;
+  --fs-display:clamp(30px,5vw,46px);
+  --fs-title:clamp(23px,3.2vw,31px);
+  --fs-section:12px;
+  --fs-card:16px;
+  --fs-body:14.5px;
+  --fs-secondary:13.5px;
+  --fs-caption:12px;
+  --fs-label:11px;
+  --fs-button:13.5px;
+  --fs-meta:11.5px;
+
+  /* space */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px;
+
+  /* radius */
+  --radius-xs:10px; --radius-sm:14px; --radius:22px; --radius-lg:28px; --radius-xl:34px; --pill:999px;
+
+  /* motion */
+  --dur-fast:.12s; --dur:.22s; --dur-slow:.38s;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --ease-spring:cubic-bezier(.22,1.2,.36,1);
+
+  /* size */
+  --tap:44px;
+  --top-h:52px;
+  --blur:20px; --blur-strong:28px;
+  --glass-blur:22px;
+}
+
+:root,:root[data-theme="light"]{
+  --paper:#F4F2F9; --paper-dim:#EBE8F3; --paper-card:#FFFFFF;
+  --ink:#181622; --ink-soft:#4A475A; --ink-faint:#66627A; --rule:#E1DDEC;
+  --surface:#FFFFFF; --surface-solid:#FFFFFF; --surface-sunken:#F0EDF7; --bg:#F4F2F9;
+  --text:#181622; --text-muted:#4A475A; --text-faint:#66627A;
+
+  --glass-primary:rgba(255,255,255,.66);
+  --glass-secondary:rgba(255,255,255,.60);
+  --glass-floating:rgba(255,255,255,.86);
+  --glass-subtle:rgba(255,255,255,.58);
+  --glass-active:#FFFFFF;
+  --glass-line:rgba(255,255,255,.9);
+  --glass-edge:rgba(40,32,80,.09);
+  --glass-hi:rgba(255,255,255,.95);
+  --glass-sheen:rgba(255,255,255,.55);
+  --hairline:rgba(40,32,80,.09);
+  --shadow:0 1px 2px rgba(30,24,60,.05),0 14px 34px -22px rgba(50,36,110,.34);
+  --shadow-float:0 22px 50px -20px rgba(44,30,100,.38),0 4px 12px -6px rgba(30,24,60,.18);
+  --scrim:rgba(30,24,50,.34);
+
+  --success:#17835A; --warning:#9A6200; --danger:#BC2E44; --info:#2564C4;
+  --success-soft:#DCF3E9; --warning-soft:#FBEBCB; --danger-soft:#FBDEE2; --info-soft:#DDEAFB;
+  --sage:#17835A; --sage-soft:#DCF3E9; --rust:#BC2E44; --rust-soft:#FBDEE2; --sky:#2564C4; --sky-soft:#DDEAFB;
+
+  --glass-bg:var(--glass-secondary); --glass-bg-strong:var(--glass-floating);
+  --glass:var(--glass-secondary); --glass-strong:var(--glass-floating); --glass-border:var(--glass-line);
+  --grid:transparent;
+}
+
+:root[data-theme="dark"]{
+  --paper:#08080D; --paper-dim:#15151F; --paper-card:#13131C;
+  --ink:#F3F2F8; --ink-soft:#C0BDCE; --ink-faint:#9794AA; --rule:#272735;
+  --surface:#13131C; --surface-solid:#14141E; --surface-sunken:#0E0E15; --bg:#08080D;
+  --text:#F3F2F8; --text-muted:#C0BDCE; --text-faint:#9794AA;
+
+  --glass-primary:rgba(22,22,32,.64);
+  --glass-secondary:rgba(255,255,255,.046);
+  --glass-floating:rgba(24,24,35,.88);
+  --glass-subtle:rgba(255,255,255,.062);
+  --glass-active:rgba(255,255,255,.14);
+  --glass-line:rgba(255,255,255,.095);
+  --glass-edge:rgba(255,255,255,.08);
+  --glass-hi:rgba(255,255,255,.11);
+  --glass-sheen:rgba(255,255,255,.035);
+  --hairline:rgba(255,255,255,.08);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -24px rgba(0,0,0,.9);
+  --shadow-float:0 26px 60px -22px rgba(0,0,0,.88),0 4px 14px -6px rgba(0,0,0,.6);
+  --scrim:rgba(3,3,8,.6);
+
+  --success:#46D9A0; --warning:#FFBE57; --danger:#FF7686; --info:#6AAEFF;
+  --success-soft:rgba(47,207,149,.16); --warning-soft:rgba(255,181,71,.16); --danger-soft:rgba(255,94,108,.17); --info-soft:rgba(76,141,255,.18);
+  --sage:#46D9A0; --sage-soft:rgba(47,207,149,.16); --rust:#FF7686; --rust-soft:rgba(255,94,108,.17); --sky:#6AAEFF; --sky-soft:rgba(76,141,255,.18);
+
+  --glass-bg:var(--glass-secondary); --glass-bg-strong:var(--glass-floating);
+  --glass:var(--glass-secondary); --glass-strong:var(--glass-floating); --glass-border:var(--glass-line);
+  --grid:transparent;
+}
+
+/* No backdrop-filter (old Android WebView) or the person asked for less
+   transparency: use solid surfaces so text never sits on busy content. */
+@supports not ((-webkit-backdrop-filter:blur(2px)) or (backdrop-filter:blur(2px))){
+  :root,:root[data-theme="light"],:root[data-theme="dark"]{--glass-primary:var(--surface-solid);--glass-floating:var(--surface-solid);}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root,:root[data-theme="light"],:root[data-theme="dark"]{--glass-primary:var(--surface-solid);--glass-floating:var(--surface-solid);--glass-secondary:var(--surface-solid);--glass-subtle:var(--surface-sunken);}
+}
+
+/* ---------- ambient wash behind the glass (static: no repaint cost) ---------- */
+body::before{animation:none;will-change:auto;filter:none;opacity:1;
+  background:
+    radial-gradient(max(560px,58vw) 520px at 4% -8%,rgba(139,108,255,.20),transparent 68%),
+    radial-gradient(max(480px,48vw) 480px at 104% 0%,rgba(76,141,255,.17),transparent 68%),
+    radial-gradient(max(420px,38vw) 440px at 98% 56%,rgba(255,111,174,.13),transparent 70%),
+    radial-gradient(max(460px,46vw) 420px at -4% 98%,rgba(255,138,76,.14),transparent 70%),
+    radial-gradient(max(420px,40vw) 400px at 68% 112%,rgba(47,207,149,.13),transparent 70%);}
+:root[data-theme="dark"] body::before{opacity:1;
+  background:
+    radial-gradient(max(560px,58vw) 520px at 4% -8%,rgba(139,108,255,.23),transparent 68%),
+    radial-gradient(max(480px,48vw) 480px at 104% 0%,rgba(76,141,255,.15),transparent 68%),
+    radial-gradient(max(420px,38vw) 440px at 98% 56%,rgba(255,111,174,.11),transparent 70%),
+    radial-gradient(max(460px,46vw) 420px at -4% 98%,rgba(255,138,76,.12),transparent 70%),
+    radial-gradient(max(420px,40vw) 400px at 68% 112%,rgba(47,207,149,.10),transparent 70%);}
+body::after{display:none;}
